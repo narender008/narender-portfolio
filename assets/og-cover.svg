@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img"
+     aria-label="Narender Kumar, Principal Platform and Reliability Engineer. 99.99 percent production availability.">
+  <rect width="1200" height="630" fill="#0e0b07"/>
+
+  <!-- terminal line -->
+  <text x="80" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="27">
+    <tspan fill="#f0b13f" font-weight="700">~$</tspan><tspan fill="#bbb7b0" font-weight="500">&#160;narender --resume</tspan>
+  </text>
+
+  <!-- name + role -->
+  <text x="80" y="268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="80" font-weight="700" fill="#ebe7e2" letter-spacing="-2.5">Narender Kumar</text>
+  <text x="80" y="322" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif"
+        font-size="31" fill="#bbb7b0">Principal Platform &amp; Reliability Engineer · SRE &amp; DevOps</text>
+
+  <!-- rule with one accent tick -->
+  <rect x="80" y="400" width="1040" height="1" fill="#312d28"/>
+  <rect x="80" y="399" width="72" height="3" fill="#f0b13f"/>
+
+  <!-- the numbers -->
+  <text x="80" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="34" font-weight="600" fill="#ebe7e2">99.99<tspan fill="#f0b13f">%</tspan> availability
+    <tspan fill="#67625c">&#160;&#160;·&#160;&#160;</tspan>80<tspan fill="#f0b13f">%</tspan> AWS spend cut</text>
+  <text x="80" y="522" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="27" font-weight="500" fill="#bbb7b0">AWS · Kubernetes · EKS · Observability · CKA · CKS</text>
+
+  <!-- place -->
+  <rect x="80" y="571" width="9" height="9" rx="4.5" fill="#f0b13f"/>
+  <text x="101" y="580" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="25" fill="#8d8881">Bengaluru, India</text>
+</svg>

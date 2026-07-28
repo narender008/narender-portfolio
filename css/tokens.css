@@ -1,0 +1,105 @@
+/* Hallmark · portable design tokens
+ * theme: custom (tuned) · vibe: "instrument panel, warm slate, precise, unadorned"
+ * axes: dark / mono / chromatic-amber (~78°)
+ * Every colour and font in site.css references a token from this file. No inline values.
+ * Contrast verified: WCAG 2.1 + APCA (0.98G-4g). See DESIGN.md § Gate results.
+ */
+
+:root {
+  /* ---- Colour · OKLCH, anchor hue 75–82° (instrument amber) ------------- */
+  /* Neutrals are tinted toward the anchor: warm slate, never flat grey.     */
+  --color-paper:       oklch(15.0% 0.010 75);   /* page surface             */
+  --color-paper-2:     oklch(18.5% 0.011 75);   /* raised: rows, panels     */
+  --color-paper-3:     oklch(22.2% 0.012 75);   /* highest: tool chips      */
+
+  --color-ink:         oklch(93.0% 0.008 78);   /* display + primary text   */
+  --color-ink-2:       oklch(86.0% 0.009 78);   /* body prose               */
+  --color-muted:       oklch(78.0% 0.011 78);   /* secondary, meta          */
+  /* --color-neutral clears WCAG 4.5:1 but only APCA Lc 39 on this paper, so it
+     is a NON-TEXT token: timeline ticks, marks, and disabled controls only.
+     Any text that needs to recede uses --color-muted (Lc 63). */
+  --color-neutral:     oklch(63.0% 0.012 78);
+
+  --color-rule:        oklch(30.0% 0.011 75);   /* hairline dividers        */
+  --color-rule-2:      oklch(25.0% 0.010 75);   /* quieter dividers         */
+  --color-rule-strong: oklch(50.0% 0.012 75);   /* control borders (≥3:1)   */
+
+  --color-accent:      oklch(80.0% 0.145 78);   /* the one signal colour    */
+  --color-accent-dim:  oklch(70.0% 0.130 78);   /* accent, pressed          */
+  --color-on-accent:   oklch(16.0% 0.014 75);   /* text on an accent fill   */
+  --color-focus:       oklch(84.0% 0.150 80);   /* focus ring only          */
+
+  --color-selection:   oklch(80.0% 0.145 78 / 0.28);
+  --color-shadow:      oklch(6% 0.010 75 / 0.55);
+
+  /* Print only — ink-saving, still tinted (never pure #000 / #fff). */
+  --color-print-paper: oklch(99.0% 0.004 75);
+  --color-print-ink:   oklch(18.0% 0.010 75);
+
+  /* ---- Type ------------------------------------------------------------ */
+  /* Two families. Mono is the display voice — it carries headings, figures,
+     labels, and technology names. Sans carries prose. Both self-hosted.    */
+  --font-display: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono",
+                  Menlo, Consolas, "Liberation Mono", monospace;
+  --font-body:    "Geist", ui-sans-serif, system-ui, -apple-system,
+                  "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  /* Major-third scale (1.25) from a 16px base. */
+  --text-2xs:     0.6875rem;  /* 11px — legal / colophon tail  */
+  --text-xs:      0.75rem;    /* 12px — flags, chips           */
+  --text-sm:      0.8125rem;  /* 13px — labels, meta           */
+  --text-base:    1rem;       /* 16px — body                   */
+  --text-md:      1.125rem;   /* 18px — lede                   */
+  --text-lg:      1.375rem;   /* 22px — role titles            */
+  --text-xl:      1.75rem;    /* 28px — section titles         */
+  --text-2xl:     2.25rem;    /* 36px — name                   */
+  --text-display:   clamp(2.25rem, 1.4rem + 3.6vw, 3.75rem);
+  --text-figure:    clamp(4.25rem, 1.6rem + 11.2vw, 9.5rem);
+  --text-figure-sm: clamp(2.25rem, 1.5rem + 3.2vw, 3.5rem);
+
+  --tracking-display: -0.035em;
+  --tracking-tight:   -0.015em;
+  --tracking-label:    0.11em;
+
+  --leading-figure: 0.82;
+  --leading-tight:  1.12;
+  --leading-body:   1.62;
+
+  /* ---- Space · 4pt scale ----------------------------------------------- */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs:  0.5rem;
+  --space-sm:  0.75rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+
+  --page-gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --container:   76rem;
+  --measure:     66ch;
+
+  /* ---- Line, radius, elevation ----------------------------------------- */
+  --rule-hair:  1px;
+  --underline-offset: 2px;
+  --rule-tick:  2px;
+  --radius-sm:  3px;
+  --radius-md:  5px;
+  --shadow-whisper: 0 1px 2px var(--color-shadow);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro:   120ms;
+  --dur-short:   200ms;
+  --dur-long:    420ms;
+
+  /* ---- Z scale --------------------------------------------------------- */
+  --z-base:   1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-skip:   300;
+}

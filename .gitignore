@@ -12,3 +12,5 @@
 # local scratch
 *.log
 node_modules/
+__pycache__/
+*.pyc

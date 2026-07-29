@@ -9,7 +9,13 @@
  * theme: custom (tuned) · vibe: "instrument panel, warm slate, precise, unadorned"
  *   paper: oklch(15% 0.010 75) · accent: oklch(80% 0.145 78)
  *   display: JetBrains Mono · body: Geist · axes: dark / mono / chromatic-amber (~78°)
- * enrichment: none (typography only) · studied: no · context: inferred (see DESIGN.md)
+ * enrichment: product marks in the Stack cards ONLY — recorded captain override
+ *   of the page's no-icons rule; monochrome, currentColor, aria-hidden, always
+ *   beside a text label. Every other section stays icon-free. See DESIGN.md.
+ * studied: no · context: inferred (see DESIGN.md)
+ * contrast: pass (40–41) · nav: N8 · footer: Ft4 · slop: pass (42–45)
+ * honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49)
+ * mobile: pass (34, 49, 50–57) · icons: override (30) — see DESIGN.md § The marks
  */
 
 /* Fonts are declared in css/fonts.css — see the note at the top of that file
@@ -352,10 +358,12 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 /* Deliberately uneven vertical rhythm — sections are not stamped out. */
-.section--impact  { padding-block: var(--space-xl) var(--space-2xl); }
-.section--work    { padding-block: var(--space-2xl) var(--space-xl); }
-.section--certs   { padding-block: var(--space-xl); }
-.section--contact { padding-block: var(--space-2xl) var(--space-3xl); }
+.section--impact   { padding-block: var(--space-xl) var(--space-2xl); }
+.section--platform { padding-block: var(--space-xl); }
+.section--practice { padding-block: var(--space-xl) var(--space-2xl); }
+.section--work     { padding-block: var(--space-2xl) var(--space-xl); }
+.section--certs    { padding-block: var(--space-xl); }
+.section--contact  { padding-block: var(--space-2xl) var(--space-3xl); }
 
 .section__head {
   display: grid;
@@ -421,11 +429,27 @@ ul, ol { padding: 0; list-style: none; }
   text-wrap: pretty;
 }
 
+/* Platform · the same stat component one type-tier down. These numbers qualify
+   the Impact figures above them, so they must not compete with them: 36 px flat
+   against Impact's 36–56 px clamp, and the approximation sign stays quiet. */
+.stats--scale .stat__value { font-size: var(--text-2xl); }
+/* None of the scale figures has content after it that a count-up could shove,
+   so they don't need the 2ch reservation — which otherwise opens a gap
+   between the "2" and its "TB". */
+.stats--scale .stat__num { min-inline-size: 0; }
+.stat__approx {
+  font-size: 0.62em;
+  font-weight: 500;
+  color: var(--color-muted);
+  letter-spacing: 0;
+}
+
 @media (min-width: 52rem) {
   .stats {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
     column-gap: var(--space-xl);
   }
+  .stats--scale { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stat {
     padding-block: 0;
     border-block-start: 0;
@@ -436,10 +460,129 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 /* ===================================================================== *
- * 8 · F3 · Stack spec sheet
+ * 7b · Case studies — hairline-separated blocks, deliberately different
+ *      inside: the first carries a lever list, the second reuses the F3
+ *      spec rows. Neither is a card; the page has no card-in-card.
+ * ===================================================================== */
+
+.cases { display: grid; }
+
+.case {
+  padding-block: var(--space-xl);
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+  min-width: 0;
+}
+.case:first-child { border-block-start: 0; padding-block-start: 0; }
+.case:last-child  { padding-block-end: 0; }
+
+.case__title {
+  max-width: var(--measure);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.case__org {
+  margin-block-start: var(--space-2xs);
+  font-size: var(--text-base);
+  color: var(--color-ink-2);
+  text-wrap: pretty;
+}
+.case__place { color: var(--color-muted); }
+
+.case__lede {
+  margin-block-start: var(--space-md);
+  max-width: var(--measure);
+  line-height: var(--leading-body);
+  color: var(--color-ink-2);
+  text-wrap: pretty;
+}
+
+.case__label {
+  margin-block-start: var(--space-lg);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.case__points {
+  display: grid;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-md);
+  max-width: var(--measure);
+}
+.case__points li {
+  position: relative;
+  padding-inline-start: var(--space-md);
+  line-height: 1.55;
+  color: var(--color-ink-2);
+  text-wrap: pretty;
+}
+
+/* One hairline dash marks both list types — defined once, used by the case
+   levers and by the timeline bullets. */
+.case__points li::before,
+.role__points li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.72em;
+  inline-size: var(--space-xs);
+  block-size: var(--rule-hair);
+  background: var(--color-rule-strong);
+}
+
+.case__result {
+  margin-block-start: var(--space-lg);
+  padding-block-start: var(--space-md);
+  max-width: var(--measure);
+  border-block-start: var(--rule-hair) solid var(--color-rule-2);
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+.case__result-key {
+  display: block;
+  margin-block-end: var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* The single stated conviction on the page. Display face, one size up from
+   prose, no quotation marks, no rule and no accent bar — the type carries it.
+   There is exactly one of these; a second would make it a slogan wall. */
+.case__pov {
+  margin-block-start: var(--space-lg);
+  max-width: 52ch;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-ink);
+  text-wrap: pretty;
+}
+
+/* ===================================================================== *
+ * 8 · F3 · Spec sheet — key/value rows. The Stack section used to carry
+ *     this; it now serves the second case study and the Practice section,
+ *     so the vocabulary stays on the page rather than being retired.
  * ===================================================================== */
 
 .spec { display: grid; }
+.spec--case { margin-block-start: var(--space-md); }
 
 .spec__row {
   display: grid;
@@ -470,7 +613,9 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 .tool {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;                 /* mark and label share one row (gate 36) */
+  gap: var(--space-2xs);
   max-inline-size: 100%;
   padding: var(--space-2xs) var(--space-xs);
   background: var(--color-paper-3);
@@ -498,12 +643,81 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--color-ink);
 }
 
+/* Product marks. Rendered in currentColor so a mark is never a colour the
+   palette hasn't verified, and sized in em so it tracks the label it labels.
+   Every mark is aria-hidden and every one sits beside a real text label. */
+.mark {
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  fill: currentColor;
+}
+
+/* The sprite itself renders nothing — it only holds <symbol> geometry. */
+.sprite {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
+
 @media (min-width: 52rem) {
   .spec__row {
     grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
     gap: var(--space-lg);
     align-items: baseline;
   }
+  /* Short keys ("Before", "Problem") don't need a 15 rem column. */
+  .spec--case .spec__row     { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); }
+  .spec--practice .spec__row { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
+}
+
+/* ===================================================================== *
+ * 8b · Stack · grouped capability cards
+ *
+ * Captain override: this section — and only this section — carries product
+ * marks. The card is a container for a real grouped list, not a decorative
+ * frame around a picture, and the layout is 2-up with two full-width rows,
+ * never the 3-column icon-tile grid the brief ruled out.
+ * ===================================================================== */
+
+.skills { display: grid; gap: var(--space-md); }
+
+.skill {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+  min-width: 0;
+  padding: var(--space-lg);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-md);
+}
+
+.skill__group {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.skill__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .skills {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-md);
+    align-items: start;                /* ragged bottoms, not stretched boxes */
+  }
+  .skill--wide { grid-column: 1 / -1; }
 }
 
 /* ===================================================================== *
@@ -582,14 +796,33 @@ ul, ol { padding: 0; list-style: none; }
   color: var(--color-ink-2);
   text-wrap: pretty;
 }
-.role__points li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block-start: 0.72em;
-  inline-size: var(--space-xs);
-  block-size: var(--rule-hair);
-  background: var(--color-rule-strong);
+/* ::before dash is defined once, alongside .case__points, in section 7b. */
+
+/* The one debugging item on the page, lifted out of its bullet list. Same
+   surface and hairline as a Stack card — no new device, and the .role it sits
+   in is a rail, not a card, so this is not a card inside a card. */
+.fieldnote {
+  margin-block-start: var(--space-md);
+  max-width: var(--measure);
+  min-width: 0;
+  padding: var(--space-md);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-md);
+}
+.fieldnote__key {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.fieldnote__body {
+  margin-block-start: var(--space-2xs);
+  line-height: 1.55;
+  color: var(--color-ink-2);
+  text-wrap: pretty;
 }
 
 @media (min-width: 60rem) {
@@ -702,6 +935,18 @@ ul, ol { padding: 0; list-style: none; }
 .contact__val:focus-visible { color: var(--color-accent); text-decoration-color: var(--color-accent); }
 .contact__val:active { color: var(--color-accent-dim); }
 
+/* Availability, stated once and undated so it cannot go stale. It reads as the
+   closing row of the contact list, not as a badge or a status pill. */
+.contact__note {
+  margin-block-start: var(--space-md);
+  padding-block-start: var(--space-md);
+  max-width: 46rem;
+  border-block-start: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-wrap: pretty;
+}
+
 @media (min-width: 40rem) {
   .contact__row { grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); gap: var(--space-lg); }
 }
@@ -757,5 +1002,13 @@ ul, ol { padding: 0; list-style: none; }
   .nav, .skip-link, .hero__actions { display: none; }
   body { background: var(--color-print-paper); color: var(--color-print-ink); }
   .hero, .section, .colophon { max-width: none; padding-inline: 0; }
-  .section, .role, .spec__row, .stat, .cred, .contact__row { break-inside: avoid; }
+  .section, .role, .spec__row, .stat, .cred, .contact__row,
+  .case, .skill, .fieldnote { break-inside: avoid; }
+  /* Panels and chips are drawn for a dark screen; on paper they need ink. */
+  .tool, .skill, .fieldnote {
+    background: none;
+    border-color: var(--color-print-ink);
+    color: var(--color-print-ink);
+  }
+  .skill__group, .case__label, .case__result-key, .fieldnote__key { color: var(--color-print-ink); }
 }

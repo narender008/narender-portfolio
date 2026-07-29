@@ -8,6 +8,18 @@
   "vibe": "instrument panel, warm slate, precise, unadorned",
   "nav": "N8 Terminal command",
   "footer": "Ft4 Dense colophon",
+  "enrichment": "product marks, Stack cards only (recorded captain override of the no-icons rule; monochrome currentColor, inline sprite, always beside a text label)",
+  "brief": "Narender Kumar · content-depth pass — scale readout, two case studies, practice section, grouped skill cards"
+ },
+ {
+  "date": "2026-07-29",
+  "macrostructure": "Stat-Led",
+  "genre": "modern-minimal",
+  "theme": "custom",
+  "theme_axes": "dark / mono / chromatic-amber (~78°)",
+  "vibe": "instrument panel, warm slate, precise, unadorned",
+  "nav": "N8 Terminal command",
+  "footer": "Ft4 Dense colophon",
   "enrichment": "none",
   "brief": "Narender Kumar · single-page SRE/platform engineer portfolio"
  }

@@ -7,8 +7,7 @@
 <title>Narender Kumar — Principal Platform &amp; Reliability Engineer</title>
 <meta name="description" content="Narender Kumar — Principal Platform &amp; Reliability Engineer, Bengaluru. AWS EKS at ~200 nodes and ~2 TB/day of telemetry: 99.99% availability, ~80% lower cloud spend.">
 <meta name="author" content="Narender Kumar">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0e0b07">
+<meta name="theme-color" content="#121d45">
 
 <!-- Open Graph / Twitter. Replace CHANGEME.example.com with the real host. -->
 <meta property="og:type" content="profile">
@@ -18,7 +17,7 @@
 <meta property="og:image" content="https://CHANGEME.example.com/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Narender Kumar — Principal Platform and Reliability Engineer. 99.99% production availability.">
+<meta property="og:image:alt" content="Narender Kumar — Principal Platform and Reliability Engineer, drawn as a layered platform: cloud, Kubernetes, delivery, observability, security and cost.">
 <meta property="og:locale" content="en_IN">
 <meta property="profile:first_name" content="Narender">
 <meta property="profile:last_name" content="Kumar">
@@ -35,453 +34,1000 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- N8 · Terminal command nav. Flags are in-page anchors; the caret is the
-     only blinking element on the page and sits at the end of a typed line. -->
-<header class="nav">
-  <nav class="nav__line" aria-label="Sections">
-    <span class="nav__prompt" aria-hidden="true">~$</span>
-    <span class="nav__cmd">narender</span>
-    <a class="nav__flag" href="#impact"><span aria-hidden="true">--</span>impact</a>
-    <a class="nav__flag" href="#platform"><span aria-hidden="true">--</span>platform</a>
-    <a class="nav__flag" href="#cases"><span aria-hidden="true">--</span>cases</a>
-    <a class="nav__flag" href="#practice"><span aria-hidden="true">--</span>practice</a>
-    <a class="nav__flag" href="#stack"><span aria-hidden="true">--</span>stack</a>
-    <a class="nav__flag" href="#work"><span aria-hidden="true">--</span>work</a>
-    <a class="nav__flag" href="#certs"><span aria-hidden="true">--</span>certs</a>
-    <a class="nav__flag" href="#contact"><span aria-hidden="true">--</span>contact</a>
-    <span class="nav__caret" aria-hidden="true"></span>
-  </nav>
+<header class="top">
+  <div class="top__inner">
+    <a class="top__home" href="#main" aria-label="Narender Kumar, back to top">NK</a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#practice">Practice</a>
+      <a href="#toolset">Toolset</a>
+      <a href="#experience">Experience</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main id="main">
 
-  <!-- H4 · Stat-led hero. Figure is monospace + tabular; the words carry the claim. -->
-  <section class="hero" aria-labelledby="hero-name">
-    <div class="hero__head">
+  <!-- Hero. The platform, drawn as the stack it is: AWS at the base, the EKS
+       cluster on it, delivery arriving from Git, telemetry rising off the nodes,
+       a perimeter around it, and the node pools that carry the cost story. -->
+  <section class="hero night" aria-labelledby="hero-name">
+    <div class="hero__text">
       <h1 id="hero-name">
         <span class="hero__name">Narender Kumar</span>
-        <span class="hero__role">Principal Platform &amp; Reliability Engineer ·&nbsp;SRE &amp; DevOps</span>
+        <span class="hero__role">Principal Platform &amp; Reliability Engineer</span>
       </h1>
-      <p class="hero__where">Bengaluru, India</p>
-    </div>
-
-    <div class="hero__stat">
-      <p class="figure">
-        <span class="figure__num" data-count-to="99.99" data-count-decimals="2" aria-hidden="true">99.99</span><span class="figure__unit" aria-hidden="true">%</span>
-        <span class="visually-hidden">99.99 percent</span>
-      </p>
-      <p class="figure__caption">production availability, sustained on the AWS EKS clusters I architected and own.</p>
-    </div>
-
-    <div class="hero__body">
-      <p class="lede">Ten-plus years across SRE, DevOps, cloud infrastructure, and observability. I design, deploy, and own cloud-native platforms end to end on AWS and Kubernetes — in-house and eBPF-based observability, CI/CD, and infrastructure-as-code automation for enterprise-scale environments.</p>
-      <p class="lede lede--quiet">Engineering leadership at principal level: I lead a team of around twenty. The work is reliability, security, cost efficiency, and performance.</p>
+      <p class="hero__where">SRE and DevOps, Bengaluru, India</p>
+      <p class="hero__lede">I design, deploy, and own cloud-native platforms end to end on AWS and Kubernetes.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Download resume</a>
-        <a class="btn btn--link" href="mailto:narendra096@outlook.com">narendra096@outlook.com</a>
+        <a class="btn btn--solid" href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Download résumé</a>
+        <a class="btn btn--line" href="mailto:narendra096@outlook.com">narendra096@outlook.com</a>
+        <a class="btn btn--line" href="https://www.linkedin.com/in/narendra096/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+      <!-- The headline figures, each keyed to its layer. -->
+      <dl class="figures">
+        <div class="metric" data-layer="base"><dt>production availability</dt><dd>99.99%</dd></div>
+        <div class="metric" data-layer="cost"><dt>lower AWS cloud spend</dt><dd>~80%</dd></div>
+        <div class="metric" data-layer="base"><dt>nodes under management, across the EKS cluster estate</dt><dd>~200</dd></div>
+        <div class="metric" data-layer="obs"><dt>of logs, metrics and traces ingested per day</dt><dd>~2&nbsp;TB</dd></div>
+      </dl>
+    </div>
+
+    <figure class="stack" id="stack">
+      <div class="stack__art">
+        <svg class="stack__svg" viewBox="0 0 740 600" role="img" aria-labelledby="stack-title stack-desc">
+          <title id="stack-title">The platform I run, drawn as layers</title>
+          <desc id="stack-desc">An exploded isometric drawing. At the base, an AWS plate split into availability zones, carrying the Aurora data layer. Above it, the EKS cluster with its nodes, split into Spot and on-demand pools. Delivery arrives from a Git repository through ArgoCD. Telemetry rises from the nodes to an observability plate carrying metrics, logs and traces. A security perimeter surrounds the cluster.</desc>
+<!-- diagram:begin -->
+<defs><symbol id="cube" overflow="visible"><polygon class="cube-l" points="-19.1,-18 0,-7 0,11 -19.1,0"/><polygon class="cube-r" points="0,-7 19.1,-18 19.1,0 0,11"/><polygon class="cube-t" points="0,-29 19.1,-18 0,-7 -19.1,-18"/></symbol><symbol id="db" overflow="visible"><path class="db-s" d="M-16,-26 V0 A16 9.2 0 0 0 16,0 V-26 Z"/><path class="db-b" d="M-16,-13 A16 9.2 0 0 0 16,-13"/><ellipse class="db-t" cx="0" cy="-26" rx="16" ry="9.2"/></symbol></defs>
+<g class="layer l-base" style="--i:0">
+<polygon class="pl-base-side" points="105.6,400.0 400.0,570.0 694.4,400.0 694.4,414.0 400.0,584.0 105.6,414.0"/><polygon class="pl-base-top" points="400.0,230.0 694.4,400.0 400.0,570.0 105.6,400.0"/>
+<g transform="matrix(0.866 0.5 -0.866 0.5 400 400)">
+<line class="az" x1="-57" y1="-170" x2="-57" y2="170"/>
+<line class="az" x1="57" y1="-170" x2="57" y2="170"/>
+</g>
+<line class="guide" x1="174.8" y1="280.0" x2="174.8" y2="400.0"/>
+<line class="guide" x1="625.2" y1="280.0" x2="625.2" y2="400.0"/>
+<line class="guide" x1="400.0" y1="410.0" x2="400.0" y2="530.0"/>
+</g>
+<g class="layer l-base l-cost" style="--i:1">
+<use class="db" href="#db" x="304.7" y="495.0"/>
+<use class="db" href="#db" x="356.7" y="525.0"/>
+<use class="db" href="#db" x="443.3" y="525.0"/>
+<use class="db" href="#db" x="495.3" y="495.0"/>
+</g>
+<g class="layer l-sec" style="--i:3">
+<polygon class="perimeter" points="400.0,124.0 663.3,276.0 400.0,428.0 136.7,276.0"/>
+</g>
+<g class="layer l-base" style="--i:2">
+<polygon class="pl-k8s-side" points="174.8,270.0 400.0,400.0 625.2,270.0 625.2,280.0 400.0,410.0 174.8,280.0"/><polygon class="pl-k8s-top" points="400.0,140.0 625.2,270.0 400.0,400.0 174.8,270.0"/>
+</g>
+<g class="layer l-del" style="--i:9">
+<path class="sync" d="M124.6,151.0 L238.9,217.0"/>
+<polygon class="sync-head" points="256.2,227.0 247.6,212.0 230.3,222.0"/>
+</g>
+<g class="nodes">
+<use class="layer l-base l-cost node node--spot" href="#cube" x="334.2" y="213.0" style="--i:3.00"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="400.0" y="213.0" style="--i:3.18"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="465.8" y="213.0" style="--i:3.36"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="301.3" y="232.0" style="--i:3.54"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="367.1" y="232.0" style="--i:3.72"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="432.9" y="232.0" style="--i:3.90"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="498.7" y="232.0" style="--i:4.08"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="268.4" y="251.0" style="--i:4.26"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="334.2" y="251.0" style="--i:4.44"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="400.0" y="251.0" style="--i:4.62"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="465.8" y="251.0" style="--i:4.80"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="531.6" y="251.0" style="--i:4.98"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="235.5" y="270.0" style="--i:5.16"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="301.3" y="270.0" style="--i:5.34"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="367.1" y="270.0" style="--i:5.52"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="432.9" y="270.0" style="--i:5.70"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="498.7" y="270.0" style="--i:5.88"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="564.5" y="270.0" style="--i:6.06"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="268.4" y="289.0" style="--i:6.24"/>
+<use class="layer l-base node node--od" href="#cube" x="334.2" y="289.0" style="--i:6.42"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="400.0" y="289.0" style="--i:6.60"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="465.8" y="289.0" style="--i:6.78"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="531.6" y="289.0" style="--i:6.96"/>
+<use class="layer l-base node node--od" href="#cube" x="301.3" y="308.0" style="--i:7.14"/>
+<use class="layer l-base node node--od" href="#cube" x="367.1" y="308.0" style="--i:7.32"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="432.9" y="308.0" style="--i:7.50"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="498.7" y="308.0" style="--i:7.68"/>
+<use class="layer l-base node node--od" href="#cube" x="334.2" y="327.0" style="--i:7.86"/>
+<use class="layer l-base node node--od" href="#cube" x="400.0" y="327.0" style="--i:8.04"/>
+<use class="layer l-base l-cost node node--spot" href="#cube" x="465.8" y="327.0" style="--i:8.22"/>
+<use class="layer l-base node node--od" href="#cube" x="367.1" y="346.0" style="--i:8.40"/>
+<use class="layer l-base node node--od" href="#cube" x="432.9" y="346.0" style="--i:8.58"/>
+<use class="layer l-base node node--od" href="#cube" x="400.0" y="365.0" style="--i:8.76"/>
+</g>
+<g class="layer l-obs" style="--i:10">
+<line class="signal" x1="432.9" y1="214.0" x2="432.9" y2="62.0"/>
+<line class="signal" x1="432.9" y1="252.0" x2="432.9" y2="100.0"/>
+<line class="signal" x1="334.2" y1="233.0" x2="334.2" y2="81.0"/>
+<line class="signal" x1="498.7" y1="252.0" x2="498.7" y2="100.0"/>
+<line class="signal" x1="367.1" y1="290.0" x2="367.1" y2="138.0"/>
+<polygon class="pl-obs-side" points="252.8,100.0 400.0,185.0 547.2,100.0 547.2,108.0 400.0,193.0 252.8,108.0"/><polygon class="pl-obs-top" points="400.0,15.0 547.2,100.0 400.0,185.0 252.8,100.0"/>
+<g transform="matrix(0.866 0.5 -0.866 0.5 400 100)">
+<polyline class="trace-line" points="-68,-60 -48,-66 -30,-52 -12,-70 8,-58 28,-74 48,-62 68,-68"/>
+<rect class="trace-log" x="-68" y="-34" width="60" height="5" rx="2.5"/>
+<rect class="trace-log" x="-68" y="-23" width="43" height="5" rx="2.5"/>
+<rect class="trace-log" x="-68" y="-12" width="73" height="5" rx="2.5"/>
+<rect class="trace-log" x="-68" y="-1" width="52" height="5" rx="2.5"/>
+<rect class="trace-log" x="-68" y="10" width="64" height="5" rx="2.5"/>
+<rect class="trace-span" x="-68" y="30" width="120" height="6" rx="3"/>
+<rect class="trace-span" x="-54" y="41" width="64" height="6" rx="3"/>
+<rect class="trace-span" x="-38" y="52" width="40" height="6" rx="3"/>
+<rect class="trace-span" x="-16" y="63" width="58" height="6" rx="3"/>
+</g>
+</g>
+<g class="layer l-del" style="--i:9">
+<polygon class="git-side" points="67.5,100.0 105.6,122.0 143.7,100.0 143.7,140.0 105.6,162.0 67.5,140.0"/><polygon class="git-top" points="105.6,78.0 143.7,100.0 105.6,122.0 67.5,100.0"/>
+<g transform="matrix(0.866 0.5 -0.866 0.5 400 230)">
+<g transform="translate(-300 40)"><path class="git-glyph" d="M-10,-10 L10,-10 M-10,-10 L-10,10 M-10,0 L4,0"/><circle class="git-dot" cx="-10" cy="-10" r="3.2"/><circle class="git-dot" cx="10" cy="-10" r="3.2"/><circle class="git-dot" cx="-10" cy="10" r="3.2"/><circle class="git-dot" cx="4" cy="0" r="3.2"/></g>
+</g>
+</g>
+<g class="layer l-sec" style="--i:4">
+<path class="shield" transform="translate(400.0 432.0)" d="M0,-15 L12,-10 L12,0 C12,8 6,13 0,16 C-6,13 -12,8 -12,0 L-12,-10 Z"/>
+<path class="shield-tick" transform="translate(400.0 432.0)" d="M-5,0 L-1,4 L6,-4"/>
+</g>
+<g class="layer l-base" style="--i:11" aria-hidden="true">
+<text class="dg-label lb-base" x="40" y="468" text-anchor="start">AWS, multi-AZ</text>
+<text class="dg-label lb-base" x="640" y="320" text-anchor="start">EKS clusters</text>
+<text class="dg-label lb-base" x="560" y="548" text-anchor="start">Aurora data layer</text>
+</g>
+<g class="layer l-obs" style="--i:11" aria-hidden="true">
+<text class="dg-label lb-obs" x="555" y="106" text-anchor="start">~2 TB/day telemetry</text>
+</g>
+<g class="layer l-del" style="--i:11" aria-hidden="true">
+<text class="dg-label lb-del" x="97" y="42" text-anchor="middle">Git to ArgoCD</text>
+</g>
+<g class="layer l-sec" style="--i:11" aria-hidden="true">
+<text class="dg-label lb-sec" x="422" y="438" text-anchor="start">WAF, OIDC, Falco</text>
+</g>
+<g class="layer l-cost" style="--i:11" aria-hidden="true">
+<text class="dg-label lb-cost" x="162" y="318" text-anchor="end">Spot and on-demand<tspan x="162" dy="19">node pools</tspan></text>
+</g>
+<!-- diagram:end -->
+        </svg>
+      </div>
+    </figure>
+
+    <!-- One line per key; each key's detail is its caption below. With script
+         the captions share one slot and show for the key in use; without it
+         they read as a plain list. -->
+    <div class="legend">
+      <ul class="legend__list">
+        <li><button class="key" type="button" data-layer="base" aria-controls="stack" aria-pressed="false" aria-describedby="cap-base">Cloud &amp; Kubernetes</button></li>
+        <li><button class="key" type="button" data-layer="del" aria-controls="stack" aria-pressed="false" aria-describedby="cap-del">GitOps delivery</button></li>
+        <li><button class="key" type="button" data-layer="obs" aria-controls="stack" aria-pressed="false" aria-describedby="cap-obs">Observability</button></li>
+        <li><button class="key" type="button" data-layer="sec" aria-controls="stack" aria-pressed="false" aria-describedby="cap-sec">Security</button></li>
+        <li><button class="key" type="button" data-layer="cost" aria-controls="stack" aria-pressed="false" aria-describedby="cap-cost">Cost</button></li>
+      </ul>
+      <div class="legend__caps">
+        <p class="legend__hint" hidden>Point at, focus, or tap a layer to isolate it in the drawing.</p>
+        <p class="cap" id="cap-base" data-layer="base"><strong>Cloud &amp; Kubernetes.</strong> Multiple AWS EKS clusters across multiple environments, running every company application on a managed Aurora data layer. Multi-AZ, 99.99% availability.</p>
+        <p class="cap" id="cap-del" data-layer="del"><strong>GitOps delivery.</strong> Releases frozen at exact commits, shipped through GitHub Actions and ArgoCD; infrastructure is Terraform.</p>
+        <p class="cap" id="cap-obs" data-layer="obs"><strong>Observability.</strong> ~2 TB/day of logs, metrics and traces, eBPF-collected with no manual instrumentation.</p>
+        <p class="cap" id="cap-sec" data-layer="sec"><strong>Security.</strong> CloudFront and AWS WAF at the edge, OIDC and Okta for access, Falco at runtime.</p>
+        <p class="cap" id="cap-cost" data-layer="cost"><strong>Cost.</strong> ~80% lower AWS spend. Spot for tolerant workloads, an on-demand pool for stateful ones, databases sized by measurement.</p>
       </div>
     </div>
   </section>
 
-  <!-- T4 · Numbered stat strip, 3-up. The fourth number is the hero figure. -->
-  <section class="section section--impact" id="impact" aria-labelledby="impact-title">
-    <div class="section__head">
-      <h2 class="section__title" id="impact-title">Impact</h2>
-      <p class="section__deck">Outcomes from platforms I designed, deployed, and operated.</p>
+  <!-- About. The rest of the introduction, and the figures that describe the
+       practice rather than the platform. -->
+  <section class="about paper paper--alt" aria-labelledby="about-title">
+    <h2 class="visually-hidden" id="about-title">About</h2>
+    <div class="about__text">
+      <p class="about__lead">Ten-plus years across SRE, DevOps, cloud infrastructure, and observability, building in-house and eBPF-based observability, CI/CD, and infrastructure-as-code automation for enterprise-scale environments.</p>
+      <p>The work is reliability, security, cost efficiency, and performance. Day to day that covers the whole path: the release pipeline, the edge (CloudFront and AWS WAF), the Kubernetes estate, and the managed data layer beneath it.</p>
     </div>
-    <ul class="stats">
-      <li class="stat">
-        <p class="stat__value"><span class="stat__num" data-count-to="80" data-count-decimals="0" aria-hidden="true">80</span><span class="stat__unit" aria-hidden="true">%</span><span class="visually-hidden">80 percent</span></p>
-        <h3 class="stat__label">Reduction in AWS cloud spend</h3>
-        <p class="stat__note">Rightsizing, Spot and Savings Plans, storage tiering.</p>
-      </li>
-      <li class="stat">
-        <p class="stat__value stat__value--word">multi&#8209;AZ</p>
-        <h3 class="stat__label">DR and HA architected end to end</h3>
-        <p class="stat__note">Automated failover with tested restore runbooks.</p>
-      </li>
-      <li class="stat">
-        <p class="stat__value"><span class="stat__num" data-count-to="12" data-count-decimals="0" aria-hidden="true">12</span><span class="stat__unit" aria-hidden="true">+</span><span class="visually-hidden">12 or more</span></p>
-        <h3 class="stat__label">Internal clients onboarded to platform</h3>
-        <p class="stat__note">Onboarded and supported on shared platform tooling.</p>
-      </li>
-    </ul>
+    <dl class="about__figures">
+      <div class="metric" data-layer="base"><dt>DR and HA architected end to end: automated failover with tested restore runbooks</dt><dd class="metric__word">multi&#8209;AZ</dd></div>
+      <div class="metric" data-layer="del"><dt>internal clients onboarded and supported on shared platform tooling</dt><dd>12+</dd></div>
+      <div class="metric"><dt>engineers in the team I lead across SRE, DevOps and cloud architecture</dt><dd>~20</dd></div>
+    </dl>
   </section>
 
-  <!-- Scale readout. Same stat component as Impact, one type-tier down —
-       these numbers qualify the outcomes above rather than competing with them. -->
-  <section class="section section--platform" id="platform" aria-labelledby="platform-title">
+  <!-- Selected work. Rfe Technology, described anonymously: no internal names.
+       Each item leads with its outcome; the full account sits behind Read more. -->
+  <section class="section paper" id="work" aria-labelledby="work-title">
     <div class="section__head">
-      <h2 class="section__title" id="platform-title">Platform</h2>
-      <p class="section__deck">The system behind those numbers: multiple AWS EKS clusters across multiple environments, running every company application.</p>
-    </div>
-    <ul class="stats stats--scale">
-      <li class="stat">
-        <p class="stat__value"><span class="stat__approx" aria-hidden="true">~</span><span class="stat__num" data-count-to="200" data-count-decimals="0" aria-hidden="true">200</span><span class="visually-hidden">approximately 200</span></p>
-        <h3 class="stat__label">Nodes under management</h3>
-        <p class="stat__note">Across the EKS cluster estate.</p>
-      </li>
-      <li class="stat">
-        <p class="stat__value"><span class="stat__approx" aria-hidden="true">~</span><span class="stat__num" data-count-to="2" data-count-decimals="0" aria-hidden="true">2</span><span class="stat__unit" aria-hidden="true">TB</span><span class="visually-hidden">approximately 2 terabytes</span></p>
-        <h3 class="stat__label">Telemetry ingested per day</h3>
-        <p class="stat__note">Logs, metrics, and traces.</p>
-      </li>
-      <li class="stat">
-        <p class="stat__value"><span class="stat__approx" aria-hidden="true">~</span><span class="stat__num" data-count-to="20" data-count-decimals="0" aria-hidden="true">20</span><span class="visually-hidden">approximately 20</span></p>
-        <h3 class="stat__label">Engineers in the team I lead</h3>
-        <p class="stat__note">The scope: SRE practice, DevOps pipelines, AWS cloud architecture.</p>
-      </li>
-    </ul>
-  </section>
-
-  <!-- Case studies. Two blocks, hairline-separated like every other list on the
-       page. Their interiors differ on purpose: the first is a lever list, the
-       second reuses the F3 spec-sheet rows the Stack section used to carry. -->
-  <section class="section section--cases" id="cases" aria-labelledby="cases-title">
-    <div class="section__head">
-      <h2 class="section__title" id="cases-title">Case studies</h2>
-      <p class="section__deck">Two pieces of work on the current platform, in more detail.</p>
+      <h2 class="section__title" id="work-title">Selected work</h2>
+      <p class="section__deck">Finished work at Rfe Technology, tagged with the layer of the stack it changed.</p>
     </div>
 
     <div class="cases">
-      <article class="case">
+      <article class="case" data-layer="cost">
+        <p class="tag">Cost</p>
         <h3 class="case__title">Cutting AWS spend by roughly 80%</h3>
-        <p class="case__org">Rfe Technology <span class="case__place">· the EKS cluster estate</span></p>
         <p class="case__lede">Every company application runs on this estate. The judgement that mattered was segmentation: workloads that tolerate interruption go to Spot, and persistent and stateful workloads keep an on-demand pool of their own.</p>
-
-        <h4 class="case__label">Levers</h4>
-        <ul class="case__points">
-          <li>Rightsizing the cluster.</li>
-          <li>Spot instances for suitable workloads.</li>
-          <li>A separate on-demand instance pool for persistent and stateful workloads — deliberately kept off Spot.</li>
-          <li>Better consolidation policies, for tighter bin-packing across nodes.</li>
-          <li>Migration to Graviton instances.</li>
-          <li>Savings Plans adoption.</li>
-          <li>Storage tiering.</li>
-          <li>Ongoing cost governance against industry best practice.</li>
-        </ul>
-
-        <p class="case__result"><span class="case__result-key">Result</span>AWS cloud spend down by roughly 80%.</p>
+        <details class="more">
+          <summary>Read more<span class="visually-hidden"> about cutting AWS spend</span></summary>
+          <div class="more__body">
+            <p>The levers:</p>
+            <ul class="bullets">
+              <li>Rightsizing the cluster</li>
+              <li>Spot instances for suitable workloads</li>
+              <li>A separate on-demand pool for persistent and stateful workloads, deliberately kept off Spot</li>
+              <li>Better consolidation policies, for tighter bin-packing across nodes</li>
+              <li>Migration to Graviton instances</li>
+              <li>Savings Plans adoption</li>
+              <li>Storage tiering</li>
+              <li>Ongoing cost governance against industry best practice</li>
+            </ul>
+            <p><strong>Result:</strong> AWS cloud spend down by roughly 80%.</p>
+          </div>
+        </details>
       </article>
 
-      <article class="case">
+      <article class="case" data-layer="obs">
+        <p class="tag">Observability</p>
         <h3 class="case__title">Correlated telemetry with no application instrumentation</h3>
-        <p class="case__org">Rfe Technology <span class="case__place">· eBPF observability</span></p>
+        <p class="case__outcome">Full visibility: deep, low-overhead, code-free monitoring.</p>
         <p class="case__lede">The signals were being collected; the thread between them was not. The fix had to land without adding manual instrumentation to application code.</p>
-
-        <dl class="spec spec--case">
-          <div class="spec__row">
-            <dt class="spec__key">Before</dt>
-            <dd class="spec__val spec__val--prose">A Grafana-based stack. The telemetry it produced was not rich enough to work from.</dd>
+        <details class="more">
+          <summary>Read more<span class="visually-hidden"> about correlated telemetry</span></summary>
+          <div class="more__body">
+            <dl class="steps">
+              <div><dt>Before</dt><dd>A Grafana-based stack. The telemetry it produced was not rich enough to work from.</dd></div>
+              <div><dt>Problem</dt><dd>Context was lost between logs, metrics, and traces. The three signals did not correlate.</dd></div>
+              <div><dt>Approach</dt><dd>Evaluated eBPF-based tooling, then implemented Groundcover in a BYOC (bring-your-own-cloud) deployment across the organisation.</dd></div>
+              <div><dt>Result</dt><dd>Full visibility with no manual instrumentation: deep, low-overhead, code-free monitoring.</dd></div>
+            </dl>
           </div>
-          <div class="spec__row">
-            <dt class="spec__key">Problem</dt>
-            <dd class="spec__val spec__val--prose">Context was lost between logs, metrics, and traces. The three signals did not correlate.</dd>
-          </div>
-          <div class="spec__row">
-            <dt class="spec__key">Approach</dt>
-            <dd class="spec__val spec__val--prose">Evaluated eBPF-based tooling, then implemented <span class="tool tool--inline">Groundcover</span> in a BYOC — bring-your-own-cloud — deployment across the organisation.</dd>
-          </div>
-        </dl>
-
-        <p class="case__result"><span class="case__result-key">Result</span>Full visibility with no manual instrumentation: deep, low-overhead, code-free monitoring.</p>
-
-        <!-- The one stated conviction on the page. It sits here because this is
-             the case that argues it; it is not a floating pull quote. -->
-        <p class="case__pov">Observability you have to instrument by hand is observability you won't have when it matters.</p>
+        </details>
+        <p class="case__pov">Observability you have to instrument by hand is observability you won’t have when it matters.</p>
       </article>
     </div>
+
+<!-- work-more:begin -->
+    <div class="shipped">
+      <article class="ship" data-layer="del">
+        <figure class="vg night" data-layer="del">
+          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="A release frozen from main at exact commits, promoted to sixteen production services, with a patch feeding the release and a rollback returning to it.">
+<!-- vg:release:begin -->
+<g class="vg-plate"><polygon class="f-l" points="46.8,156.0 91.8,182.0 91.8,188.0 46.8,162.0"/><polygon class="f-r" points="136.8,156.0 91.8,182.0 91.8,188.0 136.8,162.0"/><polygon class="f-t" points="91.8,130.0 136.8,156.0 91.8,182.0 46.8,156.0"/></g>
+<g class="c-mute"><polygon class="f-l" points="74.5,154.0 81.4,158.0 81.4,166.0 74.5,162.0"/><polygon class="f-r" points="88.3,154.0 81.4,158.0 81.4,166.0 88.3,162.0"/><polygon class="f-t" points="81.4,150.0 88.3,154.0 81.4,158.0 74.5,154.0"/></g>
+<g class="c-mute"><polygon class="f-l" points="86.6,147.0 93.5,151.0 93.5,159.0 86.6,155.0"/><polygon class="f-r" points="100.5,147.0 93.5,151.0 93.5,159.0 100.5,155.0"/><polygon class="f-t" points="93.5,143.0 100.5,147.0 93.5,151.0 86.6,147.0"/></g>
+<g class="c-mute"><polygon class="f-l" points="98.7,140.0 105.6,144.0 105.6,152.0 98.7,148.0"/><polygon class="f-r" points="112.6,140.0 105.6,144.0 105.6,152.0 112.6,148.0"/><polygon class="f-t" points="105.6,136.0 112.6,140.0 105.6,144.0 98.7,140.0"/></g>
+<g class="vg-plate"><polygon class="f-l" points="129.9,112.0 168.0,134.0 168.0,140.0 129.9,118.0"/><polygon class="f-r" points="206.1,112.0 168.0,134.0 168.0,140.0 206.1,118.0"/><polygon class="f-t" points="168.0,90.0 206.1,112.0 168.0,134.0 129.9,112.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="148.9,82.0 168.0,93.0 168.0,123.0 148.9,112.0"/><polygon class="f-r" points="187.1,82.0 168.0,93.0 168.0,123.0 187.1,112.0"/><polygon class="f-t" points="168.0,71.0 187.1,82.0 168.0,93.0 148.9,82.0"/></g>
+<g class="vg-plate"><polygon class="f-l" points="195.7,66.0 247.7,96.0 247.7,102.0 195.7,72.0"/><polygon class="f-r" points="299.6,66.0 247.7,96.0 247.7,102.0 299.6,72.0"/><polygon class="f-t" points="247.7,36.0 299.6,66.0 247.7,96.0 195.7,66.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="240.4,38.0 247.7,42.2 247.7,51.2 240.4,47.0"/><polygon class="f-r" points="254.9,38.0 247.7,42.2 247.7,51.2 254.9,47.0"/><polygon class="f-t" points="247.7,33.8 254.9,38.0 247.7,42.2 240.4,38.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="229.1,44.5 236.4,48.7 236.4,57.7 229.1,53.5"/><polygon class="f-r" points="243.7,44.5 236.4,48.7 236.4,57.7 243.7,53.5"/><polygon class="f-t" points="236.4,40.3 243.7,44.5 236.4,48.7 229.1,44.5"/></g>
+<g class="c-hue"><polygon class="f-l" points="217.9,51.0 225.2,55.2 225.2,64.2 217.9,60.0"/><polygon class="f-r" points="232.4,51.0 225.2,55.2 225.2,64.2 232.4,60.0"/><polygon class="f-t" points="225.2,46.8 232.4,51.0 225.2,55.2 217.9,51.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="206.6,57.5 213.9,61.7 213.9,70.7 206.6,66.5"/><polygon class="f-r" points="221.2,57.5 213.9,61.7 213.9,70.7 221.2,66.5"/><polygon class="f-t" points="213.9,53.3 221.2,57.5 213.9,61.7 206.6,57.5"/></g>
+<g class="c-hue"><polygon class="f-l" points="251.7,44.5 258.9,48.7 258.9,57.7 251.7,53.5"/><polygon class="f-r" points="266.2,44.5 258.9,48.7 258.9,57.7 266.2,53.5"/><polygon class="f-t" points="258.9,40.3 266.2,44.5 258.9,48.7 251.7,44.5"/></g>
+<g class="c-hue"><polygon class="f-l" points="240.4,51.0 247.7,55.2 247.7,64.2 240.4,60.0"/><polygon class="f-r" points="254.9,51.0 247.7,55.2 247.7,64.2 254.9,60.0"/><polygon class="f-t" points="247.7,46.8 254.9,51.0 247.7,55.2 240.4,51.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="229.1,57.5 236.4,61.7 236.4,70.7 229.1,66.5"/><polygon class="f-r" points="243.7,57.5 236.4,61.7 236.4,70.7 243.7,66.5"/><polygon class="f-t" points="236.4,53.3 243.7,57.5 236.4,61.7 229.1,57.5"/></g>
+<g class="c-hue"><polygon class="f-l" points="217.9,64.0 225.2,68.2 225.2,77.2 217.9,73.0"/><polygon class="f-r" points="232.4,64.0 225.2,68.2 225.2,77.2 232.4,73.0"/><polygon class="f-t" points="225.2,59.8 232.4,64.0 225.2,68.2 217.9,64.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="262.9,51.0 270.2,55.2 270.2,64.2 262.9,60.0"/><polygon class="f-r" points="277.5,51.0 270.2,55.2 270.2,64.2 277.5,60.0"/><polygon class="f-t" points="270.2,46.8 277.5,51.0 270.2,55.2 262.9,51.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="251.7,57.5 258.9,61.7 258.9,70.7 251.7,66.5"/><polygon class="f-r" points="266.2,57.5 258.9,61.7 258.9,70.7 266.2,66.5"/><polygon class="f-t" points="258.9,53.3 266.2,57.5 258.9,61.7 251.7,57.5"/></g>
+<g class="c-hue"><polygon class="f-l" points="240.4,64.0 247.7,68.2 247.7,77.2 240.4,73.0"/><polygon class="f-r" points="254.9,64.0 247.7,68.2 247.7,77.2 254.9,73.0"/><polygon class="f-t" points="247.7,59.8 254.9,64.0 247.7,68.2 240.4,64.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="229.1,70.5 236.4,74.7 236.4,83.7 229.1,79.5"/><polygon class="f-r" points="243.7,70.5 236.4,74.7 236.4,83.7 243.7,79.5"/><polygon class="f-t" points="236.4,66.3 243.7,70.5 236.4,74.7 229.1,70.5"/></g>
+<g class="c-hue"><polygon class="f-l" points="274.2,57.5 281.4,61.7 281.4,70.7 274.2,66.5"/><polygon class="f-r" points="288.7,57.5 281.4,61.7 281.4,70.7 288.7,66.5"/><polygon class="f-t" points="281.4,53.3 288.7,57.5 281.4,61.7 274.2,57.5"/></g>
+<g class="c-hue"><polygon class="f-l" points="262.9,64.0 270.2,68.2 270.2,77.2 262.9,73.0"/><polygon class="f-r" points="277.5,64.0 270.2,68.2 270.2,77.2 277.5,73.0"/><polygon class="f-t" points="270.2,59.8 277.5,64.0 270.2,68.2 262.9,64.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="251.7,70.5 258.9,74.7 258.9,83.7 251.7,79.5"/><polygon class="f-r" points="266.2,70.5 258.9,74.7 258.9,83.7 266.2,79.5"/><polygon class="f-t" points="258.9,66.3 266.2,70.5 258.9,74.7 251.7,70.5"/></g>
+<g class="c-hue"><polygon class="f-l" points="240.4,77.0 247.7,81.2 247.7,90.2 240.4,86.0"/><polygon class="f-r" points="254.9,77.0 247.7,81.2 247.7,90.2 254.9,86.0"/><polygon class="f-t" points="247.7,72.8 254.9,77.0 247.7,81.2 240.4,77.0"/></g>
+<g class="vg-plate"><polygon class="f-l" points="199.2,146.0 220.0,158.0 220.0,164.0 199.2,152.0"/><polygon class="f-r" points="240.7,146.0 220.0,158.0 220.0,164.0 240.7,152.0"/><polygon class="f-t" points="220.0,134.0 240.7,146.0 220.0,158.0 199.2,146.0"/></g>
+<g class="c-mute"><polygon class="f-l" points="213.0,138.0 220.0,142.0 220.0,150.0 213.0,146.0"/><polygon class="f-r" points="226.9,138.0 220.0,142.0 220.0,150.0 226.9,146.0"/><polygon class="f-t" points="220.0,134.0 226.9,138.0 220.0,142.0 213.0,138.0"/></g>
+<polyline class="vg-flow" points="117.8,139.0 143.8,124.0"/>
+<polygon class="vg-head" points="143.8,124.0 138.2,132.4 133.7,124.6"/>
+<polyline class="vg-flow" points="190.5,97.0 218.2,81.0"/>
+<polygon class="vg-head" points="218.2,81.0 212.7,89.4 208.2,81.6"/>
+<polyline class="vg-flow" points="206.1,136.0 177.5,119.5"/>
+<polygon class="vg-head" points="177.5,119.5 187.6,120.1 183.1,127.9"/>
+<path class="vg-flow" d="M242.5,43.0 Q207.0,9.0 171.5,68.0"/>
+<polygon class="vg-head" points="171.5,68.0 172.2,58.0 180.0,62.6"/>
+<text class="vg-label vg-label--mute" x="30" y="150" text-anchor="start">main</text>
+<text class="vg-label " x="112" y="104" text-anchor="end">freeze</text>
+<text class="vg-label " x="230" y="108" text-anchor="start">promote</text>
+<text class="vg-label " x="254" y="150" text-anchor="start">patch</text>
+<text class="vg-label " x="224" y="22" text-anchor="middle">rollback</text>
+<text class="vg-label vg-label--hue" x="348" y="44" text-anchor="end">16 services</text>
+<!-- vg:release:end -->
+          </svg>
+        </figure>
+        <p class="tag">GitOps delivery</p>
+        <h3 class="ship__title">A release pipeline that ships exactly what was tested</h3>
+        <p class="ship__outcome">Merged into all sixteen production services</p>
+        <p class="ship__story">I rebuilt production releases around one reusable GitHub Actions workflow.</p>
+        <p class="ship__tools"><span>Tools</span> GitHub Actions (reusable workflows), Amazon ECR, ArgoCD, Helm, Git</p>
+        <details class="more">
+          <summary>Read more<span class="visually-hidden"> about the release pipeline</span></summary>
+          <div class="more__body">
+            <p>A release is frozen at exact commit SHAs, shared libraries included, and later promoted from that tag, never from the tip of main. Re-running a promotion reuses builds already made from the same commit. Patches take an explicit list of commits or a hotfix branch. Rollback is a GitOps revert that ArgoCD follows. Guards refuse a redeploy that would move production backwards, and check library tags before any tag is created.</p>
+            <p><strong>Outcome:</strong> merged into all sixteen production services. The full path (develop, freeze, promote, patch, rollback) was validated end to end, and the team has a step-by-step release guide and a cutover checklist.</p>
+          </div>
+        </details>
+      </article>
+      <article class="ship" data-layer="cost">
+        <figure class="vg night" data-layer="cost">
+          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Four Aurora clusters beside fifteen days of measured I/O, drawn under the I/O-Optimized break-even line.">
+<!-- vg:sizing:begin -->
+<g class="vg-plate"><polygon class="f-l" points="63.5,162.0 84.3,174.0 84.3,180.0 63.5,168.0"/><polygon class="f-r" points="243.6,82.0 84.3,174.0 84.3,180.0 243.6,88.0"/><polygon class="f-t" points="222.8,70.0 243.6,82.0 84.3,174.0 63.5,162.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="80.8,140.0 87.8,144.0 87.8,164.0 80.8,160.0"/><polygon class="f-r" points="93.8,140.5 87.8,144.0 87.8,164.0 93.8,160.5"/><polygon class="f-t" points="86.9,136.5 93.8,140.5 87.8,144.0 80.8,140.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="90.9,129.7 97.8,133.7 97.8,158.2 90.9,154.2"/><polygon class="f-r" points="103.9,130.2 97.8,133.7 97.8,158.2 103.9,154.7"/><polygon class="f-t" points="96.9,126.2 103.9,130.2 97.8,133.7 90.9,129.7"/></g>
+<g class="c-hue"><polygon class="f-l" points="100.9,119.4 107.8,123.4 107.8,152.4 100.9,148.4"/><polygon class="f-r" points="113.9,119.9 107.8,123.4 107.8,152.4 113.9,148.9"/><polygon class="f-t" points="107.0,115.9 113.9,119.9 107.8,123.4 100.9,119.4"/></g>
+<g class="c-hue"><polygon class="f-l" points="111.0,120.3 117.9,124.3 117.9,146.6 111.0,142.6"/><polygon class="f-r" points="124.0,120.8 117.9,124.3 117.9,146.6 124.0,143.1"/><polygon class="f-t" points="117.0,116.8 124.0,120.8 117.9,124.3 111.0,120.3"/></g>
+<g class="c-hue"><polygon class="f-l" points="121.0,110.1 127.9,114.1 127.9,140.8 121.0,136.8"/><polygon class="f-r" points="134.0,110.6 127.9,114.1 127.9,140.8 134.0,137.3"/><polygon class="f-t" points="127.1,106.6 134.0,110.6 127.9,114.1 121.0,110.1"/></g>
+<g class="c-hue"><polygon class="f-l" points="131.1,111.0 138.0,115.0 138.0,135.0 131.1,131.0"/><polygon class="f-r" points="144.0,111.5 138.0,115.0 138.0,135.0 144.0,131.5"/><polygon class="f-t" points="137.1,107.5 144.0,111.5 138.0,115.0 131.1,111.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="141.1,100.7 148.0,104.7 148.0,129.2 141.1,125.2"/><polygon class="f-r" points="154.1,101.2 148.0,104.7 148.0,129.2 154.1,125.7"/><polygon class="f-t" points="147.2,97.2 154.1,101.2 148.0,104.7 141.1,100.7"/></g>
+<g class="c-hue"><polygon class="f-l" points="151.1,90.4 158.1,94.4 158.1,123.4 151.1,119.4"/><polygon class="f-r" points="164.1,90.9 158.1,94.4 158.1,123.4 164.1,119.9"/><polygon class="f-t" points="157.2,86.9 164.1,90.9 158.1,94.4 151.1,90.4"/></g>
+<g class="c-hue"><polygon class="f-l" points="161.2,91.3 168.1,95.3 168.1,117.6 161.2,113.6"/><polygon class="f-r" points="174.2,91.8 168.1,95.3 168.1,117.6 174.2,114.1"/><polygon class="f-t" points="167.3,87.8 174.2,91.8 168.1,95.3 161.2,91.3"/></g>
+<g class="c-hue"><polygon class="f-l" points="171.2,81.1 178.2,85.1 178.2,111.8 171.2,107.8"/><polygon class="f-r" points="184.2,81.6 178.2,85.1 178.2,111.8 184.2,108.3"/><polygon class="f-t" points="177.3,77.6 184.2,81.6 178.2,85.1 171.2,81.1"/></g>
+<g class="c-hue"><polygon class="f-l" points="181.3,82.0 188.2,86.0 188.2,106.0 181.3,102.0"/><polygon class="f-r" points="194.3,82.5 188.2,86.0 188.2,106.0 194.3,102.5"/><polygon class="f-t" points="187.3,78.5 194.3,82.5 188.2,86.0 181.3,82.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="191.3,71.7 198.3,75.7 198.3,100.2 191.3,96.2"/><polygon class="f-r" points="204.3,72.2 198.3,75.7 198.3,100.2 204.3,96.7"/><polygon class="f-t" points="197.4,68.2 204.3,72.2 198.3,75.7 191.3,71.7"/></g>
+<g class="c-hue"><polygon class="f-l" points="201.4,61.4 208.3,65.4 208.3,94.4 201.4,90.4"/><polygon class="f-r" points="214.4,61.9 208.3,65.4 208.3,94.4 214.4,90.9"/><polygon class="f-t" points="207.4,57.9 214.4,61.9 208.3,65.4 201.4,61.4"/></g>
+<g class="c-hue"><polygon class="f-l" points="211.4,62.4 218.3,66.4 218.3,88.6 211.4,84.6"/><polygon class="f-r" points="224.4,62.9 218.3,66.4 218.3,88.6 224.4,85.1"/><polygon class="f-t" points="217.5,58.9 224.4,62.9 218.3,66.4 211.4,62.4"/></g>
+<g class="c-hue"><polygon class="f-l" points="221.5,52.0 228.4,56.0 228.4,82.8 221.5,78.8"/><polygon class="f-r" points="234.5,52.5 228.4,56.0 228.4,82.8 234.5,79.3"/><polygon class="f-t" points="227.5,48.5 234.5,52.5 228.4,56.0 221.5,52.0"/></g>
+<line class="vg-rule" x1="73.9" y1="122.0" x2="233.2" y2="30.0"/>
+<g class="vg-plate"><polygon class="f-l" points="170.9,152.0 219.4,180.0 219.4,186.0 170.9,158.0"/><polygon class="f-r" points="267.9,152.0 219.4,180.0 219.4,186.0 267.9,158.0"/><polygon class="f-t" points="219.4,124.0 267.9,152.0 219.4,180.0 170.9,152.0"/></g>
+<g class="c-base"><path class="f-l" d="M205.9,118.0 V138.0 A13.5 7.8 0 0 0 232.9,138.0 V118.0 Z"/><ellipse class="f-t" cx="219.4" cy="118.0" rx="13.5" ry="7.8"/></g>
+<g class="c-base"><path class="f-l" d="M230.2,132.0 V152.0 A13.5 7.8 0 0 0 257.1,152.0 V132.0 Z"/><ellipse class="f-t" cx="243.6" cy="132.0" rx="13.5" ry="7.8"/></g>
+<g class="c-base"><path class="f-l" d="M181.7,132.0 V152.0 A13.5 7.8 0 0 0 208.6,152.0 V132.0 Z"/><ellipse class="f-t" cx="195.1" cy="132.0" rx="13.5" ry="7.8"/></g>
+<g class="c-base"><path class="f-l" d="M205.9,146.0 V166.0 A13.5 7.8 0 0 0 232.9,166.0 V146.0 Z"/><ellipse class="f-t" cx="219.4" cy="146.0" rx="13.5" ry="7.8"/></g>
+<text class="vg-label vg-label--mute" x="239" y="35" text-anchor="start">break-even</text>
+<text class="vg-label vg-label--hue" x="16" y="192" text-anchor="start">15 days of I/O</text>
+<text class="vg-label vg-label--base" x="348" y="172" text-anchor="end">4 clusters</text>
+<text class="vg-label vg-label--mute" x="348" y="190" text-anchor="end">Standard storage</text>
+<!-- vg:sizing:end -->
+          </svg>
+        </figure>
+        <p class="tag">Cost</p>
+        <h3 class="ship__title">Databases sized by measurement</h3>
+        <p class="ship__outcome">Standard storage live on every Aurora cluster</p>
+        <p class="ship__story">I measured fifteen days of real I/O on the Aurora PostgreSQL fleet against the I/O-Optimized break-even point, then moved all four clusters to Standard storage.</p>
+        <p class="ship__tools"><span>Tools</span> Aurora PostgreSQL, Aurora Serverless v2, Terraform, GitHub Actions, CloudWatch</p>
+        <details class="more">
+          <summary>Read more<span class="visually-hidden"> about database sizing</span></summary>
+          <div class="more__body">
+            <p>Terraform and live state were left in agreement. The development databases moved to Aurora Serverless v2. I also hardened the workflow that scales the development data plane: a long run now keeps valid credentials, and treats a failed API call as an error rather than as a finished step.</p>
+            <p><strong>Outcome:</strong> Standard storage live on every cluster, development running on Serverless v2, and the repaired scale-down ran clean end to end.</p>
+          </div>
+        </details>
+      </article>
+      <article class="ship" data-layer="sec">
+        <figure class="vg night" data-layer="sec">
+          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Traffic passing through CloudFront and AWS WAF, whose vetted rules move from Count to Block, before it reaches the platform.">
+<!-- vg:edge:begin -->
+<g class="vg-plate"><polygon class="f-l" points="36.5,34.0 76.3,57.0 76.3,63.0 36.5,40.0"/><polygon class="f-r" points="116.2,34.0 76.3,57.0 76.3,63.0 116.2,40.0"/><polygon class="f-t" points="76.3,11.0 116.2,34.0 76.3,57.0 36.5,34.0"/></g>
+<g class="c-mute"><polygon class="f-l" points="69.4,16.0 76.3,20.0 76.3,27.0 69.4,23.0"/><polygon class="f-r" points="83.3,16.0 76.3,20.0 76.3,27.0 83.3,23.0"/><polygon class="f-t" points="76.3,12.0 83.3,16.0 76.3,20.0 69.4,16.0"/></g>
+<g class="c-mute"><polygon class="f-l" points="88.5,27.0 95.4,31.0 95.4,38.0 88.5,34.0"/><polygon class="f-r" points="102.3,27.0 95.4,31.0 95.4,38.0 102.3,34.0"/><polygon class="f-t" points="95.4,23.0 102.3,27.0 95.4,31.0 88.5,27.0"/></g>
+<g class="c-mute"><polygon class="f-l" points="50.4,27.0 57.3,31.0 57.3,38.0 50.4,34.0"/><polygon class="f-r" points="64.2,27.0 57.3,31.0 57.3,38.0 64.2,34.0"/><polygon class="f-t" points="57.3,23.0 64.2,27.0 57.3,31.0 50.4,27.0"/></g>
+<g class="c-mute"><polygon class="f-l" points="69.4,38.0 76.3,42.0 76.3,49.0 69.4,45.0"/><polygon class="f-r" points="83.3,38.0 76.3,42.0 76.3,49.0 83.3,45.0"/><polygon class="f-t" points="76.3,34.0 83.3,38.0 76.3,42.0 69.4,38.0"/></g>
+<g class="vg-plate"><polygon class="f-l" points="168.1,138.0 246.1,183.0 246.1,189.0 168.1,144.0"/><polygon class="f-r" points="324.0,138.0 246.1,183.0 246.1,189.0 324.0,144.0"/><polygon class="f-t" points="246.1,93.0 324.0,138.0 246.1,183.0 168.1,138.0"/></g>
+<g class="c-base"><polygon class="f-l" points="234.0,97.0 246.1,104.0 246.1,118.0 234.0,111.0"/><polygon class="f-r" points="258.2,97.0 246.1,104.0 246.1,118.0 258.2,111.0"/><polygon class="f-t" points="246.1,90.0 258.2,97.0 246.1,104.0 234.0,97.0"/></g>
+<g class="c-base"><polygon class="f-l" points="211.4,110.0 223.6,117.0 223.6,131.0 211.4,124.0"/><polygon class="f-r" points="235.7,110.0 223.6,117.0 223.6,131.0 235.7,124.0"/><polygon class="f-t" points="223.6,103.0 235.7,110.0 223.6,117.0 211.4,110.0"/></g>
+<g class="c-base"><polygon class="f-l" points="188.9,123.0 201.1,130.0 201.1,144.0 188.9,137.0"/><polygon class="f-r" points="213.2,123.0 201.1,130.0 201.1,144.0 213.2,137.0"/><polygon class="f-t" points="201.1,116.0 213.2,123.0 201.1,130.0 188.9,123.0"/></g>
+<g class="c-base"><polygon class="f-l" points="256.5,110.0 268.6,117.0 268.6,131.0 256.5,124.0"/><polygon class="f-r" points="280.7,110.0 268.6,117.0 268.6,131.0 280.7,124.0"/><polygon class="f-t" points="268.6,103.0 280.7,110.0 268.6,117.0 256.5,110.0"/></g>
+<g class="c-base"><polygon class="f-l" points="234.0,123.0 246.1,130.0 246.1,144.0 234.0,137.0"/><polygon class="f-r" points="258.2,123.0 246.1,130.0 246.1,144.0 258.2,137.0"/><polygon class="f-t" points="246.1,116.0 258.2,123.0 246.1,130.0 234.0,123.0"/></g>
+<g class="c-base"><polygon class="f-l" points="211.4,136.0 223.6,143.0 223.6,157.0 211.4,150.0"/><polygon class="f-r" points="235.7,136.0 223.6,143.0 223.6,157.0 235.7,150.0"/><polygon class="f-t" points="223.6,129.0 235.7,136.0 223.6,143.0 211.4,136.0"/></g>
+<g class="c-base"><polygon class="f-l" points="279.0,123.0 291.1,130.0 291.1,144.0 279.0,137.0"/><polygon class="f-r" points="303.2,123.0 291.1,130.0 291.1,144.0 303.2,137.0"/><polygon class="f-t" points="291.1,116.0 303.2,123.0 291.1,130.0 279.0,123.0"/></g>
+<g class="c-base"><polygon class="f-l" points="256.5,136.0 268.6,143.0 268.6,157.0 256.5,150.0"/><polygon class="f-r" points="280.7,136.0 268.6,143.0 268.6,157.0 280.7,150.0"/><polygon class="f-t" points="268.6,129.0 280.7,136.0 268.6,143.0 256.5,136.0"/></g>
+<g class="c-base"><polygon class="f-l" points="234.0,149.0 246.1,156.0 246.1,170.0 234.0,163.0"/><polygon class="f-r" points="258.2,149.0 246.1,156.0 246.1,170.0 258.2,163.0"/><polygon class="f-t" points="246.1,142.0 258.2,149.0 246.1,156.0 234.0,149.0"/></g>
+<polyline class="vg-flow" points="99.7,43.5 163.8,80.5"/>
+<polyline class="vg-flow" points="184.6,92.5 208.8,106.5"/>
+<polygon class="vg-head" points="208.8,106.5 198.8,105.9 203.3,98.1"/>
+<g class="vg-wall"><polygon class="f-l" points="126.6,50.0 137.0,56.0 137.0,114.0 126.6,108.0"/><polygon class="f-r" points="213.2,12.0 137.0,56.0 137.0,114.0 213.2,70.0"/><polygon class="f-t" points="202.8,6.0 213.2,12.0 137.0,56.0 126.6,50.0"/></g>
+<g transform="matrix(-0.866 0.5 0 -1 171.6 94.0)">
+<rect class="vg-rule-on" x="-40" y="34" width="22" height="16" rx="2"/>
+<rect class="vg-rule-on" x="-12" y="34" width="22" height="16" rx="2"/>
+<rect class="vg-rule-off" x="16" y="34" width="22" height="16" rx="2"/>
+<rect class="vg-rule-on" x="-40" y="10" width="22" height="16" rx="2"/>
+<rect class="vg-rule-off" x="-12" y="10" width="22" height="16" rx="2"/>
+<rect class="vg-rule-on" x="16" y="10" width="22" height="16" rx="2"/>
+</g>
+<text class="vg-label vg-label--mute" x="16" y="104" text-anchor="start">CloudFront</text>
+<text class="vg-label vg-label--hue" x="228" y="30" text-anchor="start">AWS WAF</text>
+<text class="vg-label " x="228" y="48" text-anchor="start">Count to Block</text>
+<!-- vg:edge:end -->
+          </svg>
+        </figure>
+        <p class="tag">Security</p>
+        <h3 class="ship__title">Edge protection tuned on real traffic</h3>
+        <p class="ship__outcome">Enforcement live in development</p>
+        <p class="ship__story">I went through a week of production WAF traffic rule by rule and moved the vetted managed rules from Count to Block in development first.</p>
+        <p class="ship__tools"><span>Tools</span> AWS WAF (managed rule groups, Bot Control), CloudFront, CloudWatch dashboards, Terraform</p>
+        <details class="more">
+          <summary>Read more<span class="visually-hidden"> about edge protection</span></summary>
+          <div class="more__body">
+            <p>Traffic reaches the platform through CloudFront and AWS WAF. I also wrote a standing do-not-enable list for the rules that would block real customers, each with its measured reason.</p>
+            <p><strong>Outcome:</strong> enforcement live in development, and per-rule WAF dashboards live in development and production.</p>
+          </div>
+        </details>
+      </article>
+      <article class="ship" data-layer="obs">
+        <figure class="vg night" data-layer="obs">
+          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Three rebuilt dashboards, Golden Signals, Kubernetes and Dependencies, each with an overview row above engineering drill-downs.">
+<!-- vg:dashboards:begin -->
+<g class="vg-plate vg-plate--hue"><polygon class="f-l" points="27.1,127.0 127.6,185.0 127.6,189.0 27.1,131.0"/><polygon class="f-r" points="196.9,145.0 127.6,185.0 127.6,189.0 196.9,149.0"/><polygon class="f-t" points="96.4,87.0 196.9,145.0 127.6,185.0 27.1,127.0"/></g>
+<g transform="matrix(0.866 0.5 -0.866 0.5 112.0 136.0)">
+<rect class="vg-tile" x="-50" y="-33" width="30" height="16" rx="2"/>
+<rect class="vg-tile" x="-16" y="-33" width="30" height="16" rx="2"/>
+<rect class="vg-tile" x="18" y="-33" width="30" height="16" rx="2"/>
+<rect class="vg-panel" x="-50" y="-10" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="-46,3 -39,-2 -32,1 -24,-6"/>
+<rect class="vg-panel" x="-50" y="12" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="-46,25 -39,20 -32,23 -24,16"/>
+<rect class="vg-panel" x="-16" y="-10" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="-12,3 -5,-2 2,1 10,-6"/>
+<rect class="vg-panel" x="-16" y="12" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="-12,25 -5,20 2,23 10,16"/>
+<rect class="vg-panel" x="18" y="-10" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="22,3 29,-2 36,1 44,-6"/>
+<rect class="vg-panel" x="18" y="12" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="22,25 29,20 36,23 44,16"/>
+</g>
+<text class="vg-label vg-label--mute" x="209" y="151" text-anchor="start">Dependencies</text>
+<g class="vg-plate vg-plate--hue"><polygon class="f-l" points="27.1,87.0 127.6,145.0 127.6,149.0 27.1,91.0"/><polygon class="f-r" points="196.9,105.0 127.6,145.0 127.6,149.0 196.9,109.0"/><polygon class="f-t" points="96.4,47.0 196.9,105.0 127.6,145.0 27.1,87.0"/></g>
+<g transform="matrix(0.866 0.5 -0.866 0.5 112.0 96.0)">
+<rect class="vg-tile" x="-50" y="-33" width="30" height="16" rx="2"/>
+<rect class="vg-tile" x="-16" y="-33" width="30" height="16" rx="2"/>
+<rect class="vg-tile" x="18" y="-33" width="30" height="16" rx="2"/>
+<rect class="vg-panel" x="-50" y="-10" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="-46,3 -39,-2 -32,1 -24,-6"/>
+<rect class="vg-panel" x="-50" y="12" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="-46,25 -39,20 -32,23 -24,16"/>
+<rect class="vg-panel" x="-16" y="-10" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="-12,3 -5,-2 2,1 10,-6"/>
+<rect class="vg-panel" x="-16" y="12" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="-12,25 -5,20 2,23 10,16"/>
+<rect class="vg-panel" x="18" y="-10" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="22,3 29,-2 36,1 44,-6"/>
+<rect class="vg-panel" x="18" y="12" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="22,25 29,20 36,23 44,16"/>
+</g>
+<text class="vg-label vg-label--mute" x="209" y="111" text-anchor="start">Kubernetes</text>
+<g class="vg-plate vg-plate--hue"><polygon class="f-l" points="27.1,47.0 127.6,105.0 127.6,109.0 27.1,51.0"/><polygon class="f-r" points="196.9,65.0 127.6,105.0 127.6,109.0 196.9,69.0"/><polygon class="f-t" points="96.4,7.0 196.9,65.0 127.6,105.0 27.1,47.0"/></g>
+<g transform="matrix(0.866 0.5 -0.866 0.5 112.0 56.0)">
+<rect class="vg-tile" x="-50" y="-33" width="30" height="16" rx="2"/>
+<rect class="vg-tile" x="-16" y="-33" width="30" height="16" rx="2"/>
+<rect class="vg-tile" x="18" y="-33" width="30" height="16" rx="2"/>
+<rect class="vg-panel" x="-50" y="-10" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="-46,3 -39,-2 -32,1 -24,-6"/>
+<rect class="vg-panel" x="-50" y="12" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="-46,25 -39,20 -32,23 -24,16"/>
+<rect class="vg-panel" x="-16" y="-10" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="-12,3 -5,-2 2,1 10,-6"/>
+<rect class="vg-panel" x="-16" y="12" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="-12,25 -5,20 2,23 10,16"/>
+<rect class="vg-panel" x="18" y="-10" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="22,3 29,-2 36,1 44,-6"/>
+<rect class="vg-panel" x="18" y="12" width="30" height="18" rx="2"/>
+<polyline class="vg-spark" points="22,25 29,20 36,23 44,16"/>
+</g>
+<text class="vg-label vg-label--hue" x="209" y="71" text-anchor="start">Golden Signals</text>
+<!-- vg:dashboards:end -->
+          </svg>
+        </figure>
+        <p class="tag">Observability</p>
+        <h3 class="ship__title">Dashboards that answer the question</h3>
+        <p class="ship__outcome">All three dashboards rebuilt and live</p>
+        <p class="ship__story">I reviewed the shared Golden Signals, Kubernetes, and Dependencies dashboards in Groundcover for duplicate panels, dead data, and gaps, then rebuilt them to an approved change list.</p>
+        <p class="ship__tools"><span>Tools</span> Groundcover, PromQL, Groundcover API</p>
+        <details class="more">
+          <summary>Read more<span class="visually-hidden"> about the dashboards</span></summary>
+          <div class="more__body">
+            <p>A stakeholder overview row sits on top, engineering drill-downs below. Every query was validated against the API before and after the write. Each dashboard changed in a single revision that can be rolled back.</p>
+          </div>
+        </details>
+      </article>
+      <article class="ship" data-layer="del">
+        <figure class="vg night" data-layer="del">
+          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="ArgoCD applying identity and secret resources in ordered sync waves and the migration job as a Sync hook, beneath a workload that keeps running.">
+<!-- vg:waves:begin -->
+<g class="vg-plate"><polygon class="f-l" points="63.4,174.0 91.1,190.0 91.1,196.0 63.4,180.0"/><polygon class="f-r" points="115.4,176.0 91.1,190.0 91.1,196.0 115.4,182.0"/><polygon class="f-t" points="87.6,160.0 115.4,176.0 91.1,190.0 63.4,174.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="79.0,166.0 89.4,172.0 89.4,181.0 79.0,175.0"/><polygon class="f-r" points="99.8,166.0 89.4,172.0 89.4,181.0 99.8,175.0"/><polygon class="f-t" points="89.4,160.0 99.8,166.0 89.4,172.0 79.0,166.0"/></g>
+<g class="vg-plate"><polygon class="f-l" points="98.0,140.0 125.8,156.0 125.8,162.0 98.0,146.0"/><polygon class="f-r" points="150.0,142.0 125.8,156.0 125.8,162.0 150.0,148.0"/><polygon class="f-t" points="122.3,126.0 150.0,142.0 125.8,156.0 98.0,140.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="113.6,132.0 124.0,138.0 124.0,147.0 113.6,141.0"/><polygon class="f-r" points="134.4,132.0 124.0,138.0 124.0,147.0 134.4,141.0"/><polygon class="f-t" points="124.0,126.0 134.4,132.0 124.0,138.0 113.6,132.0"/></g>
+<g class="vg-plate"><polygon class="f-l" points="132.7,106.0 160.4,122.0 160.4,128.0 132.7,112.0"/><polygon class="f-r" points="184.6,108.0 160.4,122.0 160.4,128.0 184.6,114.0"/><polygon class="f-t" points="156.9,92.0 184.6,108.0 160.4,122.0 132.7,106.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="148.3,98.0 158.7,104.0 158.7,113.0 148.3,107.0"/><polygon class="f-r" points="169.1,98.0 158.7,104.0 158.7,113.0 169.1,107.0"/><polygon class="f-t" points="158.7,92.0 169.1,98.0 158.7,104.0 148.3,98.0"/></g>
+<g class="vg-plate vg-plate--base"><polygon class="f-l" points="154.3,60.5 214.9,95.5 214.9,101.5 154.3,66.5"/><polygon class="f-r" points="275.6,60.5 214.9,95.5 214.9,101.5 275.6,66.5"/><polygon class="f-t" points="214.9,25.5 275.6,60.5 214.9,95.5 154.3,60.5"/></g>
+<g class="c-base"><polygon class="f-l" points="205.4,29.5 214.9,35.0 214.9,46.0 205.4,40.5"/><polygon class="f-r" points="224.5,29.5 214.9,35.0 214.9,46.0 224.5,40.5"/><polygon class="f-t" points="214.9,24.0 224.5,29.5 214.9,35.0 205.4,29.5"/></g>
+<g class="c-base"><polygon class="f-l" points="188.1,39.5 197.6,45.0 197.6,56.0 188.1,50.5"/><polygon class="f-r" points="207.2,39.5 197.6,45.0 197.6,56.0 207.2,50.5"/><polygon class="f-t" points="197.6,34.0 207.2,39.5 197.6,45.0 188.1,39.5"/></g>
+<g class="c-base"><polygon class="f-l" points="170.8,49.5 180.3,55.0 180.3,66.0 170.8,60.5"/><polygon class="f-r" points="189.8,49.5 180.3,55.0 180.3,66.0 189.8,60.5"/><polygon class="f-t" points="180.3,44.0 189.8,49.5 180.3,55.0 170.8,49.5"/></g>
+<g class="c-base"><polygon class="f-l" points="222.7,39.5 232.3,45.0 232.3,56.0 222.7,50.5"/><polygon class="f-r" points="241.8,39.5 232.3,45.0 232.3,56.0 241.8,50.5"/><polygon class="f-t" points="232.3,34.0 241.8,39.5 232.3,45.0 222.7,39.5"/></g>
+<g class="c-base"><polygon class="f-l" points="205.4,49.5 214.9,55.0 214.9,66.0 205.4,60.5"/><polygon class="f-r" points="224.5,49.5 214.9,55.0 214.9,66.0 224.5,60.5"/><polygon class="f-t" points="214.9,44.0 224.5,49.5 214.9,55.0 205.4,49.5"/></g>
+<g class="c-base"><polygon class="f-l" points="188.1,59.5 197.6,65.0 197.6,76.0 188.1,70.5"/><polygon class="f-r" points="207.2,59.5 197.6,65.0 197.6,76.0 207.2,70.5"/><polygon class="f-t" points="197.6,54.0 207.2,59.5 197.6,65.0 188.1,59.5"/></g>
+<g class="c-base"><polygon class="f-l" points="240.1,49.5 249.6,55.0 249.6,66.0 240.1,60.5"/><polygon class="f-r" points="259.1,49.5 249.6,55.0 249.6,66.0 259.1,60.5"/><polygon class="f-t" points="249.6,44.0 259.1,49.5 249.6,55.0 240.1,49.5"/></g>
+<g class="c-base"><polygon class="f-l" points="222.7,59.5 232.3,65.0 232.3,76.0 222.7,70.5"/><polygon class="f-r" points="241.8,59.5 232.3,65.0 232.3,76.0 241.8,70.5"/><polygon class="f-t" points="232.3,54.0 241.8,59.5 232.3,65.0 222.7,59.5"/></g>
+<g class="c-base"><polygon class="f-l" points="205.4,69.5 214.9,75.0 214.9,86.0 205.4,80.5"/><polygon class="f-r" points="224.5,69.5 214.9,75.0 214.9,86.0 224.5,80.5"/><polygon class="f-t" points="214.9,64.0 224.5,69.5 214.9,75.0 205.4,69.5"/></g>
+<polyline class="vg-flow" points="53.0,168.0 85.9,135.0 120.6,101.0 158.7,65.0"/>
+<polygon class="vg-head" points="158.7,65.0 155.2,74.5 149.0,67.9"/>
+<g class="vg-plate"><polygon class="f-l" points="182.9,167.0 210.6,183.0 210.6,189.0 182.9,173.0"/><polygon class="f-r" points="238.3,167.0 210.6,183.0 210.6,189.0 238.3,173.0"/><polygon class="f-t" points="210.6,151.0 238.3,167.0 210.6,183.0 182.9,167.0"/></g>
+<g class="c-hue"><polygon class="f-l" points="196.8,151.0 210.6,159.0 210.6,175.0 196.8,167.0"/><polygon class="f-r" points="224.5,151.0 210.6,159.0 210.6,175.0 224.5,167.0"/><polygon class="f-t" points="210.6,143.0 224.5,151.0 210.6,159.0 196.8,151.0"/></g>
+<text class="vg-label vg-label--hue" x="16" y="30" text-anchor="start">sync waves</text>
+<text class="vg-label vg-label--mute" x="16" y="48" text-anchor="start">identity, secrets</text>
+<text class="vg-label " x="348" y="124" text-anchor="end">workload</text>
+<text class="vg-label vg-label--mute" x="348" y="142" text-anchor="end">keeps running</text>
+<text class="vg-label vg-label--hue" x="348" y="174" text-anchor="end">Sync hook</text>
+<text class="vg-label vg-label--mute" x="348" y="192" text-anchor="end">migration</text>
+<!-- vg:waves:end -->
+          </svg>
+        </figure>
+        <p class="tag">GitOps delivery</p>
+        <h3 class="ship__title">GitOps delivery that stays out of the workload’s way</h3>
+        <p class="ship__outcome">A sync never recreates what a workload depends on</p>
+        <p class="ship__story">Identity and secret resources now come from ordered ArgoCD sync waves instead of PreSync hooks, and the database migration job runs as a Sync hook.</p>
+        <p class="ship__tools"><span>Tools</span> ArgoCD, Helm, Kubernetes</p>
+        <details class="more">
+          <summary>Read more<span class="visually-hidden"> about ArgoCD sync waves</span></summary>
+          <div class="more__body">
+            <p>A sync therefore never recreates anything a running workload depends on. The change sits in the shared Helm chart templates, so every service picks it up.</p>
+            <p><strong>Outcome:</strong> merged with all checks green.</p>
+          </div>
+        </details>
+      </article>
+      <article class="ship" data-layer="base">
+        <figure class="vg night" data-layer="base">
+          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="A node drain evicting one pod of a service at a time to another node, within the service's disruption budget.">
+<!-- vg:capacity:begin -->
+<g class="vg-plate vg-plate--mute"><polygon class="f-l" points="46.1,135.0 115.4,175.0 115.4,183.0 46.1,143.0"/><polygon class="f-r" points="184.7,135.0 115.4,175.0 115.4,183.0 184.7,143.0"/><polygon class="f-t" points="115.4,95.0 184.7,135.0 115.4,175.0 46.1,135.0"/></g>
+<g class="c-mute"><polygon class="f-l" points="99.8,99.0 115.4,108.0 115.4,126.0 99.8,117.0"/><polygon class="f-r" points="131.0,99.0 115.4,108.0 115.4,126.0 131.0,117.0"/><polygon class="f-t" points="115.4,90.0 131.0,99.0 115.4,108.0 99.8,99.0"/></g>
+<g class="c-mute"><polygon class="f-l" points="131.0,117.0 146.6,126.0 146.6,144.0 131.0,135.0"/><polygon class="f-r" points="162.1,117.0 146.6,126.0 146.6,144.0 162.1,135.0"/><polygon class="f-t" points="146.6,108.0 162.1,117.0 146.6,126.0 131.0,117.0"/></g>
+<g class="c-mute"><polygon class="f-l" points="68.6,117.0 84.2,126.0 84.2,144.0 68.6,135.0"/><polygon class="f-r" points="99.8,117.0 84.2,126.0 84.2,144.0 99.8,135.0"/><polygon class="f-t" points="84.2,108.0 99.8,117.0 84.2,126.0 68.6,117.0"/></g>
+<polygon class="vg-slot" points="115.4,144.0 131.0,153.0 115.4,162.0 99.8,153.0"/>
+<g class="vg-plate"><polygon class="f-l" points="184.7,55.0 253.9,95.0 253.9,103.0 184.7,63.0"/><polygon class="f-r" points="323.2,55.0 253.9,95.0 253.9,103.0 323.2,63.0"/><polygon class="f-t" points="253.9,15.0 323.2,55.0 253.9,95.0 184.7,55.0"/></g>
+<g class="c-base"><polygon class="f-l" points="238.4,19.0 253.9,28.0 253.9,46.0 238.4,37.0"/><polygon class="f-r" points="269.5,19.0 253.9,28.0 253.9,46.0 269.5,37.0"/><polygon class="f-t" points="253.9,10.0 269.5,19.0 253.9,28.0 238.4,19.0"/></g>
+<g class="c-base"><polygon class="f-l" points="269.5,37.0 285.1,46.0 285.1,64.0 269.5,55.0"/><polygon class="f-r" points="300.7,37.0 285.1,46.0 285.1,64.0 300.7,55.0"/><polygon class="f-t" points="285.1,28.0 300.7,37.0 285.1,46.0 269.5,37.0"/></g>
+<g class="c-base"><polygon class="f-l" points="207.2,37.0 222.8,46.0 222.8,64.0 207.2,55.0"/><polygon class="f-r" points="238.4,37.0 222.8,46.0 222.8,64.0 238.4,55.0"/><polygon class="f-t" points="222.8,28.0 238.4,37.0 222.8,46.0 207.2,37.0"/></g>
+<polygon class="vg-slot vg-slot--hue" points="253.9,64.0 269.5,73.0 253.9,82.0 238.4,73.0"/>
+<path class="vg-flow" d="M115.4,153.0 Q147.4,64.0 179.5,82.0"/>
+<polygon class="vg-head" points="179.5,82.0 169.4,81.5 173.8,73.7"/>
+<g class="c-base"><polygon class="f-l" points="176.0,53.0 191.6,62.0 191.6,80.0 176.0,71.0"/><polygon class="f-r" points="207.2,53.0 191.6,62.0 191.6,80.0 207.2,71.0"/><polygon class="f-t" points="191.6,44.0 207.2,53.0 191.6,62.0 176.0,53.0"/></g>
+<path class="vg-flow" d="M202.0,57.0 Q228.0,43.0 253.9,71.0"/>
+<polygon class="vg-head" points="253.9,71.0 244.5,67.5 251.1,61.3"/>
+<text class="vg-label vg-label--mute" x="16" y="190" text-anchor="start">drain</text>
+<text class="vg-label vg-label--hue" x="16" y="30" text-anchor="start">maxUnavailable</text>
+<text class="vg-label " x="348" y="150" text-anchor="end">one or two</text>
+<text class="vg-label " x="348" y="168" text-anchor="end">at a time</text>
+<!-- vg:capacity:end -->
+          </svg>
+        </figure>
+        <p class="tag">Cloud &amp; Kubernetes</p>
+        <h3 class="ship__title">Capacity and disruption set from measurement</h3>
+        <p class="ship__outcome">All three changes merged</p>
+        <p class="ship__story">The groundwork was a thirty-day utilisation study of every service and platform namespace in both Kubernetes clusters, plus a month of autoscaler history.</p>
+        <p class="ship__tools"><span>Tools</span> Kubernetes Horizontal Pod Autoscaler, PodDisruptionBudgets, Actions Runner Controller, Helm, ArgoCD, Groundcover, Prometheus</p>
+        <details class="more">
+          <summary>Read more<span class="visually-hidden"> about capacity and disruption</span></summary>
+          <div class="more__body">
+            <p>Three changes that landed:</p>
+            <ul class="bullets">
+              <li>A data-processing service moved from a fixed replica count to metrics-driven autoscaling in development and production, with its CPU request set from measured load.</li>
+              <li>The self-hosted CI runner fleet was right-sized from fourteen days of peaks across more than a thousand runner pods. Every limit is at least twice the observed peak, and every container, including the Docker-in-Docker build container, carries explicit requests and limits.</li>
+              <li>Production PodDisruptionBudgets moved from minAvailable to per-service maxUnavailable integers. A drain evicts one or two pods of a service at a time, and integers are used because percentages round down to zero on small replica counts.</li>
+            </ul>
+            <p><strong>Outcome:</strong> all three changes merged. The service autoscales in both environments, the runner fleet runs at its new sizes, and each production service’s disruption budget is sized to its replica count.</p>
+          </div>
+        </details>
+      </article>
+      <article class="ship ship--wide">
+        <p class="tag">Whole platform</p>
+        <h3 class="ship__title">Architecture the team can learn from</h3>
+        <p class="ship__outcome">Architecture diagrams and delivery pages published</p>
+        <p class="ship__story">I documented the platform as it actually runs, for the team to work from.</p>
+        <p class="ship__tools"><span>Tools</span> Lucidchart, Confluence, Mermaid</p>
+        <details class="more">
+          <summary>Read more<span class="visually-hidden"> about the architecture documentation</span></summary>
+          <div class="more__body">
+            <p>What it covers:</p>
+            <ul class="bullets">
+              <li>the AWS infrastructure</li>
+              <li>service-to-service communication</li>
+              <li>the production request path, from CloudFront through VPC origins to a private load balancer and Traefik ingress</li>
+              <li>the release process</li>
+              <li>sequence diagrams of the main production flows</li>
+            </ul>
+            <p>Each piece opens with a plain sentence and glosses every term, so an engineer can learn a system from it.</p>
+            <p><strong>Outcome:</strong> architecture diagrams and delivery pages published for the team, including a release guide with screenshots and a cutover checklist.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+<!-- work-more:end -->
   </section>
 
-  <!-- Practice. Deliberately short — every line is a résumé-verifiable claim and
-       nothing was added to make the section look fuller. -->
-  <section class="section section--practice" id="practice" aria-labelledby="practice-title">
+  <!-- How I work. The first five items are a real sequence: the path a change
+       takes to production. The rest are standing responsibilities. -->
+  <section class="section night" id="practice" aria-labelledby="practice-title">
     <div class="section__head">
-      <h2 class="section__title" id="practice-title">Practice</h2>
-      <p class="section__deck">The recurring work, not the projects.</p>
+      <h2 class="section__title" id="practice-title">How I work</h2>
+      <p class="section__deck">The path a change takes to production, and the standing work around it.</p>
     </div>
-    <dl class="spec spec--practice">
-      <div class="spec__row">
-        <dt class="spec__key">Incident response</dt>
-        <dd class="spec__val spec__val--prose">Incident management and on-call ownership.</dd>
+
+    <h3 class="sub">The path of a change</h3>
+    <ol class="flow">
+      <li class="flow__step">
+        <h4>Evidence before change</h4>
+        <p>I measure first, usually fifteen to thirty days of real utilisation, traffic, or I/O, before resizing anything that carries real traffic. A snapshot is not a baseline.</p>
+      </li>
+      <li class="flow__step">
+        <h4>Decide, then change</h4>
+        <p>The evidence goes to a short decision review with the options and trade-offs laid out. The change follows as a pull request that carries its reasoning in the description, not in the code.</p>
+      </li>
+      <li class="flow__step">
+        <h4>Everything through Git</h4>
+        <p>AWS changes are Terraform pull requests with a validated plan before any apply. Kubernetes changes are GitOps pull requests that ArgoCD syncs. I test a GitOps change by pointing the development environment at its branch before it merges.</p>
+      </li>
+      <li class="flow__step">
+        <h4>Development first, production-shaped</h4>
+        <p>A change proves itself in development with production-like settings, then reaches production as its own reviewed change.</p>
+      </li>
+      <li class="flow__step">
+        <h4>Rollback ready before apply</h4>
+        <p>Production changes go in as targeted applies, and the way back is prepared first: a revert, a saved revision, a runbook.</p>
+      </li>
+    </ol>
+
+    <h3 class="sub">Standing work</h3>
+    <dl class="standing">
+      <div>
+        <dt>Incident response</dt>
+        <dd>Incident management and on-call ownership.</dd>
       </div>
-      <div class="spec__row">
-        <dt class="spec__key">Availability and DR</dt>
-        <dd class="spec__val spec__val--prose">Multi-AZ high availability and disaster recovery, with automated failover and tested restore runbooks. No single point of failure.</dd>
+      <div>
+        <dt>Availability and DR</dt>
+        <dd>Multi-AZ high availability and disaster recovery, with automated failover and tested restore runbooks. No single point of failure.</dd>
       </div>
-      <div class="spec__row">
-        <dt class="spec__key">Cost and performance</dt>
-        <dd class="spec__val spec__val--prose">Continuous optimisation of cloud cost and performance, governed to industry best practice.</dd>
+      <div>
+        <dt>Cost and performance</dt>
+        <dd>Continuous optimisation of cloud cost and performance, governed to industry best practice. Savings Plans and reservations are sized against the optimised floor, never against usage from before the optimisation.</dd>
       </div>
-      <div class="spec__row">
-        <dt class="spec__key">Leadership</dt>
-        <dd class="spec__val spec__val--prose">Engineering leadership at principal level, leading a team of around twenty.</dd>
+      <div>
+        <dt>Documentation as a delivery record</dt>
+        <dd>Team-facing pages say what shipped and what it buys, written plainly enough to teach from.</dd>
+      </div>
+      <div>
+        <dt>AI-assisted, human-approved</dt>
+        <dd>I use AI coding agents to gather read-only evidence and draft Terraform and GitOps changes, dashboards and documentation. Nothing reaches an environment without a pull request and my explicit approval.</dd>
+      </div>
+      <div>
+        <dt>Leadership</dt>
+        <dd>Engineering leadership at principal level, leading a team of around twenty.</dd>
       </div>
     </dl>
   </section>
 
-  <!-- Grouped capability cards. The grouping is the information; the marks are
-       labels inside it, never the thing being read. Every mark sits beside a
-       text label and is aria-hidden — see DESIGN.md § The marks. -->
-  <section class="section section--stack" id="stack" aria-labelledby="stack-title">
+  <!-- Toolset. Grouped by the layer each tool serves, in the hero's colours.
+       Marks are aria-hidden and always sit beside a text label. -->
+  <section class="section paper" id="toolset" aria-labelledby="toolset-title">
     <div class="section__head">
-      <h2 class="section__title" id="stack-title">Stack</h2>
-      <p class="section__deck">Grouped by the job it does — seven capability groups, and the tools I run in each.</p>
+      <h2 class="section__title" id="toolset-title">Toolset</h2>
+      <p class="section__deck">Grouped by capability, and coloured by the layer of the stack each group serves.</p>
     </div>
 
-    <dl class="skills">
-      <div class="skill">
-        <dt class="skill__group">Cloud &amp; DevOps</dt>
-        <dd class="skill__items">
-          <span class="tool">AWS</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-kubernetes"></use></svg>Kubernetes</span>
-          <span class="tool">AWS EKS</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-docker"></use></svg>Docker</span>
-          <span class="tool">Linux administration</span>
-        </dd>
+    <div class="tools">
+      <div class="group" data-layer="base">
+        <h3 class="group__name">Cloud &amp; Kubernetes</h3>
+        <ul class="group__items">
+          <li>AWS</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-kubernetes"></use></svg>Kubernetes</li>
+          <li>AWS EKS</li>
+          <li>EKS Auto Mode</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-docker"></use></svg>Docker</li>
+          <li>Amazon ECR</li>
+          <li>Linux administration</li>
+          <li>Kubespray</li>
+        </ul>
       </div>
-
-      <div class="skill">
-        <dt class="skill__group">Infrastructure as code</dt>
-        <dd class="skill__items">
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-crossplane"></use></svg>Crossplane</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-terraform"></use></svg>Terraform</span>
-        </dd>
+      <div class="group" data-layer="base">
+        <h3 class="group__name">Data &amp; messaging</h3>
+        <ul class="group__items">
+          <li>Aurora PostgreSQL</li>
+          <li>Aurora Serverless v2</li>
+          <li>RDS Proxy</li>
+          <li>Performance Insights</li>
+          <li>Amazon RDS</li>
+          <li>ElastiCache / Valkey</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-apachekafka"></use></svg>Amazon MSK <span class="group__note">Kafka</span></li>
+          <li>Debezium on MSK Connect</li>
+          <li>Amazon S3</li>
+        </ul>
       </div>
-
-      <div class="skill">
-        <dt class="skill__group">CI/CD &amp; automation</dt>
-        <dd class="skill__items">
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-argo"></use></svg>ArgoCD</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-githubactions"></use></svg>GitHub Actions</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-gitlab"></use></svg>GitLab CI/CD</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-bitbucket"></use></svg>Bitbucket</span>
-          <span class="tool">Kustomize</span>
-        </dd>
+      <div class="group" data-layer="base">
+        <h3 class="group__name">Backup &amp; recovery</h3>
+        <ul class="group__items">
+          <li>AWS Backup</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-velero"></use></svg>Velero</li>
+          <li>EBS CSI Driver</li>
+        </ul>
       </div>
-
-      <div class="skill">
-        <dt class="skill__group">Observability &amp; monitoring</dt>
-        <dd class="skill__items">
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-grafana"></use></svg>Grafana</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-prometheus"></use></svg>Prometheus</span>
-          <span class="tool">Loki</span>
-          <span class="tool">Tempo</span>
-          <span class="tool">Mimir</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-opentelemetry"></use></svg>OpenTelemetry Collector</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-opensearch"></use></svg>OpenSearch</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-clickhouse"></use></svg>ClickHouse</span>
-          <span class="tool">Groundcover</span>
-          <span class="tool tool--note">eBPF, BYOC</span>
-        </dd>
+      <div class="group" data-layer="cost">
+        <h3 class="group__name">Scaling &amp; capacity</h3>
+        <ul class="group__items">
+          <li>Karpenter</li>
+          <li>Horizontal Pod Autoscaler</li>
+          <li>KEDA</li>
+          <li>PodDisruptionBudgets</li>
+          <li>Spot and on-demand node pools</li>
+          <li>Graviton</li>
+          <li>Savings Plans</li>
+          <li>AWS Cost Explorer</li>
+          <li>AWS Compute Optimizer</li>
+        </ul>
       </div>
-
-      <div class="skill">
-        <dt class="skill__group">Security &amp; compliance</dt>
-        <dd class="skill__items">
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-openid"></use></svg>OIDC</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-okta"></use></svg>Okta</span>
-          <span class="tool">AWS Security Hub</span>
-          <span class="tool">AWS Config</span>
-          <span class="tool">AWS WAF</span>
-          <span class="tool">CloudFront (CDN)</span>
-          <span class="tool">Sealed Secrets</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-falco"></use></svg>Falco</span>
-        </dd>
+      <div class="group" data-layer="del">
+        <h3 class="group__name">Infrastructure as code</h3>
+        <ul class="group__items">
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-terraform"></use></svg>Terraform</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-crossplane"></use></svg>Crossplane</li>
+        </ul>
       </div>
-
-      <div class="skill">
-        <dt class="skill__group">Backup &amp; recovery</dt>
-        <dd class="skill__items">
-          <span class="tool">AWS Backup</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-velero"></use></svg>Velero</span>
-          <span class="tool">EBS CSI Driver</span>
-        </dd>
+      <div class="group" data-layer="del">
+        <h3 class="group__name">CI/CD &amp; release</h3>
+        <ul class="group__items">
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-githubactions"></use></svg>GitHub Actions <span class="group__note">reusable workflows</span></li>
+          <li>Actions Runner Controller <span class="group__note">self-hosted runners</span></li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-argo"></use></svg>ArgoCD <span class="group__note">ApplicationSets, sync waves</span></li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-helm"></use></svg>Helm</li>
+          <li>Kustomize</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-gitlab"></use></svg>GitLab CI/CD</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-bitbucket"></use></svg>Bitbucket</li>
+          <li>Jenkins</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-trivy"></use></svg>Trivy</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-sonarqubeserver"></use></svg>SonarQube</li>
+        </ul>
       </div>
-
-      <div class="skill skill--wide">
-        <dt class="skill__group">Scripting &amp; tools</dt>
-        <dd class="skill__items">
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-gnubash"></use></svg>Bash</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-python"></use></svg>Python</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-helm"></use></svg>Helm</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-fluentbit"></use></svg>FluentBit</span>
-          <span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-git"></use></svg>Git</span>
-        </dd>
+      <div class="group" data-layer="obs">
+        <h3 class="group__name">Observability &amp; monitoring</h3>
+        <ul class="group__items">
+          <li>Groundcover <span class="group__note">eBPF, BYOC</span></li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-grafana"></use></svg>Grafana</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-prometheus"></use></svg>Prometheus</li>
+          <li>PromQL</li>
+          <li>Loki</li>
+          <li>Tempo</li>
+          <li>Mimir</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-opentelemetry"></use></svg>OpenTelemetry Collector</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-opensearch"></use></svg>OpenSearch</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-clickhouse"></use></svg>ClickHouse</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-fluentbit"></use></svg>FluentBit</li>
+          <li>Amazon CloudWatch</li>
+          <li>Splunk <span class="group__note">migrated from</span></li>
+        </ul>
       </div>
-    </dl>
+      <div class="group" data-layer="sec">
+        <h3 class="group__name">Edge &amp; networking</h3>
+        <ul class="group__items">
+          <li>CloudFront (CDN)</li>
+          <li>CloudFront VPC origins</li>
+          <li>AWS WAF <span class="group__note">managed rule groups, Bot Control</span></li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-traefikproxy"></use></svg>Traefik</li>
+          <li>AWS Load Balancer Controller</li>
+          <li>Route 53</li>
+        </ul>
+      </div>
+      <div class="group" data-layer="sec">
+        <h3 class="group__name">Security &amp; access</h3>
+        <ul class="group__items">
+          <li>AWS IAM</li>
+          <li>IRSA</li>
+          <li>AWS Secrets Manager</li>
+          <li>Secrets Store CSI Driver</li>
+          <li>AWS Systems Manager Session Manager</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-openid"></use></svg>OIDC</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-okta"></use></svg>Okta</li>
+          <li>AWS Security Hub</li>
+          <li>AWS Config</li>
+          <li>Sealed Secrets</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-falco"></use></svg>Falco</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3 class="group__name">Scripting &amp; tools</h3>
+        <ul class="group__items">
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-gnubash"></use></svg>Bash</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-python"></use></svg>Python</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-git"></use></svg>Git</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-claude"></use></svg>Claude Code</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3 class="group__name">Architecture &amp; documentation</h3>
+        <ul class="group__items">
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-lucid"></use></svg>Lucidchart</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-confluence"></use></svg>Confluence</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-mermaid"></use></svg>Mermaid</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
-  <!-- F4 · Step sequence, date-anchored (not ordinal). Rail + tick per role. -->
-  <section class="section section--work" id="work" aria-labelledby="work-title">
+  <!-- Experience. The bar is to scale in months, Dec 2015 to Sep 2026. -->
+  <section class="section night" id="experience" aria-labelledby="experience-title">
     <div class="section__head">
-      <h2 class="section__title" id="work-title">Work</h2>
-      <p class="section__deck">Most recent first.</p>
+      <h2 class="section__title" id="experience-title">Experience</h2>
+      <p class="section__deck">Ten-plus years, most recent first.</p>
     </div>
 
-    <ol class="timeline">
-      <li class="role role--current">
-        <p class="role__dates"><span class="role__tick" aria-hidden="true"></span>May 2025 – Present</p>
+    <!-- ponytail: segment widths are months as of Sep 2026; the current role's
+         value (16) goes stale as time passes - bump it when the page is edited. -->
+    <div class="span" aria-hidden="true">
+      <div class="span__bar">
+        <span style="--m:49">CGI</span>
+        <span style="--m:21">BNP Paribas</span>
+        <span style="--m:31">Wipro</span>
+        <span style="--m:11">TEK</span>
+        <span class="span__now" style="--m:16">Rfe</span>
+      </div>
+      <div class="span__years"><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span></div>
+    </div>
+
+    <ol class="roles">
+      <li class="role role--now">
+        <div class="role__meta">
+          <p class="role__dates">May 2025 – Present</p>
+          <p class="role__org">Rfe Technology<span>Remote</span></p>
+        </div>
         <div class="role__body">
           <h3 class="role__title">Principal Platform &amp; Reliability Engineer</h3>
-          <p class="role__org">Rfe Technology <span class="role__place">· Remote</span></p>
           <ul class="role__points">
-            <li>Owns end-to-end responsibility for the firm's infrastructure across SRE practice, DevOps pipelines, and AWS cloud architecture as principal engineer.</li>
+            <li>End-to-end responsibility for the firm’s infrastructure across SRE practice, DevOps pipelines, and AWS cloud architecture, as principal engineer.</li>
             <li>Architected and operates the AWS EKS clusters running all company applications, sustaining 99.99% availability across production environments.</li>
             <li>Designed and implemented a multi-AZ HA and disaster-recovery setup with automated failover and tested restore runbooks, eliminating single points of failure.</li>
             <li>Reduced AWS cloud spend by roughly 80% through rightsizing, Spot and Savings Plans adoption, storage tiering, and industry best-practice cost governance.</li>
-            <li>Built an in-house, full-stack observability solution and layered a BYOC, eBPF-based <span class="tool tool--inline">Groundcover</span> deployment over it for deep, low-overhead, code-free monitoring.</li>
+            <li>Built an in-house, full-stack observability solution and layered a BYOC, eBPF-based Groundcover deployment over it for deep, low-overhead, code-free monitoring.</li>
             <li>Drives DevOps pipeline strategy, infrastructure-as-code automation, and continuous cloud cost and performance optimisation end to end.</li>
           </ul>
+          <p class="role__more">What shipped in this role is written up under <a href="#work">Selected work</a>.</p>
         </div>
       </li>
 
       <li class="role">
-        <p class="role__dates"><span class="role__tick" aria-hidden="true"></span>May 2024 – Apr 2025</p>
+        <div class="role__meta">
+          <p class="role__dates">May 2024 – Apr 2025</p>
+          <p class="role__org">TekSystems<span>Nike engagement, Bengaluru</span></p>
+        </div>
         <div class="role__body">
           <h3 class="role__title">Cloud DevOps Specialist</h3>
-          <p class="role__org">TekSystems <span class="role__place">· Nike engagement · Bengaluru</span></p>
           <ul class="role__points">
-            <li>Led the migration from Splunk to the LGTM stack — <span class="tool tool--inline">Loki</span>, <span class="tool tool--inline">Grafana</span>, <span class="tool tool--inline">Tempo</span>, <span class="tool tool--inline">Mimir</span> — on AWS EKS, cutting observability licensing cost and improving query performance.</li>
-            <li>Designed and implemented high-availability monitoring on Grafana with Amazon RDS and S3 for long-term log and metric retention.</li>
-            <li>Automated infrastructure provisioning with <span class="tool tool--inline">Crossplane</span> to improve environment consistency and delivery speed.</li>
-            <li>Integrated OIDC authentication with Okta to harden access control across Kubernetes clusters.</li>
+            <li>Led the migration from Splunk to the LGTM stack (Loki, Grafana, Tempo, Mimir) on AWS EKS, cutting observability licensing cost and improving query performance.</li>
           </ul>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about the TekSystems role</span></summary>
+            <ul class="role__points more__body">
+              <li>Designed and implemented high-availability monitoring on Grafana with Amazon RDS and S3 for long-term log and metric retention.</li>
+              <li>Automated infrastructure provisioning with Crossplane to improve environment consistency and delivery speed.</li>
+              <li>Integrated OIDC authentication with Okta to harden access control across Kubernetes clusters.</li>
+            </ul>
+          </details>
         </div>
       </li>
 
       <li class="role">
-        <p class="role__dates"><span class="role__tick" aria-hidden="true"></span>Oct 2021 – May 2024</p>
+        <div class="role__meta">
+          <p class="role__dates">Oct 2021 – May 2024</p>
+          <p class="role__org">Wipro Ltd.<span>Cisco, TQHD Pathfinder Scale, Bengaluru</span></p>
+        </div>
         <div class="role__body">
           <h3 class="role__title">Sr. Site Reliability Engineer</h3>
-          <p class="role__org">Wipro Ltd. <span class="role__place">· Cisco, TQHD Pathfinder Scale · Bengaluru</span></p>
           <ul class="role__points">
             <li>Managed and administered Kubernetes clusters for 14+ clients in a secured, militarised air-gapped zone with no direct external access, owning full-stack monitoring and cluster operations.</li>
-            <li>Architected and implemented a distributed <span class="tool tool--inline">OpenSearch</span> stack with cross-cluster search spanning every Kubernetes cluster, for unified, centralised log analytics.</li>
-            <li>Performed routine Kubernetes upgrades on bare-metal clusters using <span class="tool tool--inline">Kubespray</span> pipelines orchestrated through <span class="tool tool--inline">Jenkins</span>.</li>
-            <li>Managed application delivery via ArgoCD to a GitOps standard, and built Prometheus-backed Grafana dashboards for reliability and capacity visibility.</li>
-            <li>Implemented vulnerability-scanning metrics and Kubernetes dashboard visibility tooling to strengthen security posture and operational observability.</li>
           </ul>
-
-          <!-- The one debugging item on the page, lifted out of the bullet list.
-               Kept to the résumé facts: no symptom timeline, no time-to-resolve. -->
-          <aside class="fieldnote">
-            <p class="fieldnote__key">Field note</p>
-            <p class="fieldnote__body">Part of the founding team that stood up the <span class="tool tool--inline">OpenTelemetry Collector</span> setup. Diagnosed and resolved a memory leak caused by a misconfigured Prometheus exporter, stabilising collector performance.</p>
-          </aside>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about the Wipro role</span></summary>
+            <ul class="role__points more__body">
+              <li>Architected and implemented a distributed OpenSearch stack with cross-cluster search spanning every Kubernetes cluster, for unified, centralised log analytics.</li>
+              <li>Performed routine Kubernetes upgrades on bare-metal clusters using Kubespray pipelines orchestrated through Jenkins.</li>
+              <li>Managed application delivery via ArgoCD to a GitOps standard, and built Prometheus-backed Grafana dashboards for reliability and capacity visibility.</li>
+              <li>Implemented vulnerability-scanning metrics and Kubernetes dashboard visibility tooling to strengthen security posture and operational observability.</li>
+              <li>Part of the founding team that stood up the OpenTelemetry Collector setup. Diagnosed and resolved a memory leak caused by a misconfigured Prometheus exporter, stabilising collector performance.</li>
+            </ul>
+          </details>
         </div>
       </li>
 
       <li class="role">
-        <p class="role__dates"><span class="role__tick" aria-hidden="true"></span>Jan 2020 – Oct 2021</p>
+        <div class="role__meta">
+          <p class="role__dates">Jan 2020 – Oct 2021</p>
+          <p class="role__org">BNP Paribas India Solutions<span>Mumbai</span></p>
+        </div>
         <div class="role__body">
           <h3 class="role__title">Site Reliability Engineer</h3>
-          <p class="role__org">BNP Paribas India Solutions <span class="role__place">· Mumbai</span></p>
           <ul class="role__points">
-            <li>Supported the Client Onboarding &amp; Referential domain — account creation, referential data management, and KYC formalities across the application suite.</li>
-            <li>Designed and implemented CI/CD pipelines spanning source control, build automation, deployment, and monitoring.</li>
-            <li>Migrated the application tooling and infrastructure stack from IV1 to IV2, improving system reliability.</li>
-            <li>Provided critical support across non-production and staging environments, troubleshooting release-phase issues to keep downtime minimal.</li>
+            <li>Supported the Client Onboarding &amp; Referential domain: account creation, referential data management, and KYC formalities across the application suite.</li>
           </ul>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about the BNP Paribas role</span></summary>
+            <ul class="role__points more__body">
+              <li>Designed and implemented CI/CD pipelines spanning source control, build automation, deployment, and monitoring.</li>
+              <li>Migrated the application tooling and infrastructure stack from IV1 to IV2, improving system reliability.</li>
+              <li>Provided critical support across non-production and staging environments, troubleshooting release-phase issues to keep downtime minimal.</li>
+            </ul>
+          </details>
         </div>
       </li>
 
       <li class="role">
-        <p class="role__dates"><span class="role__tick" aria-hidden="true"></span>Dec 2015 – Jan 2020</p>
+        <div class="role__meta">
+          <p class="role__dates">Dec 2015 – Jan 2020</p>
+          <p class="role__org">CGI Information Systems<span>CGI Accelerate, Advantage ERP, Mumbai</span></p>
+        </div>
         <div class="role__body">
           <h3 class="role__title">DevOps Engineer</h3>
-          <p class="role__org">CGI Information Systems <span class="role__place">· CGI Accelerate, Advantage ERP · Mumbai</span></p>
           <ul class="role__points">
             <li>Replicated and set up client environments for seamless ERP data upgrades, successfully upgrading Los Angeles County, Monterey County, and multiple state and local agencies.</li>
-            <li>Managed source code, build processes, and deployments, delivering optimised release packages on Windows and Unix platforms.</li>
-            <li>Managed and upgraded Kubernetes clusters, ensuring high availability, scalability, and optimal performance.</li>
-            <li>Provided support for time-sensitive production incidents, ensuring minimal downtime and rapid resolution.</li>
           </ul>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about the CGI role</span></summary>
+            <ul class="role__points more__body">
+              <li>Managed source code, build processes, and deployments, delivering optimised release packages on Windows and Unix platforms.</li>
+              <li>Managed and upgraded Kubernetes clusters, ensuring high availability, scalability, and optimal performance.</li>
+              <li>Provided support for time-sensitive production incidents, ensuring minimal downtime and rapid resolution.</li>
+            </ul>
+          </details>
         </div>
       </li>
     </ol>
   </section>
 
-  <section class="section section--certs" id="certs" aria-labelledby="certs-title">
+  <section class="section paper" id="credentials" aria-labelledby="credentials-title">
     <div class="section__head">
-      <h2 class="section__title" id="certs-title">Credentials</h2>
+      <h2 class="section__title" id="credentials-title">Credentials</h2>
     </div>
-    <div class="creds">
-      <div class="cred">
+    <ul class="creds">
+      <li class="cred">
         <p class="cred__mark">CKA</p>
         <h3 class="cred__name">Certified Kubernetes Administrator</h3>
-        <p class="cred__issuer">CNCF / Linux Foundation</p>
-      </div>
-      <div class="cred">
+        <p class="cred__by">CNCF / Linux Foundation</p>
+      </li>
+      <li class="cred">
         <p class="cred__mark">CKS</p>
         <h3 class="cred__name">Certified Kubernetes Security Specialist</h3>
-        <p class="cred__issuer">CNCF / Linux Foundation</p>
-      </div>
-      <div class="cred cred--wide">
-        <p class="cred__mark cred__mark--quiet">2015</p>
+        <p class="cred__by">CNCF / Linux Foundation</p>
+      </li>
+      <li class="cred">
+        <p class="cred__mark">2015</p>
         <h3 class="cred__name">B.Tech, Information Technology</h3>
-        <p class="cred__issuer">Galgotias College of Engineering &amp; Technology, Greater Noida</p>
-      </div>
-      <div class="cred cred--wide">
-        <p class="cred__mark cred__mark--quiet">Languages</p>
-        <h3 class="cred__name">English · Hindi</h3>
-        <p class="cred__issuer">Fluent in both.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--contact" id="contact" aria-labelledby="contact-title">
-    <div class="section__head">
-      <h2 class="section__title" id="contact-title">Contact</h2>
-      <p class="section__deck">Bengaluru, India — reachable by email or phone.</p>
-    </div>
-    <ul class="contact">
-      <li class="contact__row">
-        <span class="contact__key">Email</span>
-        <a class="contact__val" href="mailto:narendra096@outlook.com">narendra096@outlook.com</a>
+        <p class="cred__by">Galgotias College of Engineering &amp; Technology, Greater Noida</p>
       </li>
-      <li class="contact__row">
-        <span class="contact__key">Phone</span>
-        <a class="contact__val" href="tel:+919540567864">+91 95405 67864</a>
-      </li>
-      <li class="contact__row">
-        <span class="contact__key">LinkedIn</span>
-        <a class="contact__val" href="https://www.linkedin.com/in/narendra096/" target="_blank" rel="noopener">linkedin.com/in/narendra096<span class="visually-hidden"> (opens in a new tab)</span></a>
-      </li>
-      <li class="contact__row">
-        <span class="contact__key">Resume</span>
-        <a class="contact__val" href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Narender-Kumar-Resume.pdf</a>
+      <li class="cred">
+        <p class="cred__mark">EN / HI</p>
+        <h3 class="cred__name">English and Hindi</h3>
+        <p class="cred__by">Fluent in both.</p>
       </li>
     </ul>
-    <p class="contact__note">Open to senior and principal platform and SRE roles, and to consulting or contract work.</p>
+  </section>
+
+  <section class="section night contact" id="contact" aria-labelledby="contact-title">
+    <div class="section__head">
+      <h2 class="section__title" id="contact-title">Contact</h2>
+      <p class="section__deck">Open to senior and principal platform and SRE roles, and to consulting or contract work. Bengaluru, India; reachable by email or phone.</p>
+    </div>
+    <a class="contact__mail" href="mailto:narendra096@outlook.com">narendra096@outlook.com</a>
+    <ul class="contact__rows">
+      <li><span>Phone</span><a href="tel:+919540567864">+91 95405 67864</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/narendra096/" target="_blank" rel="noopener">linkedin.com/in/narendra096<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      <li><span>Résumé</span><a href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Narender-Kumar-Resume.pdf</a></li>
+    </ul>
   </section>
 
 </main>
 
-<!-- Ft4 · Dense colophon. Closes the page; does not catalogue a sitemap. -->
-<footer class="colophon">
-  <p class="colophon__line">
-    <span class="colophon__name">Narender Kumar</span> · Principal Platform &amp; Reliability Engineer · Bengaluru, India ·
-    <a class="colophon__link" href="mailto:narendra096@outlook.com">narendra096@outlook.com</a> ·
-    <a class="colophon__link" href="tel:+919540567864">+91&nbsp;95405&nbsp;67864</a> ·
-    <a class="colophon__link" href="https://www.linkedin.com/in/narendra096/" target="_blank" rel="noopener">linkedin.com/in/narendra096<span class="visually-hidden"> (opens in a new tab)</span></a>
-  </p>
-  <p class="colophon__line colophon__line--quiet">
-    Static HTML and CSS, no framework and no build step. Type set in JetBrains Mono and Geist, both self-hosted under the SIL Open Font License. No analytics, no trackers, no cookies. © 2026 Narender Kumar.
-  </p>
-  <p class="colophon__line colophon__line--quiet">
-    Product marks in the Stack section are self-hosted from Simple Icons (CC0) and the CNCF artwork repository. They remain the property of their respective owners and appear here for identification only.
-  </p>
+<footer class="foot night">
+  <p>© 2026 Narender Kumar. Principal Platform &amp; Reliability Engineer, Bengaluru, India.</p>
+  <p>Static HTML and CSS, no framework and no build step. Set in Hubot Sans and Mona Sans, both self-hosted under the SIL Open Font License. No analytics, no trackers, no cookies. Product marks in the Toolset section come from Simple Icons (CC0) and the CNCF artwork repository; they remain the property of their owners and appear for identification only.</p>
 </footer>
+
+<script src="js/site.js"></script>
 
 <!-- Logo sprite. Generated — do not hand-edit; see assets/logos/build-sprite.py.
      Inline rather than linked so the marks inherit currentColor and the page
      still renders every mark when opened straight from file://. -->
 <!-- sprite:begin -->
 <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<symbol id="m-apachekafka" viewBox="0 0 24 24"><path d="M9.71 2.136a1.43 1.43 0 0 0-2.047 0h-.007a1.48 1.48 0 0 0-.421 1.042c0 .41.161.777.422 1.039l.007.007c.257.264.616.426 1.019.426.404 0 .766-.162 1.027-.426l.003-.007c.261-.262.421-.629.421-1.039 0-.408-.159-.777-.421-1.042H9.71zM8.683 22.295c.404 0 .766-.167 1.027-.429l.003-.008c.261-.261.421-.631.421-1.036 0-.41-.159-.778-.421-1.044H9.71a1.42 1.42 0 0 0-1.027-.432 1.4 1.4 0 0 0-1.02.432h-.007c-.26.266-.422.634-.422 1.044 0 .406.161.775.422 1.036l.007.008c.258.262.617.429 1.02.429zm7.89-4.462c.359-.096.683-.33.882-.684l.027-.052a1.47 1.47 0 0 0 .114-1.067 1.454 1.454 0 0 0-.675-.896l-.021-.014a1.425 1.425 0 0 0-1.078-.132c-.36.091-.684.335-.881.686-.2.349-.241.75-.146 1.119.099.363.33.691.675.896h.002c.346.203.737.239 1.101.144zm-6.405-7.342a2.083 2.083 0 0 0-1.485-.627c-.58 0-1.103.242-1.482.627-.378.385-.612.916-.612 1.507s.233 1.124.612 1.514a2.08 2.08 0 0 0 2.967 0c.379-.39.612-.923.612-1.514s-.233-1.122-.612-1.507zm-.835-2.51c.843.141 1.6.552 2.178 1.144h.004c.092.093.182.196.265.299l1.446-.851a3.176 3.176 0 0 1-.047-1.808 3.149 3.149 0 0 1 1.456-1.926l.025-.016a3.062 3.062 0 0 1 2.345-.306c.77.21 1.465.721 1.898 1.482v.002c.431.757.518 1.626.313 2.408a3.145 3.145 0 0 1-1.456 1.928l-.198.118h-.02a3.095 3.095 0 0 1-2.154.201 3.127 3.127 0 0 1-1.514-.944l-1.444.848a4.162 4.162 0 0 1 0 2.879l1.444.846c.413-.47.939-.789 1.514-.944a3.041 3.041 0 0 1 2.371.319l.048.023v.002a3.17 3.17 0 0 1 1.408 1.906 3.215 3.215 0 0 1-.313 2.405l-.026.053-.003-.005a3.147 3.147 0 0 1-1.867 1.436 3.096 3.096 0 0 1-2.371-.318v-.006a3.156 3.156 0 0 1-1.456-1.927 3.175 3.175 0 0 1 .047-1.805l-1.446-.848a3.905 3.905 0 0 1-.265.294l-.004.005a3.938 3.938 0 0 1-2.178 1.138v1.699a3.09 3.09 0 0 1 1.56.862l.002.004c.565.572.914 1.368.914 2.243 0 .873-.35 1.664-.914 2.239l-.002.009a3.1 3.1 0 0 1-2.21.931 3.1 3.1 0 0 1-2.206-.93h-.002v-.009a3.186 3.186 0 0 1-.916-2.239c0-.875.35-1.672.916-2.243v-.004h.002a3.1 3.1 0 0 1 1.558-.862v-1.699a3.926 3.926 0 0 1-2.176-1.138l-.006-.005a4.098 4.098 0 0 1-1.173-2.874c0-1.122.452-2.136 1.173-2.872h.006a3.947 3.947 0 0 1 2.176-1.144V6.289a3.137 3.137 0 0 1-1.558-.864h-.002v-.004a3.192 3.192 0 0 1-.916-2.243c0-.871.35-1.669.916-2.243l.002-.002A3.084 3.084 0 0 1 8.683 0c.861 0 1.641.355 2.21.932v.002h.002c.565.574.914 1.372.914 2.243 0 .876-.35 1.667-.914 2.243l-.002.005a3.142 3.142 0 0 1-1.56.864v1.692zm8.121-1.129l-.012-.019a1.452 1.452 0 0 0-.87-.668 1.43 1.43 0 0 0-1.103.146h.002c-.347.2-.58.529-.677.896-.095.365-.054.768.146 1.119l.007.009c.2.347.519.579.874.673.357.103.755.059 1.098-.144l.019-.009a1.47 1.47 0 0 0 .657-.885 1.493 1.493 0 0 0-.141-1.118"/></symbol>
 <symbol id="m-argo" viewBox="0 0 24 24"><path d="M12.581 0c.436.037.871.1 1.299.186 1.679.383 3.121 1.213 4.382 2.365 1.161 1.06 1.917 2.372 2.335 3.881.089.321.216.56.586.624.205.035.238.245.239.43.003.646.002 1.294.002 1.94l-.002 1.21c-.001.356-.116.479-.466.474-.211-.003-.293.119-.344.291-.146.489-.33.966-.552 1.426-.818 1.682-2.084 2.938-3.688 3.87-.077.045-.155.088-.233.131-.252.137-.258.146-.155.415.114.299.358.529.664.625.269.096.553.134.827.21a.672.672 0 0 1 .236.094c-.066.082-.156.067-.231.082-.36.073-.713.184-1.086.17a1.275 1.275 0 0 1-.438-.064c-.114-.045-.152-.006-.176.109a5.354 5.354 0 0 0-.084.92c-.015.617-.071 1.23-.112 1.844-.042.598-.018.651.558.842.281.094.563.187.842.286.069.024.15.038.192.117-.04.057-.098.035-.146.035-.493.003-.985.005-1.478.001-.524-.005-.806-.282-.845-.803-.055-.762-.12-1.524-.182-2.286a.947.947 0 0 0-.026-.12c-.079.455-.065.879-.084 1.298-.023.528-.008 1.057-.007 1.584 0 .27.086.388.335.483.359.135.711.295 1.114.262.141-.012.276.062.402.129.032.017.073.033.069.073-.004.043-.049.047-.084.045-.657-.019-1.317.065-1.972-.028-.323-.046-.533-.236-.631-.552-.094-.303-.114-.617-.137-.93-.046-.626-.078-1.253-.116-1.88a.222.222 0 0 0-.061-.171.282.282 0 0 0-.031.193c-.002.956-.002 1.911-.001 2.866 0 .388.123.575.494.708.481.172.976.298 1.47.423.11.028.225.047.242.192h-1.852c-.051-.01-.103-.022-.155-.03-.701-.1-1.001-.372-1.143-1.042l-.067-.331-.226-1.103c-.069.12-.118.25-.144.386-.083.399-.151.802-.243 1.2-.113.493-.444.763-.932.857l-.33.063H8.558c.057-.171.216-.185.355-.221.476-.127.96-.223 1.417-.409a.603.603 0 0 0 .397-.521c.058-.435.002-.865-.013-1.296a1.528 1.528 0 0 0-.078-.315.405.405 0 0 0-.071.207c-.026.296-.049.591-.075.886-.038.432-.273.716-.679.81a1.702 1.702 0 0 1-.37.045c-.557.003-1.115-.001-1.673-.005-.048 0-.109.019-.148-.065.178-.103.377-.168.582-.187a5.67 5.67 0 0 0 .939-.193c.42-.114.522-.249.512-.687-.023-.931-.091-1.86-.069-2.791.004-.184.001-.368.001-.551a2.387 2.387 0 0 0-.05.385 40.299 40.299 0 0 1-.186 2.623c-.052.513-.296.748-.804.805-.446.051-.889.002-1.332-.02-.108-.006-.234.012-.339-.064.043-.066.106-.07.16-.087.362-.115.725-.224 1.086-.344.246-.081.35-.235.355-.492a2.241 2.241 0 0 0-.003-.232 45.315 45.315 0 0 1-.105-2.149 5.487 5.487 0 0 0-.035-.478c-.024-.188-.131-.287-.295-.258-.505.092-.99-.006-1.473-.139-.059-.016-.134-.007-.178-.088a.986.986 0 0 1 .285-.09c.255-.052.507-.121.753-.208.312-.112.564-.347.695-.651.089-.203.056-.317-.112-.398-1.418-.683-2.512-1.73-3.391-3.017a8.152 8.152 0 0 1-1.123-2.447c-.067-.246-.156-.3-.383-.26-.306.053-.401.006-.535-.273v-3.49c.144-.303.205-.341.534-.329.235.01.247-.004.309-.242.396-1.508 1.082-2.861 2.171-3.988C6.9 1.42 8.523.631 10.34.203c.456-.108.922-.15 1.387-.203h.854Zm7.974 8.948a7.34 7.34 0 0 0-.048-.938 8.353 8.353 0 0 0-.099-.65c-.598-2.964-2.344-5.02-5.051-6.268-1.553-.715-3.21-.835-4.878-.511-3.248.633-5.396 2.583-6.539 5.652-.436 1.173-.495 2.406-.37 3.65.087.935.339 1.846.745 2.694.585 1.213 1.444 2.207 2.477 3.058.343.286.719.528 1.121.719.235.111.247.105.245-.146.006-.16.003-.32-.009-.48-.125-1.02-.142-2.045-.169-3.069a.392.392 0 0 0-.184-.353c-.385-.268-.713-.592-.921-1.019-.474-.97-.372-2.361.813-3.215.136-.097.217-.19.198-.373a1.724 1.724 0 0 1 .031-.442c.177-1.187.748-2.138 1.722-2.84.68-.492 1.442-.772 2.286-.782.483-.007.953.11 1.414.244 1.609.467 2.846 2.07 2.845 3.697a.64.64 0 0 0 .268.565c.463.371.821.83.943 1.426.22 1.077-.083 1.982-.979 2.634-.266.194-.347.406-.333.698.002.047 0 .095-.002.142l-.062 1.439c-.025.586-.138 1.165-.117 1.754.008.223.006.226.201.128a7.46 7.46 0 0 0 2.393-1.903c1.32-1.577 2.074-3.372 2.059-5.511ZM9.117 12.102c1.489.021 2.443-1.578 1.716-2.879a1.937 1.937 0 0 0-1.699-.991c-1.094-.004-1.954.822-1.958 1.881-.005 1.148.813 1.985 1.941 1.989Zm5.794 0c1.101.002 1.935-.823 1.935-1.917 0-1.091-.846-1.949-1.92-1.947-1.064.003-1.94.866-1.943 1.915-.003 1.105.831 1.948 1.928 1.949Zm-1.472 1.937c-.208.128-.407.277-.63.384-.536.257-1.063.257-1.579-.048-.158-.094-.308-.201-.464-.298-.047-.028-.092-.103-.15-.062-.044.03-.01.1-.001.151.037.179.064.362.082.544.027.565.293.992.742 1.31a.984.984 0 0 0 .791.186c.565-.119 1.025-.614 1.124-1.218.043-.266.005-.544.109-.803a.133.133 0 0 0-.024-.146Zm-8.78-4.92c-.012-1.102.143-2.055.54-2.961.633-1.443 1.642-2.553 2.98-3.374a.378.378 0 0 1 .459.067c.06.06.036.118.01.178a1.09 1.09 0 0 1-.48.51c-1.079.639-1.829 1.571-2.357 2.688a6.325 6.325 0 0 0-.618 2.986c.055 1.309.439 2.516 1.213 3.588.088.104.148.23.173.365.01.08.059.168-.031.228a.312.312 0 0 1-.288.041.502.502 0 0 1-.234-.185c-.72-.979-1.193-2.056-1.331-3.273-.036-.326-.004-.653-.036-.858ZM8.94 2.34a.373.373 0 0 1 .378-.382c.211.001.409.226.416.473.004.138-.309.39-.476.386-.189-.005-.318-.2-.318-.477Zm-.465 7.48a.609.609 0 0 1 .586-.631c.38-.003.671.271.675.633.004.356-.27.622-.639.621-.38-.002-.621-.241-.622-.623Zm6.496.623c-.381-.002-.625-.255-.621-.646a.635.635 0 0 1 .596-.613.656.656 0 0 1 .669.643c.001.354-.275.618-.644.616Z"/></symbol>
 <symbol id="m-bitbucket" viewBox="0 0 24 24"><path d="M.778 1.213a.768.768 0 00-.768.892l3.263 19.81c.084.5.515.868 1.022.873H19.95a.772.772 0 00.77-.646l3.27-20.03a.768.768 0 00-.768-.891zM14.52 15.53H9.522L8.17 8.466h7.561z"/></symbol>
+<symbol id="m-claude" viewBox="0 0 24 24"><path d="m4.71 15.96 4.72 -2.65 .08 -.23 -.08 -.13h-.23l-.79 -.05 -2.7 -.07 -2.34 -.1 -2.26 -.12 -.57 -.12 -.53 -.7 .05 -.35 .48 -.32 .69 .06 1.52 .1 2.28 .16 1.65 .1 2.45 .26h.39l.05 -.16 -.13 -.1 -.1 -.1L6.97 9.84l-2.55 -1.69 -1.34 -.97 -.72 -.49 -.36 -.46 -.16 -1.01 .66 -.72 .88 .06 .22 .06 .89 .69 1.91 1.48 2.49 1.83 .36 .3 .15 -.1 .02 -.07 -.16 -.27 -1.35 -2.45 -1.45 -2.49 -.64 -1.03 -.17 -.62c-.06 -.26 -.1 -.47 -.1 -.73L6.29 .13 6.7 0l1 .13 .42 .36 .62 1.41 1 2.23 1.55 3.03 .46 .9 .24 .83 .09 .26h.16v-.15l.13 -1.71 .24 -2.09 .23 -2.7 .08 -.76 .38 -.91 .75 -.49 .58 .28 .48 .69 -.07 .44 -.29 1.85 -.56 2.9 -.36 1.94h.21l.24 -.24 .98 -1.31 1.65 -2.06 .73 -.82 .85 -.9 .55 -.43h1.03l.76 1.13 -.34 1.17 -1.06 1.35 -.88 1.14 -1.26 1.7 -.79 1.36 .07 .11 .19 -.02 2.85 -.61 1.54 -.28 1.84 -.32 .83 .39 .09 .39 -.33 .81 -1.97 .49 -2.31 .46 -3.44 .81 -.04 .03 .05 .06 1.55 .15 .66 .04h1.62l3.02 .22 .79 .52 .47 .64 -.08 .49 -1.21 .62 -1.64 -.39 -3.83 -.91 -1.31 -.33h-.18v.11l1.09 1.07 2 1.81 2.51 2.33 .13 .58 -.32 .46 -.34 -.05 -2.2 -1.66 -.85 -.75 -1.92 -1.62h-.13v.17l.44 .65 2.34 3.52 .12 1.08 -.17 .35 -.61 .21 -.67 -.12 -1.37 -1.92L14.38 17.96l-1.14 -1.94 -.14 .08 -.67 7.26 -.32 .37 -.73 .28 -.61 -.46 -.32 -.75 .32 -1.48 .39 -1.92 .32 -1.53 .29 -1.9 .17 -.63 -.01 -.04 -.14 .02 -1.43 1.97 -2.18 2.94 -1.72 1.85 -.41 .16 -.72 -.37 .07 -.66 .4 -.59 2.39 -3.04 1.44 -1.88 .93 -1.09 -.01 -.16h-.05l-6.34 4.12 -1.13 .15 -.49 -.46 .06 -.75 .23 -.24 1.91 -1.31Z"/></symbol>
 <symbol id="m-clickhouse" viewBox="0 0 24 24"><path d="M21.33 10H24v4h-2.67ZM16 1.33h2.67v21.33H16Zm-5.33 0h2.67v21.33h-2.67ZM0 22.66V1.33h2.67v21.33zm5.33 -21.33H8v21.33H5.33Z"/></symbol>
+<symbol id="m-confluence" viewBox="0 0 24 24"><path d="M.87 18.257c-.248.382-.53.875-.763 1.245a.764.764 0 0 0 .255 1.04l4.965 3.054a.764.764 0 0 0 1.058-.26c.199-.332.454-.763.733-1.221 1.967-3.247 3.945-2.853 7.508-1.146l4.957 2.337a.764.764 0 0 0 1.028-.382l2.364-5.346a.764.764 0 0 0-.382-1 599.851 599.851 0 0 1-4.965-2.361C10.911 10.97 5.224 11.185.87 18.257zM23.131 5.743c.249-.405.531-.875.764-1.25a.764.764 0 0 0-.256-1.034L18.675.404a.764.764 0 0 0-1.058.26c-.195.335-.451.763-.734 1.225-1.966 3.246-3.945 2.85-7.508 1.146L4.437.694a.764.764 0 0 0-1.027.382L1.046 6.422a.764.764 0 0 0 .382 1c1.039.49 3.105 1.467 4.965 2.361 6.698 3.246 12.392 3.029 16.738-4.04z"/></symbol>
 <symbol id="m-crossplane" viewBox="0 0 900 900"><path d="M471 670V790c0 17 -11 31 -24 31 -13 0 -24 -14 -24 -31V670h49M494 647H400V790c0 29 21 53 47 53 26 0 47 -24 47 -53V647Z"/><path d="M588.56,154.07853a163.28343,163.28343,0,0,1,25.82871,81.41674c.11153,2.53688.18121,5.12948.18121,7.70818,0,2.53688-.06968,5.17131-.19517,7.8615l-.05572,1.10116.05572,1.10116c.04186.64119.08363,1.26844.12549,1.90961.05573.8642.12549,1.68661.12549,2.17446v87.68922L323.736,635.93012a85.29961,85.29961,0,0,1-40.19959-72.39831V459.102L588.56,154.07853m2.2999-32.04539L262.50273,450.40425V563.5458c0,43.9631,27.01347,81.91853,65.24768,98.10154L635.64534,353.75239V257.36533c0-1.78417-.18122-3.51259-.2788-5.26888.13936-2.955.223-5.91007.223-8.893q0-4.36982-.19517-8.67a185.61592,185.61592,0,0,0-44.53447-112.50037Z"/><path d="M449.04619,56.66c-100.12264,0-181.83209,78.86594-186.3483,177.87349q-.18816,4.3071-.19516,8.67c0,3.192.06967,6.3561.237,9.50629-.06968,1.56115-.237,3.0805-.237,4.65557V450.32058L590.832,121.99132A186.13267,186.13267,0,0,0,449.04619,56.66Z"/><path d="M368.95361,669.99664H529.1805c58.55706,0,106.46484-47.90777,106.46484-106.45088V353.04148L327.26255,661.42427A105.43227,105.43227,0,0,0,368.95361,669.99664Z"/></symbol>
 <symbol id="m-docker" viewBox="0 0 24 24"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></symbol>
 <symbol id="m-falco" viewBox="0 0 24 24"><path d="M2.812 0c-.23.012-.416.112-.503.329-.155.382.043.66.298.916l10.186 10.17c.16.16.336.31.523.37l.742-.742c-.06-.187-.212-.363-.373-.523C10.291 7.129 6.897 3.739 3.5.35 3.31.16 3.107-.01 2.812 0Zm.95 4.485a.543.543 0 0 0-.434.178c-.265.262-.246.573-.037.867.094.128.198.248.312.36 2.439 2.436 4.88 4.87 7.323 7.302.165.164.363.333.578.404l.738-.738c-.094-.268-.316-.447-.51-.641a4831.46 4831.315 0 0 0-6.246-6.24c-.431-.43-.861-.865-1.306-1.281a.711.711 0 0 0-.418-.211ZM19.33 8.262a.301.301 0 0 0-.213.078c-1.708 1.699-3.417 3.395-5.127 5.092l-8.027 8.014-.02-.02a56.5 56.498 0 0 0-1.36 1.401c-.233.25-.32.57-.05.86.282.303.623.284.934.054.233-.172.434-.388.64-.594l.543-.54 1.506-1.503c3.656-3.647 7.307-7.298 10.953-10.955l2.637-.46c-.377-.38-1.794-1.44-2.416-1.427Zm-14.78.803a.582.582 0 0 0-.345.193c-.208.228-.206.492-.045.733.15.217.32.42.508.605a773.152 773.129 0 0 0 3.486 3.484c.394.393.787.787 1.195 1.164.09.087.2.15.32.184l.774-.774c-.05-.198-.184-.356-.332-.503a3008.15 3008.06 0 0 0-4.724-4.715 1.443 1.443 0 0 0-.452-.315.725.725 0 0 0-.384-.056Zm15.137 2.56c-.27.018-.485.208-.687.41l-9.86 9.844-.726.724c-.174.175-.352.367-.408.575-.045.164-.013.34.156.521.423.455.82.13 1.154-.205 3.568-3.559 7.134-7.117 10.7-10.68.169-.168.339-.34.357-.6a.562.562 0 0 0-.395-.542.71.71 0 0 0-.29-.046zm.057 3.58c-.226.012-.438.178-.625.364-1.357 1.346-2.706 2.702-4.063 4.05-.474.47-.452.91.018 1.37.796.782 1.59 1.565 2.363 2.37.433.45.907.732 1.518.613.14.01.249.03.353.02.446-.042 1.01-.012 1.024-.626.014-.633-.535-.636-.995-.619-.466.017-.809-.174-1.119-.5-.476-.5-.952-1.004-1.466-1.463-.456-.406-.391-.703.023-1.1 1.091-1.05 2.152-2.132 3.217-3.207.314-.318.593-.697.17-1.096-.143-.134-.283-.183-.418-.176z"/></symbol>
@@ -493,17 +1039,20 @@
 <symbol id="m-grafana" viewBox="0 0 24 24"><path d="M23.02 10.59a8.578 8.578 0 0 0-.862-3.034 8.911 8.911 0 0 0-1.789-2.445c.337-1.342-.413-2.505-.413-2.505-1.292-.08-2.113.4-2.416.62-.052-.02-.102-.044-.154-.064-.22-.089-.446-.172-.677-.247-.231-.073-.47-.14-.711-.197a9.867 9.867 0 0 0-.875-.161C14.557.753 12.94 0 12.94 0c-1.804 1.145-2.147 2.744-2.147 2.744l-.018.093c-.098.029-.2.057-.298.088-.138.042-.275.094-.413.143-.138.055-.275.107-.41.166a8.869 8.869 0 0 0-1.557.87l-.063-.029c-2.497-.955-4.716.195-4.716.195-.203 2.658.996 4.33 1.235 4.636a11.608 11.608 0 0 0-.607 2.635C1.636 12.677.953 15.014.953 15.014c1.926 2.214 4.171 2.351 4.171 2.351.003-.002.006-.002.006-.005.285.509.615.994.986 1.446.156.19.32.371.488.548-.704 2.009.099 3.68.099 3.68 2.144.08 3.553-.937 3.849-1.173a9.784 9.784 0 0 0 3.164.501h.08l.055-.003.107-.002.103-.005.003.002c1.01 1.44 2.788 1.646 2.788 1.646 1.264-1.332 1.337-2.653 1.337-2.94v-.058c0-.02-.003-.039-.003-.06.265-.187.52-.387.758-.6a7.875 7.875 0 0 0 1.415-1.7c1.43.083 2.437-.885 2.437-.885-.236-1.49-1.085-2.216-1.264-2.354l-.018-.013-.016-.013a.217.217 0 0 1-.031-.02c.008-.092.016-.18.02-.27.011-.162.016-.323.016-.48v-.253l-.005-.098-.008-.135a1.891 1.891 0 0 0-.01-.13c-.003-.042-.008-.083-.013-.125l-.016-.124-.018-.122a6.215 6.215 0 0 0-2.032-3.73 6.015 6.015 0 0 0-3.222-1.46 6.292 6.292 0 0 0-.85-.048l-.107.002h-.063l-.044.003-.104.008a4.777 4.777 0 0 0-3.335 1.695c-.332.4-.592.84-.768 1.297a4.594 4.594 0 0 0-.312 1.817l.003.091c.005.055.007.11.013.164a3.615 3.615 0 0 0 .698 1.82 3.53 3.53 0 0 0 1.827 1.282c.33.098.66.14.971.137.039 0 .078 0 .114-.002l.063-.003c.02 0 .041-.003.062-.003.034-.002.065-.007.099-.01.007 0 .018-.003.028-.003l.031-.005.06-.008a1.18 1.18 0 0 0 .112-.02c.036-.008.072-.013.109-.024a2.634 2.634 0 0 0 .914-.415c.028-.02.056-.041.085-.065a.248.248 0 0 0 .039-.35.244.244 0 0 0-.309-.06l-.078.042c-.09.044-.184.083-.283.116a2.476 2.476 0 0 1-.475.096c-.028.003-.054.006-.083.006l-.083.002c-.026 0-.054 0-.08-.002l-.102-.006h-.012l-.024.006c-.016-.003-.031-.003-.044-.006-.031-.002-.06-.007-.091-.01a2.59 2.59 0 0 1-.724-.213 2.557 2.557 0 0 1-.667-.438 2.52 2.52 0 0 1-.805-1.475 2.306 2.306 0 0 1-.029-.444l.006-.122v-.023l.002-.031c.003-.021.003-.04.005-.06a3.163 3.163 0 0 1 1.352-2.29 3.12 3.12 0 0 1 .937-.43 2.946 2.946 0 0 1 .776-.101h.06l.07.002.045.003h.026l.07.005a4.041 4.041 0 0 1 1.635.49 3.94 3.94 0 0 1 1.602 1.662 3.77 3.77 0 0 1 .397 1.414l.005.076.003.075c.002.026.002.05.002.075 0 .024.003.052 0 .07v.065l-.002.073-.008.174a6.195 6.195 0 0 1-.08.639 5.1 5.1 0 0 1-.267.927 5.31 5.31 0 0 1-.624 1.13 5.052 5.052 0 0 1-3.237 2.014 4.82 4.82 0 0 1-.649.066l-.039.003h-.287a6.607 6.607 0 0 1-1.716-.265 6.776 6.776 0 0 1-3.4-2.274 6.75 6.75 0 0 1-.746-1.15 6.616 6.616 0 0 1-.714-2.596l-.005-.083-.002-.02v-.056l-.003-.073v-.096l-.003-.104v-.07l.003-.163c.008-.22.026-.45.054-.678a8.707 8.707 0 0 1 .28-1.355c.128-.444.286-.872.473-1.277a7.04 7.04 0 0 1 1.456-2.1 5.925 5.925 0 0 1 .953-.763c.169-.111.343-.213.524-.306.089-.05.182-.091.273-.135.047-.02.093-.042.138-.062a7.177 7.177 0 0 1 .714-.267l.145-.045c.049-.015.098-.026.148-.041.098-.029.197-.052.296-.076.049-.013.1-.02.15-.033l.15-.032.151-.028.076-.013.075-.01.153-.024c.057-.01.114-.013.171-.023l.169-.021c.036-.003.073-.008.106-.01l.073-.008.036-.003.042-.002c.057-.003.114-.008.171-.01l.086-.006h.023l.037-.003.145-.007a7.999 7.999 0 0 1 1.708.125 7.917 7.917 0 0 1 2.048.68 8.253 8.253 0 0 1 1.672 1.09l.09.077.089.078c.06.052.114.107.171.159.057.052.112.106.166.16.052.055.107.107.159.164a8.671 8.671 0 0 1 1.41 1.978c.012.026.028.052.04.078l.04.078.075.156c.023.051.05.1.07.153l.065.15a8.848 8.848 0 0 1 .45 1.34.19.19 0 0 0 .201.142.186.186 0 0 0 .172-.184c.01-.246.002-.532-.024-.856z"/></symbol>
 <symbol id="m-helm" viewBox="0 0 24 24"><path d="M12.337 0c-.475 0-.861 1.016-.861 2.269 0 .527.069 1.011.183 1.396a8.514 8.514 0 0 0-3.961 1.22 5.229 5.229 0 0 0-.595-1.093c-.606-.866-1.34-1.436-1.79-1.43a.381.381 0 0 0-.217.066c-.39.273-.123 1.326.596 2.353.267.381.559.705.84.948a8.683 8.683 0 0 0-1.528 1.716h1.734a7.179 7.179 0 0 1 5.381-2.421 7.18 7.18 0 0 1 5.382 2.42h1.733a8.687 8.687 0 0 0-1.32-1.53c.35-.249.735-.643 1.078-1.133.719-1.027.986-2.08.596-2.353a.382.382 0 0 0-.217-.065c-.45-.007-1.184.563-1.79 1.43a4.897 4.897 0 0 0-.676 1.325 8.52 8.52 0 0 0-3.899-1.42c.12-.39.193-.887.193-1.429 0-1.253-.386-2.269-.862-2.269zM1.624 9.443v5.162h1.358v-1.968h1.64v1.968h1.357V9.443H4.62v1.838H2.98V9.443zm5.912 0v5.162h3.21v-1.108H8.893v-.95h1.64v-1.142h-1.64v-.84h1.853V9.443zm4.698 0v5.162h3.218v-1.362h-1.86v-3.8zm4.706 0v5.162h1.364v-2.643l1.357 1.225 1.35-1.232v2.65h1.365V9.443h-.614l-2.1 1.914-2.109-1.914zm-11.82 7.28a8.688 8.688 0 0 0 1.412 1.548 5.206 5.206 0 0 0-.841.948c-.719 1.027-.985 2.08-.596 2.353.39.273 1.289-.338 2.007-1.364a5.23 5.23 0 0 0 .595-1.092 8.514 8.514 0 0 0 3.961 1.219 5.01 5.01 0 0 0-.183 1.396c0 1.253.386 2.269.861 2.269.476 0 .862-1.016.862-2.269 0-.542-.072-1.04-.193-1.43a8.52 8.52 0 0 0 3.9-1.42c.121.4.352.865.675 1.327.719 1.026 1.617 1.637 2.007 1.364.39-.273.123-1.326-.596-2.353-.343-.49-.727-.885-1.077-1.135a8.69 8.69 0 0 0 1.202-1.36h-1.771a7.174 7.174 0 0 1-5.227 2.252 7.174 7.174 0 0 1-5.226-2.252z"/></symbol>
 <symbol id="m-kubernetes" viewBox="0 0 24 24"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"/></symbol>
+<symbol id="m-lucid" viewBox="0 0 24 24"><path d="M12 0 3.69 4.8V24L12 19.2Zm0 19.2v4.5h8.3V14.4Z"/></symbol>
+<symbol id="m-mermaid" viewBox="0 0 24 24"><path d="M23.99 2.115A12.223 12.223 0 0 0 12 10.149 12.223 12.223 0 0 0 .01 2.115a12.23 12.23 0 0 0 5.32 10.604 6.562 6.562 0 0 1 2.845 5.423v3.754h7.65v-3.754a6.561 6.561 0 0 1 2.844-5.423 12.223 12.223 0 0 0 5.32-10.604Z"/></symbol>
 <symbol id="m-okta" viewBox="0 0 24 24"><path d="M12 0C5.39 0 0 5.35 0 12s5.35 12 12 12 12 -5.35 12 -12S18.61 0 12 0zm0 18c-3.33 0 -6 -2.67 -6 -6s2.67 -6 6 -6 6 2.67 6 6 -2.67 6 -6 6z"/></symbol>
 <symbol id="m-openid" viewBox="0 0 24 24"><path d="M14.54 .89l-3.63 1.77v18.17c-4.15 -.52 -7.27 -2.78 -7.27 -5.5 0 -2.58 2.8 -4.75 6.63 -5.41v-2.31C4.42 8.32 0 11.5 0 15.33c0 3.96 4.74 7.24 10.91 7.78l3.63 -1.71V.89m.64 6.72v2.31c1.43 .25 2.71 .7 3.76 1.31l-1.97 1.11 7.03 1.53 -.5 -5.21 -1.87 1.06c-1.74 -1.06 -3.96 -1.81 -6.45 -2.11z"/></symbol>
 <symbol id="m-opensearch" viewBox="0 0 24 24"><path d="M23.1515 8.8125a.8484.8484 0 0 0-.8484.8485c0 6.982-5.6601 12.6421-12.6421 12.6421a.8485.8485 0 0 0 0 1.6969C17.5802 24 24 17.5802 24 9.661a.8485.8485 0 0 0-.8485-.8485Zm-5.121 5.4375c.816-1.3311 1.6051-3.1058 1.4498-5.5905-.3216-5.1468-4.9832-9.0512-9.3851-8.6281C8.372.1971 6.6025 1.6017 6.7598 4.1177c.0683 1.0934.6034 1.7386 1.473 2.2348.8279.4722 1.8914.7713 3.097 1.1104 1.4563.4096 3.1455.8697 4.4438 1.8265 1.5561 1.1467 2.6198 2.4759 2.2569 4.9606Zm-16.561-9C.6535 6.581-.1355 8.3558.0197 10.8405c.3216 5.1468 4.9832 9.0512 9.385 8.6281 1.7233-.1657 3.4927-1.5703 3.3355-4.0863-.0683-1.0934-.6034-1.7386-1.4731-2.2348-.8278-.4722-1.8913-.7713-3.0969-1.1104-1.4563-.4096-3.1455-.8697-4.4438-1.8265-1.5561-1.1467-2.6198-2.476-2.257-4.9606Z"/></symbol>
 <symbol id="m-opentelemetry" viewBox="0 0 24 24"><path d="M12.7 13.12c-1.02 1.02 -1.02 2.68 0 3.7 1.02 1.02 2.68 1.02 3.7 0 1.02 -1.02 1.02 -2.68 0 -3.7 -1.02 -1.02 -2.68 -1.02 -3.7 0zm2.77 2.77c-.51 .51 -1.33 .51 -1.83 0s-.51 -1.33 0 -1.83c.51 -.51 1.33 -.51 1.83 0 .51 .5 .51 1.33 0 1.83zM16.36 .24l-1.6 1.6c-.31 .31 -.31 .83 0 1.14L21.02 9.25c.31 .31 .83 .31 1.14 0l1.6 -1.6c.31 -.31 .31 -.83 0 -1.14L17.5 .24c-.31 -.31 -.83 -.31 -1.14 0zM5.12 20.73c.28 -.28 .28 -.75 0 -1.03l-.82 -.82c-.28 -.28 -.75 -.28 -1.03 0l-1.68 1.68 0 0 -.46 -.46c-.26 -.26 -.67 -.26 -.93 0 -.26 .26 -.26 .67 0 .93l2.77 2.77c.26 .26 .67 .26 .93 0 .25 -.26 .26 -.67 0 -.93l-.46 -.46 0 0zm8.49 -15.89 -3.56 3.56c-.32 .32 -.32 .84 0 1.15l2.2 2.2c1.56 -1.12 3.74 -.98 5.14 .42l1.78 -1.78c.32 -.32 .32 -.84 0 -1.15l-4.4 -4.4c-.32 -.32 -.84 -.32 -1.15 0zm-2.29 7.85 -1.3 -1.3c-.3 -.3 -.8 -.3 -1.11 0l-4.58 4.59c-.3 .3 -.3 .8 0 1.11l2.6 2.6c.3 .3 .8 .3 1.11 0l2.95 -2.95c-.62 -1.29 -.51 -2.84 .34 -4.04z"/></symbol>
 <symbol id="m-prometheus" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z"/></symbol>
 <symbol id="m-python" viewBox="0 0 24 24"><path d="M14.25 .18l.9 .2 .73 .26 .59 .3 .45 .32 .34 .34 .25 .34 .16 .33 .1 .3 .04 .26 .02 .2 -.01 .13V8.5l-.05 .63 -.13 .55 -.21 .46 -.26 .38 -.3 .31 -.33 .25 -.35 .19 -.35 .14 -.33 .1 -.3 .07 -.26 .04 -.21 .02H8.77l-.69 .05 -.59 .14 -.5 .22 -.41 .27 -.33 .32 -.27 .35 -.2 .36 -.15 .37 -.1 .35 -.07 .32 -.04 .27 -.02 .21v3.06H3.17l-.21 -.03 -.28 -.07 -.32 -.12 -.35 -.18 -.36 -.26 -.36 -.36 -.35 -.46 -.32 -.59 -.28 -.73 -.21 -.88 -.14 -1.05 -.05 -1.23 .06 -1.22 .16 -1.04 .24 -.87 .32 -.71 .36 -.57 .4 -.44 .42 -.33 .42 -.24 .4 -.16 .36 -.1 .32 -.05 .24 -.01h.16l.06 .01h8.16v-.83H6.18l-.01 -2.75 -.02 -.37 .05 -.34 .11 -.31 .17 -.28 .25 -.26 .31 -.23 .38 -.2 .44 -.18 .51 -.15 .58 -.12 .64 -.1 .71 -.06 .77 -.04 .84 -.02 1.27 .05zm-6.3 1.98l-.23 .33 -.08 .41 .08 .41 .23 .34 .33 .22 .41 .09 .41 -.09 .33 -.22 .23 -.34 .08 -.41 -.08 -.41 -.23 -.33 -.33 -.22 -.41 -.09 -.41 .09zm13.09 3.95l.28 .06 .32 .12 .35 .18 .36 .27 .36 .35 .35 .47 .32 .59 .28 .73 .21 .88 .14 1.04 .05 1.23 -.06 1.23 -.16 1.04 -.24 .86 -.32 .71 -.36 .57 -.4 .45 -.42 .33 -.42 .24 -.4 .16 -.36 .09 -.32 .05 -.24 .02 -.16 -.01h-8.22v.82h5.84l.01 2.76 .02 .36 -.05 .34 -.11 .31 -.17 .29 -.25 .25 -.31 .24 -.38 .2 -.44 .17 -.51 .15 -.58 .13 -.64 .09 -.71 .07 -.77 .04 -.84 .01 -1.27 -.04 -1.07 -.14 -.9 -.2 -.73 -.25 -.59 -.3 -.45 -.33 -.34 -.34 -.25 -.34 -.16 -.33 -.1 -.3 -.04 -.25 -.02 -.2 .01 -.13v-5.34l.05 -.64 .13 -.54 .21 -.46 .26 -.38 .3 -.32 .33 -.24 .35 -.2 .35 -.14 .33 -.1 .3 -.06 .26 -.04 .21 -.02 .13 -.01h5.84l.69 -.05 .59 -.14 .5 -.21 .41 -.28 .33 -.32 .27 -.35 .2 -.36 .15 -.36 .1 -.35 .07 -.32 .04 -.28 .02 -.21V6.07h2.09l.14 .01zm-6.47 14.25l-.23 .33 -.08 .41 .08 .41 .23 .33 .33 .23 .41 .08 .41 -.08 .33 -.23 .23 -.33 .08 -.41 -.08 -.41 -.23 -.33 -.33 -.23 -.41 -.08 -.41 .08z"/></symbol>
+<symbol id="m-sonarqubeserver" viewBox="0 0 24 24"><path d="M12 0a.774.774 0 0 0-.775.775c0 .43.346.776.775.776 5.762 0 10.45 4.687 10.45 10.449 0 .43.345.775.775.775A.774.774 0 0 0 24 12c0-6.616-5.384-12-12-12zm0 3.932a.774.774 0 0 0-.775.775c0 .43.346.775.775.775A6.524 6.524 0 0 1 18.518 12c0 .43.346.775.775.775.43 0 .775-.346.775-.775 0-4.448-3.62-8.068-8.068-8.068zm0 3.925a.774.774 0 0 0-.775.776c0 .43.346.775.775.775A2.597 2.597 0 0 1 14.592 12c0 .43.346.775.775.775.43 0 .776-.346.776-.775A4.145 4.145 0 0 0 12 7.857zM.775 11.225A.774.774 0 0 0 0 12c0 6.616 5.384 12 12 12 .43 0 .775-.346.775-.775a.774.774 0 0 0-.775-.776C6.238 22.45 1.55 17.762 1.55 12a.774.774 0 0 0-.775-.775zm3.932 0a.774.774 0 0 0-.775.775c0 4.448 3.62 8.068 8.068 8.068.43 0 .775-.346.775-.775a.774.774 0 0 0-.775-.775A6.524 6.524 0 0 1 5.482 12a.774.774 0 0 0-.775-.775zm3.926 0a.774.774 0 0 0-.776.775A4.145 4.145 0 0 0 12 16.143c.43 0 .775-.347.775-.776a.774.774 0 0 0-.775-.775A2.597 2.597 0 0 1 9.408 12a.774.774 0 0 0-.775-.775z"/></symbol>
 <symbol id="m-terraform" viewBox="0 0 24 24"><path d="M1.44 0v7.58l6.56 3.79V3.79zm21.12 4.23l-6.56 3.79v7.57l6.56 -3.79zM8.72 4.23v7.58l6.56 3.79V8.02zm0 8.4v7.58L15.28 24v-7.58z"/></symbol>
+<symbol id="m-traefikproxy" viewBox="0 0 24 24"><path d="M12 1.19c1.088 0 2.056.768 2.056 1.714 0 .947-.921 1.715-2.056 1.715-.13 0-.3-.022-.509-.064a.685.685 0 0 0-.475.076l-7.37 4.195a.344.344 0 0 0 .001.597l7.99 4.49c.208.116.461.116.669 0l8.034-4.468a.343.343 0 0 0 .003-.598l-2.507-1.424a.683.683 0 0 0-.67-.003l-2.647 1.468a.234.234 0 0 0-.119.18l-.001.025c0 .946-.921 1.714-2.056 1.714s-2.056-.768-2.056-1.714c0-.947.921-1.715 2.056-1.715.042 0 .09.002.145.007l.087.008.096.013a.685.685 0 0 0 .425-.08l3.913-2.173c.3-.166.662-.171.965-.017l.04.023 5.465 3.104c.686.39.693 1.368.03 1.773l-.037.021-3.656 2.033a.343.343 0 0 0 .007.604l3.62 1.906c.72.378.736 1.402.03 1.804l-10.995 6.272a1.03 1.03 0 0 1-1.019 0L.526 16.43a1.03 1.03 0 0 1 .034-1.806l3.66-1.911a.343.343 0 0 0 .01-.603L.524 10.029a1.03 1.03 0 0 1-.041-1.77l.036-.021L9.618 3.06a.688.688 0 0 0 .308-.369l.011-.036c.32-.952 1.046-1.466 2.063-1.466Zm5.076 12.63-4.492 2.586-.041.022c-.306.158-.671.152-.973-.018l-4.478-2.527a.682.682 0 0 0-.65-.01L3.86 15.224a.343.343 0 0 0-.012.602l7.887 4.515c.21.12.467.121.677 0l7.956-4.547a.343.343 0 0 0-.01-.602l-2.623-1.384a.683.683 0 0 0-.659.012z"/></symbol>
+<symbol id="m-trivy" viewBox="0 0 24 24"><path d="M4.375 7.311 1.962 5.918a.1.1 0 0 1 0-.174L11.828.047a.343.343 0 0 1 .344 0l9.864 5.696a.1.1 0 0 1 0 .175L19.624 7.31a.962.962 0 0 1-.052-.074c-.914-1.478-2.124-2.592-3.596-3.31-4.088-1.994-9.164-.505-11.6 3.385ZM12.262 23.899v-3.14c5.693-2.087 9.01-7.766 7.588-12.985l2.436-1.42a.1.1 0 0 1 .151.088v11.645a.1.1 0 0 1-.05.087l-9.973 5.812a.1.1 0 0 1-.152-.087Zm-.559-3.141v3.14a.1.1 0 0 1-.151.086l-9.933-5.81a.114.114 0 0 1-.056-.099V6.436a.1.1 0 0 1 .15-.087l2.44 1.41c-1.455 5.307 1.846 10.993 7.55 13ZM7.013 8.834 4.807 7.561c2.306-3.665 7.094-5.066 10.95-3.186 1.385.676 2.526 1.727 3.39 3.124l.04.062-2.195 1.268a5.57 5.57 0 0 0-2.429-2.307c-2.603-1.27-5.901-.253-7.552 2.311Zm9.337 5.2c.813-1.371 1.088-2.99.798-4.685l2.255-1.314c1.245 4.86-1.864 10.169-7.14 12.192v-3.072c1.86-.67 3.272-1.747 4.087-3.12ZM4.6 8.018l2.27 1.31c-.225 1.571.112 3.204.951 4.606.919 1.536 2.225 2.629 3.881 3.25v3.045C6.327 18.25 3.297 13.042 4.601 8.017Zm5.303 2.486-2.459-1.42c1.52-2.34 4.53-3.268 6.9-2.112a5.075 5.075 0 0 1 2.216 2.108l-2.471 1.427a2.311 2.311 0 0 0-2.03-1.195c-.825 0-1.645.43-2.156 1.192Zm4.338.522 2.443-1.408c.22 1.51-.043 2.945-.765 4.162-.735 1.238-1.998 2.224-3.658 2.856v-2.631c1.25-.691 1.968-1.771 1.98-2.979ZM8.25 13.676A6.576 6.576 0 0 1 7.34 9.6l2.446 1.412c-.016 1.271.73 2.437 1.917 2.997v2.624a6.977 6.977 0 0 1-3.453-2.956Zm3.853-.148-.137.073-.157-.075c-1.023-.504-1.524-1.606-1.557-2.417a1.99 1.99 0 0 1 .004-.23 2.153 2.153 0 0 1 1.163-.957c.508-.178 1.034-.153 1.444.071.6.327.84.797.86.86.008.156.004.253.004.256-.038.981-.63 1.863-1.624 2.419Z"/></symbol>
 <symbol id="m-velero" viewBox="0 0 1080 1080"><path d="M924 889c-34 0 -50 13 -68 28 -20 16 -43 34 -87 34s-67 -18 -87 -34c-19 -15 -35 -28 -68 -28s-50 13 -68 28c-20 16 -43 34 -87 34s-67 -18 -87 -34c-19 -15 -35 -28 -68 -28s-50 13 -68 28c-14 13 -31 22 -49 29 87 76 196 123 311 132 3 0 6 1 10 1 12 1 23 1 35 1s23 -1 35 -1c3 0 6 0 10 -1 141 -12 272 -78 364 -186 -8 -2 -17 -3 -25 -3"/><path d="M146 487c36 0 54 -14 73 -29 20 -16 41 -32 82 -32s62 16 82 32c19 15 37 29 73 29s54 -14 73 -29c20 -16 41 -32 82 -32s62 16 82 32c19 15 37 29 73 29s54 -14 73 -29c20 -16 41 -32 82 -32s62 16 82 32c19 15 36 29 71 29 -5 -48 -16 -96 -34 -141 -16 -6 -32 -15 -45 -26 -19 -15 -38 -30 -75 -30s-56 15 -75 30c-20 16 -40 32 -80 32s-61 -16 -80 -32c-19 -15 -38 -30 -75 -30s-56 15 -75 30c-20 16 -40 32 -80 32s-61 -16 -80 -32c-19 -15 -38 -30 -75 -30s-56 15 -75 30c-20 16 -40 32 -80 32s-61 -16 -80 -32c-4 -3 -9 -7 -13 -10 -18 38 -31 77 -40 118 27 5 44 18 60 30 19 15 37 29 73 29"/><path d="M146 342c37 0 56 -15 75 -30 20 -16 40 -32 80 -32s61 16 80 32c19 15 38 30 75 30s56 -15 75 -30c20 -16 40 -32 80 -32s61 16 80 32c19 15 38 30 75 30s56 -15 75 -30c20 -16 40 -32 80 -32s61 16 80 32c11 9 22 17 35 23C926 59 611 -73 335 41 214 91 114 183 56 301c5 4 10 7 15 11 19 15 38 30 75 30"/><path d="M924 739c-34 0 -51 13 -70 28 -20 16 -42 34 -86 34s-66 -18 -86 -34c-19 -15 -35 -28 -70 -28s-51 13 -70 28c-20 16 -42 34 -86 34s-66 -18 -86 -34c-19 -15 -35 -28 -70 -28s-51 13 -70 28c-20 16 -42 34 -86 34s-66 -18 -86 -34c-5 -4 -10 -8 -15 -11 27 61 64 116 111 164 26 -2 41 -14 58 -27 20 -16 43 -34 87 -34s67 18 87 34c19 15 35 28 68 28s50 -13 68 -28c20 -16 43 -34 87 -34s67 18 87 34c19 15 35 28 68 28s50 -13 68 -28c20 -16 43 -34 87 -34 16 0 31 3 46 8 19 -25 36 -52 51 -81 -9 -6 -18 -12 -27 -19 -19 -15 -35 -28 -70 -28"/><path d="M1079 501c-41 0 -61 -17 -81 -32 -19 -15 -37 -29 -73 -29s-54 14 -73 29c-20 16 -41 32 -82 32s-62 -16 -82 -32c-19 -15 -37 -29 -73 -29s-54 14 -73 29c-20 16 -41 32 -82 32s-62 -16 -82 -32c-19 -15 -37 -29 -73 -29s-54 14 -73 29c-20 16 -41 32 -82 32s-62 -16 -82 -32c-15 -12 -30 -24 -54 -28 -5 26 -8 52 -9 79 0 7 -1 14 -1 21s0 14 1 21c0 3 0 6 0 9 35 3 56 18 73 32 19 15 36 29 72 29s53 -14 72 -29c19 -15 42 -33 84 -33s64 18 84 33c19 15 36 29 72 29s53 -14 72 -29c19 -15 42 -33 84 -33s64 18 84 33c19 15 36 29 72 29s53 -14 72 -29c19 -15 42 -33 84 -33s64 18 84 33c17 14 34 27 65 28 3 -16 5 -33 6 -50 0 -7 1 -13 1 -20v-42c0 -7 -1 -19 -1 -19"/><path d="M924 589c-35 0 -53 14 -72 29 -19 15 -42 33 -84 33s-64 -18 -84 -33c-19 -15 -36 -29 -72 -29s-53 14 -72 29c-19 15 -42 33 -84 33s-64 -18 -84 -33c-19 -15 -36 -29 -72 -29s-53 14 -72 29c-19 15 -42 33 -84 33s-64 -18 -84 -33c-16 -13 -32 -25 -60 -28 4 45 14 89 29 131 16 6 32 16 45 27 19 15 35 28 70 28s51 -13 70 -28c20 -16 42 -34 86 -34s66 18 86 34c19 15 35 28 70 28s51 -13 70 -28c20 -16 42 -34 86 -34s66 18 86 34c19 15 35 28 70 28s51 -13 70 -28c20 -16 42 -34 86 -34s66 18 86 34c7 6 14 11 22 16 17 -36 29 -74 37 -113 -35 -3 -56 -18 -73 -32 -19 -15 -36 -29 -72 -29"/></symbol>
 </svg>
 <!-- sprite:end -->
-
-<script src="js/site.js" defer></script>
 </body>
 </html>

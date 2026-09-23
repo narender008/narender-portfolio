@@ -1,244 +1,242 @@
 # Design notes
 
-Built with the **hallmark** skill in its default build mode. This file records what
-was chosen, why, and the gate results — so a future change can stay inside the
-system instead of drifting out of it.
+This records the visual system, the reasoning behind it, and how it was checked,
+so a later change can stay inside the system instead of drifting out of it.
+
+The page was rebuilt in September 2026 in the "systems-visual" direction. The
+earlier terminal/instrument-panel design (amber on warm slate, JetBrains Mono and
+Geist) was retired by the captain and none of its rules carry over.
 
 ---
 
-## The direction
+## The idea
 
-An instrument panel, not a brochure. The page opens on a number, keeps every
-claim next to the thing that produced it, and uses one signal colour the way a
-dashboard does — sparingly, and only where something is being pointed at.
+Show the infrastructure instead of describing it. The hero is an exploded
+isometric drawing of the platform the page is about, and every other section
+reuses the drawing's five layers as its colour key:
 
-Everything on the page is drawn from the supplied résumé content and from a
-follow-up interview. No metric, employer, date, client, or testimonial was
-invented. Sections that would have needed content that does not exist
-(projects, writing, talks, testimonials) are still absent rather than filled.
+| Layer | Hue on night | Hue on paper | In the drawing |
+| --- | --- | --- | --- |
+| Cloud & Kubernetes | `--base` | `--base-d` | AWS plate split into availability zones, the Aurora data layer, the EKS cluster plate, on-demand nodes |
+| GitOps delivery | `--del` | `--del-d` | the Git block and the ArgoCD sync arrow into the cluster |
+| Observability | `--obs` | `--obs-d` | telemetry rising off the nodes to a plate carrying metrics, logs and traces |
+| Security | `--sec` | `--sec-d` | the dashed perimeter and shield around the cluster plane |
+| Cost | `--cost` | `--cost-d` | the Spot nodes, and the Aurora layer that was sized by measurement |
 
-The page runs anonymously below the employer name: the work is described as
-"the EKS cluster estate", never by internal service, cluster, or product name.
-Cost is expressed only as the ~80 % reduction — no absolute figures.
+**A hue always means its layer.** It keys legend entries, Selected-work tags,
+figure rules, tool groups and the How-I-work pipeline (delivery violet, because
+it is the path of a change). It is never decoration, and nothing that is not
+about a layer takes one. The one exception is amber (`--cost`) doubling as the
+focus ring and link accent on night, where it has the best contrast.
 
-## The second pass — content depth
+## Palette
 
-The visual design was reviewed and signed off before this pass. It carries
-forward unchanged; what follows is content, plus the one component the sign-off
-explicitly reopened (see § The marks).
+Two surfaces and five hues. No gradients, no shadows, no glass.
 
-Three sections were added, built from vocabulary already on the page:
+- **Night** `#121d45` - a deep cobalt, not a tinted black. Hero, How I work,
+  contact and footer.
+- **Paper** `#f3f6fc` / `#e6ecf8` - a cool paper that shares night's hue.
+  About band, Selected work, Toolset, Experience, Credentials.
+- **Ink** is night itself, so text on paper and the dark sections are one colour.
+- Five layer hues, each in two strengths: a bright set for night and a deep set
+  that carries text on paper.
 
-| Section | Component | Why it is not a repeat |
-| --- | --- | --- |
-| **Platform** | the `.stat` strip, one type tier down (`--text-2xl` flat vs Impact's 36–56 px clamp) | Impact is *outcomes*; Platform is the *estate those outcomes happened on*. Placing it directly under Impact makes it read as the qualifier it is. |
-| **Case studies** | hairline-separated blocks, like every other list on the page | The two interiors differ on purpose: the first is a lever list, the second is a `Before / Problem / Approach` spec sheet. |
-| **Practice** | the F3 spec rows | Deliberately four rows. Everything the résumé does not support — SLOs, error budgets, rotation shape, postmortem practice, RTO/RPO — is absent, and the section was left short rather than padded. |
-
-The F3 spec sheet used to be the Stack section. Rather than retire it when Stack
-became cards, it now carries the second case study and the Practice section — so
-the vocabulary stays on the page instead of being replaced.
-
-Two more items sit inside existing sections rather than getting their own:
-
-- **The conviction line** closes the observability case study. One line, display
-  face, no quotation marks and no accent bar. It sits there because that case is
-  the argument it makes; as a free-floating banner it would be a slogan. There is
-  exactly one on the page.
-- **The field note** (the OpenTelemetry memory leak) is lifted out of the Wipro
-  bullet list into a small panel. It stays a note, not a third case study — the
-  debugging narrative behind it was never supplied, so none was written.
-
-## The marks — a recorded override
-
-The page shipped with **zero icons**, and that was a deliberate choice recorded
-below under *Explicitly avoided*. **The captain has since overridden it for the
-Stack section specifically**, asking for skill cards carrying marks for
-Kubernetes, ArgoCD, GitHub Actions, Terraform, Crossplane and the rest. That is
-an owner decision, not a drift, and it is scoped: hero, Platform, case studies,
-Practice, timeline, credentials and contact remain icon-free.
-
-The original brief also ruled out *generic icon tiles* and *cookie-cutter
-3-column feature grids*. Both instructions are live, so:
-
-- The card is a container for a **real grouped list** — the grouping is the
-  information, the marks are labels inside it. It is not a logo wall.
-- The grid is **2-up with two full-width rows**, never 3-column tiles, and cards
-  size to content (`align-items: start`) rather than stretching into equal boxes.
-- **Every mark sits beside a visible text label**, and is `aria-hidden="true"`.
-  No technology is identified by a mark alone.
-- **Monochrome only.** Marks render in `currentColor`, so a mark is never a
-  colour the palette has not verified. No brand tint was taken: a wall of
-  saturated logos would break the instrument-panel register and would have put
-  gates 23 and 40–41 at risk for no gain in legibility.
-
-Sourcing, in priority order: **Simple Icons** (CC0) where a mark exists; the
-project's own official SVG otherwise; a plain monospace text label where neither
-exists. Nothing was approximated or drawn by hand. Simple Icons no longer ships
-Amazon or AWS marks, so **AWS, AWS EKS, AWS Security Hub, AWS Config, AWS WAF,
-CloudFront and AWS Backup are text labels** — as are Loki, Tempo, Mimir,
-Kustomize, Sealed Secrets, EBS CSI Driver and Groundcover. Crossplane and Velero
-come from the **CNCF artwork** repository. The Linux mark was dropped on purpose:
-Tux is a soft-shaded illustration among flat geometric glyphs, and at 4.3 KB it
-was the single heaviest mark on the page for a chip that reads "Linux
-administration" — a practice, not a product.
-
-Marks are **inlined as an SVG sprite**, not linked. `currentColor` only resolves
-for same-document SVG, and linking 22 files would have added 22 requests and put
-the `file://` case at risk. `assets/logos/*.svg` are the committed sources;
-`assets/logos/build-sprite.py` regenerates the sprite between the
-`<!-- sprite:begin -->` markers in `index.html`.
-
-## The picks
-
-| Axis | Choice | Why |
-| --- | --- | --- |
-| Genre | **modern-minimal** | The brief fires the infra / platform / dev-tool signals. |
-| Macrostructure | **04 · Stat-Led** | There is one defensible headline number (99.99 %), and the rest of the page qualifies it. Data is the narrative. |
-| Theme route | **custom (tuned)** | The brief delegated the theme explicitly and described a multi-attribute feel no catalog theme carries. Vibe: *instrument panel, warm slate, precise, unadorned*. |
-| Nav | **N8 · Terminal command** | `~$ narender --impact --stack …`. A shell prompt is native vocabulary for this person, not set decoration — the N8 anti-pattern is a CLI nav on a non-developer site. Flags are real in-page anchors. |
-| Footer | **Ft4 · Dense colophon** | Closes the page with a log line. A four-column sitemap footer would be inventing a site that does not exist. |
-| Hero | **H4 stat-led** — number = monospace, qualifier = below, secondary stats = none |
-| Impact | **T4 numbered stat strip** — 3-up (the fourth number is the hero figure, not repeated) |
-| Platform | **T4 again, one tier down** — 3-up scale readout qualifying Impact |
-| Case studies | **hairline blocks** — lever list · spec sheet; no card, no rail |
-| Practice | **F3 spec rows** — 4 rows, résumé-verifiable only |
-| Stack | **grouped capability cards** — 2-up + 2 full-width rows, marks as labels |
-| Work | **F4 step sequence** — date-anchored rather than ordinal, vertical, rail connector |
-| Enrichment | **product marks, Stack section only** — recorded captain override; monochrome, `currentColor`, inline sprite |
-
-### The signature
-
-One element carries the page's identity: the **command-line nav**. It is the
-subject's own vernacular, its flags are real anchors rather than costume, and it
-is a single line of type. Everything around it is deliberately quiet — that is
-where the boldness is spent, and it is not spent twice.
-
-Two accessories were taken off during the final pass: an accent status dot beside
-the location line (decorated nothing), and the accent colour on the current
-role's dates (the rail tick already marks it, and the word "Present" already
-says it).
-
-### Explicitly avoided
-
-Gradient hero blobs · purple-to-blue gradients · stock "rocket ship" iconography ·
-three-column icon-tile feature grids · generic SaaS/startup chrome. There are
-**zero** emoji on the page, and outside the Stack cards **zero** icons;
-hierarchy is carried by type, rule weight, and space.
-
-*(The Stack cards are the one exception, added on the captain's explicit
-instruction — see § The marks. Everywhere else the no-icons rule still holds.)*
-
-## The palette
-
-OKLCH, anchor hue ~75–82° (instrument amber). Every neutral is tinted toward the
-anchor — warm slate, never flat grey. One accent, used as a signal only.
-
-| Token | OKLCH | Role |
-| --- | --- | --- |
-| `--color-paper` | `oklch(15% 0.010 75)` | page |
-| `--color-paper-2` / `-3` | `18.5%` / `22.2%` | raised surfaces, tool chips |
-| `--color-ink` | `oklch(93% 0.008 78)` | display + primary text |
-| `--color-ink-2` | `oklch(86% 0.009 78)` | body prose |
-| `--color-muted` | `oklch(78% 0.011 78)` | secondary + meta text |
-| `--color-neutral` | `oklch(63% 0.012 78)` | **non-text only** — ticks, marks, disabled |
-| `--color-rule` / `-2` / `-strong` | `30%` / `25%` / `50%` | hairlines, control borders |
-| `--color-accent` | `oklch(80% 0.145 78)` | the one signal colour |
-| `--color-focus` | `oklch(84% 0.150 80)` | focus ring only |
-
-Measured accent footprint: **0.15 – 1.32 %** of the first viewport (gate 23 caps
-it at 5 %).
-
-The page ships **dark only** — a deliberate commitment, not an omission. A
-terminal-and-dashboard register is not a light-mode idea, and one theme that is
-verified everywhere beats two that are each verified half as well.
+Sections alternate night and paper so the page reads as a stack of plates too:
+hero (night), About (paper-2), Selected work (paper, with night drawing tiles),
+How I work (night), Toolset (paper), Experience (night), Credentials (paper),
+Contact (night). Experience was paper-2 until the captain opened background
+colours for the ship pass; three light bands in a row (Toolset, Experience,
+Credentials) had flattened the lower half of the page, so it moved to night.
+Its colours are surface variables (`--line`, `--fg`, `--l-base`, `--bg`), so
+it could move back without new pairings.
 
 ## Type
 
-Two families, both self-hosted, latin subset, variable weight axis.
+- **Hubot Sans** (display) pushed to `font-stretch: 125%` and weight 800 for the
+  name and section titles; narrower (100-112%) for card titles, figures and the
+  diagram's labels. Its squared, engineered forms suit hardware and systems.
+- **Mona Sans** (reading) for everything else, 17 px body at 1.6.
+- **Figures come from Mona Sans, in every face.** Hubot Sans draws its zero
+  slashed and has no feature to turn that off, so "~80%" read as "~8θ%" and
+  "2015" as "2θ15". Its `@font-face` leaves out 0-9 (`unicode-range`) and
+  `--font-display` names Mona Sans second, so display digits fall through to
+  Mona's plain zero. Never set `tabular-nums`: Mona's tabular zero is slashed
+  too.
+- Both are GitHub's open-source families, which fits a GitOps practice without
+  saying so. Both are SIL OFL, self-hosted as data URIs (see README § Fonts).
+- No monospace, no all-caps labels, no letter-spaced eyebrows.
 
-- **Display — JetBrains Mono.** Headings, figures, labels, technology names. Mono
-  *is* the display voice here; the brief asked for monospace accents with intent.
-- **Body — Geist.** Prose and UI.
+## Layout and components
 
-Fonts are embedded as `data:` URIs in `css/fonts.css`. Chrome blocks cross-origin
-font fetches from `file://`, so linking the files would drop the page to fallback
-faces and print CORS errors when opened straight off disk. The `.woff2` sources
-stay in `assets/fonts/` (see README § Fonts for how to regenerate).
+- **Top bar**: under 42 rem the section links scroll sideways. The right edge
+  fades so a clipped link reads as more to scroll rather than as broken, the
+  links run to the screen edge with room to scroll clear of the fade, and where
+  scroll timelines exist the left edge fades in once they have moved.
+- Content column: `--wide` (80 rem) with `--gutter` side padding; the top bar,
+  hero and every section share one padding formula, so edges align.
+- **Hero**: name, role, a two-line intro, the three ways to reach Narender
+  (résumé, email, LinkedIn) and the four headline figures on the left (6 fr); the
+  drawing on the right (7 fr); the legend full width below. All of it fits
+  above the fold at 1440×900 and at 1280×800. Single column under 60 rem, with
+  the figures before the drawing so they stay on the first phone screen.
+- **Legend**: one line per key (iso tile and layer name). Each key's detail is a
+  caption; with script the captions share one slot and show for the key being
+  pointed at, focused or pinned, and without script they read as a plain list.
+- **About band**: the rest of the introduction beside the three figures that
+  describe the practice rather than the platform (multi-AZ, 12+, ~20).
+- **Selected work** has two sizes. The two case studies are large panels
+  (paper-2, a 4 px rule in the layer hue) of equal height, each opening on a
+  full-width drawing. The cost panel lists its eight levers in two columns
+  rather than behind Read more: they are the substance of that story, and they
+  fill the height the telemetry panel's outcome and closing line take (that
+  closing line sits on the panel's bottom edge). The other seven are an index:
+  three columns whose rows line up through `subgrid` (drawing, tag, title,
+  outcome, one or two sentences, tools, Read more), each opening on its
+  drawing; the untinted "Whole platform" item spans the full row with its
+  drawing in the third column. The outcome is each item's one
+  headline; the theme title under the tag is a 15 px label in the secondary ink
+  (it stays the `h3` for screen-reader navigation), because two stacked
+  headings made the eye choose. The rest of each story sits in a native
+  `<details>` "Read more", so nothing needs script.
+- **How I work**: the first five practices are a real sequence, so they are drawn
+  as a pipeline run: numbered stages on one violet rail (vertical under 68 rem),
+  with 17 px body text. The six standing principles follow as an even 3 × 2 grid
+  of lead phrase over line; on phones the lead phrase runs in.
+- **Toolset**: eleven capability groups in CSS columns, ordered by layer, each a
+  hairline-topped block with the iso tile beside its name (no side stripes, no
+  card fill). Product marks are monochrome, `aria-hidden`, and always beside a
+  text label; tools without an official mark are text only.
+- **Experience**: a bar drawn to scale in months (Dec 2015 to Sep 2026) above the
+  role list. The current role shows its six lines in full and points to Selected
+  work for the detail; earlier roles lead with their first line and keep the
+  rest behind Read more. From 75 rem the current role's lines run in two
+  columns; so that the earlier roles do not leave the right third empty, their
+  lead line widens to 76 ch and their Read-more detail opens into the same two
+  columns. The current role's segment width goes stale over time;
+  a `ponytail:` comment in `index.html` says where to bump it.
+
+The **iso tile** (a small rhombus clipped from the layer hue) is the drawing's
+plate in miniature and is the page's only glyph. Figures sit on a 2 px rule in
+their layer's hue.
+
+## The drawing
+
+`assets/diagram/build-diagram.py` is the source of truth; it writes static SVG
+between `<!-- diagram:begin -->` and `<!-- diagram:end -->` in `index.html`. It
+works in plan coordinates and projects them isometrically, so moving a plate or
+a node is a one-number edit. Styling is all in `css/site.css` (`.pl-*`,
+`.node--*`, `.sync`, `.signal`, `.dg-label`); every group carries its `l-*`
+layer class, which is what the legend isolates.
+
+Interaction: pointing at, focusing, or tapping a legend key dims every other
+layer; clicking pins it (`aria-pressed`). With no script the legend is a plain
+key, its hint stays hidden, and the drawing shows every layer.
+
+Labels inside the SVG are `aria-hidden`; the SVG has a `<title>` and `<desc>`,
+and the legend carries the same facts as text. Under 34 rem the labels hide and
+the drawing's empty margins are cropped so the stack gets the width.
+
+## Story drawings
+
+The captain asked for more diagrams, so the hero's language recurs in Selected
+work: every story there opens on a night tile (360 × 200, the hero's drafting
+grid at a finer pitch) holding one isometric scene of that story, drawn in the
+bright layer hues exactly as the hero is. Nine in all. In the two case panels
+the tile runs edge to edge and the drawing is capped at 14 rem tall, centred.
+
+| Story | Scene |
+| --- | --- |
+| Cutting AWS spend (case) | a Spot pool for interruption-tolerant workloads, and the separate on-demand pool for persistent and stateful ones |
+| Correlated telemetry (case) | eBPF under unchanged pods, signals rising to logs, metrics and traces, one thread joining them |
+| Release pipeline | main → freeze → promote to the 16 services, with patch and rollback returning to the frozen release |
+| Databases sized by measurement | 15 days of I/O under the break-even line, beside the 4 Aurora clusters on Standard storage |
+| Edge protection | CloudFront → the AWS WAF wall, its rules reviewed one by one, filled (vetted) or outlined (do-not-enable) → the platform |
+| Dashboards | the 3 rebuilt dashboards stacked, each an overview row above drill-down panels |
+| Sync waves | identity and secrets climbing ordered waves to a workload that keeps running; the migration job beside it as a Sync hook |
+| Capacity and disruption | a drain lifting one pod to another node's free slot, "one or two at a time" |
+| Whole platform | an architecture diagram of the request path (CloudFront to Traefik ingress, four hops) beside a delivery page with its checklist |
+
+Rules:
+- Only what the card says. A number drawn is a number the card states (16
+  services, 4 clusters, 15 days, 3 dashboards); bar heights, pod and node counts
+  elsewhere are depiction, not data.
+- Two or three short labels per scene, 15 px in the drawing's units (about
+  12 px at a 320 px phone), in `--fg`, `--fg-2` or the layer hue on night, all
+  pairs from § Contrast.
+- The layer hue is the card's `data-layer`, re-resolved on the tile's night
+  surface; a second hue appears only for a second layer (the Aurora clusters
+  and the platform nodes are cloud blue).
+- Static. The hero keeps the page's one orchestrated motion.
+- Each SVG is `role="img"` with an `aria-label` sentence; its labels are not
+  read separately. The card's text carries every fact.
+- `assets/diagram/build-diagram.py` writes each scene between
+  `<!-- vg:NAME:begin -->` and `<!-- vg:NAME:end -->`; the figure, its
+  `aria-label` and the tile styles (`.vg`, `.vg-*`) are hand-written.
 
 ## Motion
 
-Three primitives, the cap:
+One orchestrated moment: on load the stack assembles bottom-up (plates, then
+nodes one by one, then telemetry), and traffic runs through it for about four
+seconds (the sync arrow flows in, telemetry flows up), then stops. Isolating the
+delivery or observability layer runs its traffic again for as long as that
+layer is shown, so continuous motion only ever answers a person's action.
+All of it sits inside `prefers-reduced-motion: no-preference`; with reduced
+motion the drawing is static and complete.
 
-1. **Number reveal** — hero and impact figures count up once on viewport entry.
-2. **CTA hover lift** — 1.5 px, fine pointers only.
-3. **Caret blink** — inside the typed nav command, where a caret means "you'd
-   type next". It is the only blinking element on the page.
+## Contrast
 
-All three are cut by `prefers-reduced-motion: reduce`; the counters render their
-final values from the HTML, so the page is complete with JavaScript disabled.
+Every text pairing was computed from the tokens (WCAG 2.1 relative luminance).
+Lowest body-text pairing: `--sec-d` on `--paper-2`, 4.61:1.
 
----
+| Pair | Ratio | Pair | Ratio |
+| --- | --- | --- | --- |
+| on-night / night | 14.56 | ink / paper | 15.07 |
+| on-night-2 / night | 9.30 | ink-2 / paper | 7.25 |
+| on-night-2 / night-2 | 8.10 | ink-2 / paper-2 | 6.63 |
+| base / night | 5.72 | base-d / paper | 5.76 |
+| del / night | 6.76 | del-d / paper | 6.02 |
+| obs / night | 9.49 | obs-d / paper | 5.56 |
+| sec / night | 6.81 | sec-d / paper | 5.05 |
+| cost / night | 9.49 | cost-d / paper | 5.65 |
+| night / on-night (button) | 14.56 | night / base (current-role bar) | 5.72 |
+| night / on-night-2 (button pressed) | 9.30 | base-d / paper-2 | 5.26 |
+| on-night / night-line (control pressed, past-role bars) | 9.21 | del-d / paper-2 | 5.49 |
+| on-night / night-2 (key pinned) | 12.68 | obs-d / paper-2 | 5.07 |
+| ink / paper-2 | 13.76 | cost-d / paper-2 | 5.16 |
 
-## Gate results — hallmark slop test, 58 / 58 pass
+Focus rings: amber on night 9.49:1, `--base-d` on paper 5.76:1.
 
-Re-run in full after the content pass. Measured against the **rendered** page
-served over HTTP at **320 / 360 / 375 / 414 / 768 / 1024 / 1440 / 1920 px**, using
-CDP `Emulation.setDeviceMetricsOverride` — Chrome's headless window clamps at
-500 px, so a window resize silently reports 500 for every narrow width and the
-four phone widths go unchecked. Nothing was skipped and no gate was weakened.
+Story-drawing labels sit on the night tile; checked also against `--night-2`
+(the grid lines and plates they may cross), the lowest is base / night-2, 4.98:1.
 
-Contrast is computed by resolving every colour through a 1 × 1 canvas. Chrome
-returns `oklch(...)` verbatim as the computed value, so an `rgb()` regex returns
-null and the whole check passes vacuously.
+## Verification
 
-**Pre-emit self-critique:** P5 H5 E5 S5 R4 V5 *(Restraint still 4: the terminal
-motif appears at both the nav and the colophon, and the nav now carries eight
-flags. Coherent, but it is where the page spends most.)*
+Checked with `chrome-devtools-axi` (CDP viewport emulation, since headless Chrome
+clamps windows at 500 px) at 320, 360, 375, 390, 414, 768, 1024, 1280, 1440 and
+1920 px: no element outside the viewport, no wrapped link, button or summary
+label (checked with `Range.getClientRects()` over text nodes), no control under
+24 px tall, both families loaded, clean console. Keyboard: the skip link, nav,
+buttons, all five legend keys and every Read more are reachable in order with a
+visible ring; focus shows a key's caption and Enter pins its layer or opens the
+disclosure. Also opened from `file://`. The phone page (390 px) is 14,000 px
+tall.
 
-| Gates | Result | Evidence |
-| --- | --- | --- |
-| 1–7 Visual | pass | Display face is JetBrains Mono; zero gradients; no icon-tile grid (Stack is 2-up grouped lists, see below); no card inside a card — `.role` is a rail, not a card, so the field note nests in nothing; no side-stripe; no pure `#000`/`#fff`. |
-| 8–9 Structural | pass | Stat-Led → scale readout → case studies → practice → cards → timeline → credentials → colophon. Not the Hero→3-features→CTA template. Six distinct section paddings; every section head carries a hairline and one accent tick. |
-| 10–19 Microinteractions | pass | Unchanged — no new motion was added. No `transition: all`, no uniform hover-scale, no overshoot easings, no layout-property animation. Focus rings never transition. |
-| 20–21 Variety | pass | Stamp refreshed at the top of `site.css`; not a Specimen fall-through. |
-| 22–27 Implementation | pass | Every neutral ≥ 0.008 chroma. **Accent 0.99 % of the 1280 × 800 fold** (cap 5 %). Every padding/margin/gap is a `--space-*` token — the only non-token is `env(safe-area-inset-*)`. **Zero prose containers over 75 ch** at any of the eight widths. Every animation has a reduced-motion path. |
-| 28–31 Enrichment | **28, 29, 31 pass · 30 = recorded override** | No video, no abstract background, no Lottie, no emoji. Gate 30 is deliberately outside its default: the Stack cards carry product marks on the captain's explicit instruction. It is **not** the tell the gate targets — no two icon libraries are mixed (Simple Icons, plus each project's own official SVG where Simple Icons has none), no emoji is used as an icon, and no mark is decorative filler. Reasoning and scope in § The marks. |
-| 32–33 Diversification | pass | Second hallmark run in this repo; `.hallmark/log.json` carries both entries. **All 22 marks and every decorative span carry `aria-hidden="true"`** — verified by grep: zero `<svg>` without it. |
-| 34–36 Layout safety | pass | `overflow-x: clip` on both `html` and `body`. **`scrollWidth − clientWidth = 0` at all eight widths** — measured, not eyeballed. Underlines 1 px at 2 px offset. `.tool` is `align-items: center` so a mark and its label share one row. |
-| 37–38a Typography | pass | **Exactly two families** computed over rendered text nodes at all eight widths: JetBrains Mono, Geist. *(Walking `querySelectorAll('*')` instead reports a phantom third — `<html>`/`<head>`/`<title>` have no `font-family` and compute to Times. Scope the probe to rendered body text.)* Zero italic headings. |
-| 39 Input states | pass | The page has no form fields. |
-| 40–41 Contrast | pass | **Zero failures** across every text-node/background pair at all eight widths, WCAG 2.1 *and* APCA (0.98G-4g). Includes the new surfaces: `.skill__group` and `.tool--note` on `--color-paper-2`, chips on `--color-paper-3`. **All 22 marks pass the 3 : 1 / Lc 45 icon threshold** — they inherit `currentColor`, so they are exactly as legible as the label beside them. |
-| 42–45 Nav/footer/hero | pass | N8 nav and Ft4 footer. Hero bottom padding 96 px vs 64 px top = **1.5×**. At 1280 × 800 name (180 px), figure (431 px), lede (464 px) and primary CTA (630 px) all sit above the 800 px fold. No unmotivated decoration — the conviction line sits inside the case it argues, not floating. |
-| 46 Honest copy | pass | Every claim traced fragment by fragment against the brief. Numbers: 99.99 %, 80 %, multi-AZ, 12+, ~200, ~2 TB, ~20, 14+, CKA, CKS, 2015, five date ranges. Cost appears **only** as ~80 % — no absolute figures. No RTO/RPO. No SLO/error-budget/rotation/postmortem claims. The one debugging item stays a field note with no invented narrative. *(See the traceability note below.)* |
-| 47 Re-drawn chrome | pass | The terminal nav is a typographic prompt line — no window frame, no title bar, no traffic-light dots. Marks are brand glyphs, not redrawn UI. |
-| 48 Token discipline | pass | No hex, `oklch()`, `rgb()` or `hsl()` literal in `site.css` outside the stamp comment; every `font-family` resolves through `var(--font-*)`. Marks use `currentColor`, so they introduce no colour value at all. |
-| 49 Clickable text | pass | **Zero affordances wrap to two lines** at any of the eight widths, measured on `Range.getClientRects()` over visible text nodes — box height would falsely flag a 44 px touch target as two lines. |
-| 50–57 Mobile | pass | **50:** every grid track holding a mark is `minmax(0, 1fr)`; `.skills`, `.stats`, `.spec__row`, `.role` all verified. Marks are `em`-sized inline SVG with `flex: none`, so they carry no intrinsic pixel width to overflow from. **51:** display heads keep `overflow-wrap: anywhere; min-width: 0`. **52:** section heads are single-column at every width. **53:** no radio tabs. **54:** no eyebrows — the case org line sits *under* its title, as the timeline does. **55:** no all-caps display heads. **56:** exactly one sticky element (`header.nav`, and only at ≥ 48 rem); `scroll-padding` 72 px clears its 49 px single row. **57:** no study ran. |
+`html` and `body` clip horizontal overflow, so `scrollWidth` can no longer
+reveal it: check each element's box against the viewport instead.
 
-### Also verified beyond the gates
+### Hallmark gates
 
-- Browser console: **0 errors, 0 warnings, 0 failed requests** — over HTTP *and*
-  from `file://`.
-- **`file://` parity:** all 22 marks draw, JetBrains Mono resolves from the
-  embedded `data:` URI, zero horizontal overflow, counters land on their final
-  values. Same-document `<use>` and `currentColor` are what make this work.
-- Keyboard: all 18 tab stops take a visible 2 px `:focus-visible` ring —
-  asserted by focusing each in turn and reading `outlineWidth`.
-- Count-up: figures settle on 99.99 / 80 / 12 / 200 / 2 / 20. Screenshots were
-  taken after a 2 s wait; captured immediately, they catch the counters
-  mid-flight and show wrong numbers.
-- Landmarks: one `main`, one `header`, one `footer`, one labelled `nav`.
-  Headings `h1 → h2 (×8) → h3 (×17) → h4 (×1)`, no skipped levels.
-- Weight: **184 KiB on the critical path, 95 KiB gzipped.** 87 KiB of that is the
-  two embedded typefaces and 33 KiB (13.7 KiB gzipped) is the mark sprite.
-  401 KiB for the whole repo including the OG image and the `.svg` mark sources.
+The page carries a Hallmark stamp at the top of `css/site.css`. The full audit
+and the 58-gate slop test were run in September 2026 and all gates pass. The
+ones most likely to be broken by a later edit: no
+side-stripe borders, no colour gradients, `:active` on every control, hero padding
+heavier at the bottom than the top, no motion that runs longer than five seconds
+without a person asking for it, spacing only from the `--space-*` scale.
 
 ### Traceability note
 
-One number predates this pass and could not be re-verified against the brief that
-commissioned it: **"12+ internal clients onboarded to platform"** in Impact. It
-came from the original résumé in the first build, was gate-46 verified then, and
-is distinct from the "14+ clients" in the Wipro role. It was left in place rather
-than silently deleted — but it is the one figure to check against the résumé
+One number predates the first content pass and could not be re-verified against
+the brief that commissioned it: **"12+ internal clients onboarded to platform"**
+in the About band. It came from the original résumé, and is distinct from the "14+
+clients" in the Wipro role. It is the one figure to check against the résumé
 before publishing.

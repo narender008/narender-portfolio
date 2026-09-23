@@ -3,7 +3,7 @@
 A single-page portfolio site for Narender Kumar, Principal Platform & Reliability
 Engineer (SRE / DevOps / cloud infrastructure).
 
-Plain HTML and CSS with ~40 lines of vanilla JavaScript. No framework, no build
+Plain HTML and CSS with ~30 lines of vanilla JavaScript. No framework, no build
 step, no `npm install`, no runtime CDN calls. Open `index.html` and it works.
 
 ---
@@ -19,7 +19,7 @@ Three things to replace. Search the repo for `CHANGEME` to find two of them.
 | 3 | **Open Graph image URL** | `index.html` `<head>` — `og:image` | `https://CHANGEME.example.com/assets/og-cover.png` → same host. Facebook, LinkedIn, and X need an **absolute** URL here; a relative path will not preview. The image itself already exists and needs no work. |
 
 The LinkedIn URL is real (`linkedin.com/in/narendra096`) and appears in both the
-Contact section and the colophon.
+hero buttons and the Contact section.
 
 Nothing else is a placeholder. Every name, date, employer, metric, certification,
 and contact detail on the page came from the résumé and a follow-up interview.
@@ -27,8 +27,7 @@ One figure is worth a second look before publishing — see `DESIGN.md`
 § Traceability note.
 
 **No GitHub link is included.** None was supplied, and one more `CHANGEME` was not
-worth it. To add one, copy a `.contact__row` block in the Contact section and add
-a matching link to the colophon.
+worth it. To add one, copy an `<li>` in `.contact__rows` in the Contact section.
 
 ## Preview it locally
 
@@ -53,52 +52,60 @@ the entry point; every asset path is relative.
 index.html                  the whole page
 css/
   fonts.css                 @font-face — typefaces embedded as data: URIs
-  tokens.css                the design system: colour, type, space, motion
+  tokens.css                the design system: colour, type, space
   site.css                  page styles (references tokens only, never literals)
 js/
-  site.js                   one interaction: the stat counters
+  site.js                   one interaction: the hero drawing's layer legend
 assets/
   Narender-Kumar-Resume.pdf ← YOU ADD THIS
   favicon.svg               browser tab icon
   apple-touch-icon.png      generated from favicon.svg
-  og-cover.png              social preview card, 1200×630
-  og-cover.svg              its editable source
+  og-cover.png              social preview card, 1200×630, captured from the hero
+  diagram/build-diagram.py  source of the hero drawing and the story drawings
   fonts/                    .woff2 sources + SIL OFL licence
   logos/                    .svg mark sources + build-sprite.py
-DESIGN.md                   design decisions + the full gate results
+DESIGN.md                   design system, reasoning, contrast and checks
 ```
 
 ## Editing the content
 
 All copy lives in `index.html` as plain markup — no templating. The sections in
-DOM order are hero, `#impact`, `#platform`, `#cases`, `#practice`, `#stack`,
-`#work`, `#certs`, `#contact`, colophon.
+DOM order are hero (headline figures, the drawing and its legend), the About
+band, `#work` (Selected work), `#practice` (How I work), `#toolset`,
+`#experience`, `#credentials`, `#contact`, footer. Longer text sits in native
+`<details class="more">` "Read more" blocks, so it needs no script.
 
-Three things to keep in mind:
+Four things to keep in mind:
 
 - **Colours and fonts go through tokens.** Set them in `css/tokens.css`; never
   write a hex value or a font name into `css/site.css`. Contrast was verified
   numerically across every token pair (see `DESIGN.md`), so a one-off colour is
   an unverified colour.
-- **`--color-neutral` is not a text colour.** It passes WCAG but not APCA at body
-  size. Use `--color-muted` for text that should recede.
+- **Layer hues mean layers.** `data-layer="base|del|obs|sec|cost"` colours an
+  element by the platform layer it belongs to; leave it off anything that is not
+  about a layer. See `DESIGN.md`.
+- **The drawings are generated.** Everything between `<!-- diagram:begin -->` and
+  `<!-- diagram:end -->` (the hero) and between each `<!-- vg:NAME:begin -->` and
+  `<!-- vg:NAME:end -->` (the nine story drawings in Selected work) is written by
+  `python3 assets/diagram/build-diagram.py`.
 - **The sprite block is generated.** Everything between `<!-- sprite:begin -->`
   and `<!-- sprite:end -->` at the bottom of `index.html` is written by a script.
   Hand edits there are overwritten — see § Logos.
 
 ## Logos
 
-The Stack cards carry small product marks. They are the **only** icons on the
-page; every other section is deliberately icon-free (see `DESIGN.md` § The marks).
+The Toolset groups carry small product marks. They are the only product icons
+on the page.
 
 Sources live in `assets/logos/*.svg` — from [Simple Icons](https://simpleicons.org)
 (CC0) where a mark exists, and from the [CNCF artwork](https://github.com/cncf/artwork)
-repository for Crossplane and Velero. Technologies with no official mark are text
-labels; nothing was approximated or hand-drawn.
+repository for Crossplane and Velero. Technologies with no official mark (every
+AWS service, Karpenter, KEDA, Groundcover and others) are text labels; nothing
+was approximated or hand-drawn.
 
 Marks are **inlined as an SVG sprite** rather than linked, for the same reason
 the fonts are embedded: `fill: currentColor` only resolves for same-document SVG,
-and linking would add 22 requests and risk the `file://` case.
+and linking would add 30 requests and risk the `file://` case.
 
 To add or replace a mark, drop the `.svg` in `assets/logos/` and regenerate:
 
@@ -110,7 +117,7 @@ The script strips `<title>`, `<style>`, `<defs>` and background rects, rounds th
 path numbers, and rewrites the sprite block. Reference the new mark from a chip:
 
 ```html
-<span class="tool"><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-YOURFILE"></use></svg>Label</span>
+<li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-YOURFILE"></use></svg>Label</li>
 ```
 
 **The text label is not optional** — a mark never identifies a technology on its
@@ -121,12 +128,20 @@ identification only; the colophon says so.
 
 ## Fonts
 
-JetBrains Mono (display) and Geist (body), both SIL OFL 1.1 — licence bundled at
-`assets/fonts/OFL.txt`. Latin subset, variable weight axis, ~65 KB combined.
+Hubot Sans (display, variable width 75–125 and weight) and Mona Sans (body,
+variable weight), both by GitHub under SIL OFL 1.1 — licence bundled at
+`assets/fonts/OFL.txt`. The files are the unmodified latin-subset variable
+builds from Fontsource (both families have Reserved Font Names, so they are not
+re-subset here). ~135 KB combined.
 
 They are embedded as `data:` URIs in `css/fonts.css` rather than linked, because
 Chrome blocks cross-origin font fetches from `file://` — linked files would make a
 double-clicked copy of the page fall back to system faces and log CORS errors.
+
+The Hubot Sans face carries `unicode-range: U+0000-002F, U+003A-FFFF`, so digits
+in display text come from Mona Sans: Hubot's zero is slashed and cannot be
+switched off. Keep that line when regenerating (the recipe below only swaps the
+base64 payload), and do not use `tabular-nums`, whose Mona zero is slashed too.
 
 To regenerate `css/fonts.css` after replacing a `.woff2` in `assets/fonts/`:
 
@@ -134,7 +149,7 @@ To regenerate `css/fonts.css` after replacing a `.woff2` in `assets/fonts/`:
 python3 - <<'PY'
 import base64, pathlib, re
 css = pathlib.Path("css/fonts.css").read_text()
-for family, stem in [("JetBrains Mono", "jetbrains-mono-latin-var"), ("Geist", "geist-latin-var")]:
+for family, stem in [("Hubot Sans", "hubot-sans-latin-var"), ("Mona Sans", "mona-sans-latin-var")]:
     b64 = base64.b64encode(pathlib.Path(f"assets/fonts/{stem}.woff2").read_bytes()).decode()
     css = re.sub(r'(font-family: "%s";\n  src: url\("data:font/woff2;base64,)[^"]*' % re.escape(family),
                  lambda m: m.group(1) + b64, css)
@@ -144,20 +159,31 @@ PY
 
 ## Regenerating the social image
 
-`assets/og-cover.svg` is the editable source. After editing:
+`assets/og-cover.png` is a 1200×630 capture of the hero with the top bar, intro,
+buttons, figures and legend hidden. After changing the hero, open the page at a
+1200×630 viewport, run this in the console, and screenshot the viewport:
+
+```js
+document.head.append(Object.assign(document.createElement("style"), { textContent:
+  ".top,.legend,.hero__lede,.hero__actions,.figures{display:none!important}" +
+  ".hero{height:630px;padding-block:0!important}*{animation:none!important}" }));
+```
+
+The touch icon comes from the favicon:
 
 ```sh
-rsvg-convert -w 1200 -h 630 assets/og-cover.svg -o assets/og-cover.png
-rsvg-convert -w 180  -h 180 assets/favicon.svg  -o assets/apple-touch-icon.png
+rsvg-convert -w 180 -h 180 assets/favicon.svg -o assets/apple-touch-icon.png
 ```
 
 ## Accessibility
 
-Semantic landmarks, `h1 → h2 → h3` with no skipped levels, a skip link, visible
-`:focus-visible` rings on every control, 44 px touch targets, `prefers-reduced-motion`
-honoured, and contrast verified against both WCAG 2.1 and APCA at every viewport
-from 320 px to 1920 px. The page is fully readable and navigable with JavaScript
-disabled.
+Semantic landmarks, `h1 → h2 → h3 → h4` with no skipped levels, a skip link,
+visible `:focus-visible` rings on every control, `prefers-reduced-motion`
+honoured (the drawing is then static), and WCAG 2.1 AA contrast computed for
+every token pairing. The drawing has a text `<title>`/`<desc>` and its legend
+captions repeat its facts as text. The page is fully readable and navigable
+with JavaScript disabled; only the layer isolation and the one-slot legend
+caption need it.
 
 If you change a colour or add a section, re-check contrast — the method and the
 numbers are in `DESIGN.md`.

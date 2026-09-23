@@ -1,57 +1,34 @@
-/* Hallmark microinteraction · number reveal.
- *
- * The only script on this page. Every figure already carries its final value in
- * the HTML, so with JS disabled — or with reduced motion requested — the page is
- * complete and correct; this only replays the count on first viewport entry.
- * The animated span is aria-hidden and shadowed by a visually-hidden literal,
- * so assistive tech never reads a partial number.
- */
+/* The hero drawing's legend: pointing at or focusing a key isolates that
+ * layer and shows its caption; clicking pins it (so touch works). Without JS
+ * the captions read as a plain list and the drawing shows every layer. */
 (function () {
   "use strict";
+  var fig = document.getElementById("stack");
+  var legend = document.querySelector(".legend");
+  if (!fig || !legend) return;
+  var keys = legend.querySelectorAll(".key");
+  var pinned = null;
+  var hovered = null;
+  legend.querySelector(".legend__hint").hidden = false;
+  legend.classList.add("legend--live");
 
-  var targets = document.querySelectorAll("[data-count-to]");
-  if (!targets.length) return;
-
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (reduced.matches || !("IntersectionObserver" in window)) return;
-
-  var DURATION = 1200;
-  var easeOut = function (t) { return 1 - Math.pow(1 - t, 4); };
-
-  function format(value, decimals) {
-    return value.toFixed(decimals);
-  }
-
-  function run(el) {
-    var to = parseFloat(el.dataset.countTo);
-    var decimals = parseInt(el.dataset.countDecimals, 10) || 0;
-    if (!isFinite(to)) return;
-
-    var final = format(to, decimals);
-    var started = null;
-
-    function frame(now) {
-      if (started === null) started = now;
-      var t = Math.min((now - started) / DURATION, 1);
-      el.textContent = format(to * easeOut(t), decimals);
-      if (t < 1) {
-        requestAnimationFrame(frame);
-      } else {
-        el.textContent = final;
-      }
-    }
-
-    el.textContent = format(0, decimals);
-    requestAnimationFrame(frame);
-  }
-
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      observer.unobserve(entry.target);
-      run(entry.target);
+  function show(layer) {
+    [fig, legend].forEach(function (el) {
+      if (layer) el.dataset.active = layer;
+      else delete el.dataset.active;
     });
-  }, { threshold: 0.6 });
+  }
 
-  targets.forEach(function (el) { observer.observe(el); });
+  keys.forEach(function (key) {
+    var layer = key.dataset.layer;
+    key.addEventListener("pointerenter", function () { hovered = layer; show(layer); });
+    key.addEventListener("pointerleave", function () { hovered = null; show(pinned); });
+    key.addEventListener("focus", function () { show(layer); });
+    key.addEventListener("blur", function () { show(pinned); });
+    key.addEventListener("click", function () {
+      pinned = pinned === layer ? null : layer;
+      keys.forEach(function (k) { k.setAttribute("aria-pressed", String(k.dataset.layer === pinned)); });
+      show(pinned || hovered);
+    });
+  });
 })();

@@ -11,19 +11,13 @@ scenario, not just a convenience.
 
 ## Before changing anything visual
 
-**The visual design is captain-approved.** Palette, type scale, macrostructure,
-nav, hero shape, footer, and spacing are signed off and are not yours to revisit.
-Content changes must be built from the vocabulary already in `DESIGN.md` — the
-same hairlines, accent ticks, section-head pattern, and `--space-*` scale. If a
-new piece of content will not fit the existing system, restate the content rather
-than invent a visual device. Only the captain reopens a settled design decision;
-when that happens, record it in `DESIGN.md` as an override with its reasoning
-instead of quietly editing the rule it contradicts (see § The marks for the
-worked example).
-
-Read `DESIGN.md` first. It records the design system, the reasoning, and the full
-hallmark slop-test results. The page was built with the `hallmark` skill and every
-gate passes — a visual change that skips the gates silently regresses that.
+The page was redesigned in September 2026 ("systems-visual": an isometric
+platform drawing in the hero, five layer hues as the colour key throughout).
+`DESIGN.md` records the system and its reasoning; read it first and build new
+content from its vocabulary (surfaces, layer hues, iso tile, section-head
+pattern, `--space-*` scale) rather than inventing new devices. A hue always
+means its layer. When the captain reopens a design decision, record the change
+and its reasoning in `DESIGN.md` instead of quietly editing the rule it replaces.
 
 ## Sharp edges
 
@@ -31,12 +25,17 @@ gate passes — a visual change that skips the gates silently regresses that.
   a literal font name. Colour and type live in `css/tokens.css` and are consumed as
   `var(--…)`. Contrast was verified numerically across every token pair, so an
   inline colour is an unverified colour.
-- **`--color-neutral` is a non-text token.** It clears WCAG 4.5:1 but only reaches
-  APCA Lc 39 on this paper. Text that needs to recede uses `--color-muted`.
+- **Hues follow the surface.** `.night` and `.paper` set `--fg`, `--fg-2`,
+  `--focus` and the `--l-*` layer hues; `data-layer` picks one as `--hue`. Use
+  those variables, not the raw bright/deep tokens, so text keeps its contrast.
 - **Fonts are `data:` URIs in `css/fonts.css`, not linked files.** Chrome blocks
   cross-origin font fetches from `file://`; linking would break the double-click
   case and print CORS errors. `assets/fonts/*.woff2` are the sources — regenerate
   with the recipe in `README.md` § Fonts after replacing one.
+- **Digits are Mona Sans, even in display type.** Hubot Sans's zero is slashed
+  (reads as θ or 8) with no feature to disable it; its `@font-face` excludes 0-9
+  by `unicode-range` so they fall through to Mona. Never use `tabular-nums` —
+  Mona's tabular zero is slashed too.
 - **Content is load-bearing.** Every metric, employer, date, and credential on the
   page comes from the résumé and interviews the site is about. Do not add a number,
   testimonial, logo, or case study that is not already sourced — and where the
@@ -48,9 +47,13 @@ gate passes — a visual change that skips the gates silently regresses that.
   `<!-- sprite:end -->` in `index.html` is written by `assets/logos/build-sprite.py`
   from `assets/logos/*.svg`; hand edits are overwritten. Marks are inline (not
   linked) because `fill: currentColor` only resolves for same-document SVG and
-  linking would break the `file://` case. Marks live in the Stack cards **only** —
-  see `DESIGN.md` § The marks — and each one is `aria-hidden` beside a real text
-  label.
+  linking would break the `file://` case. Marks live in the Toolset groups only,
+  and each one is `aria-hidden` beside a real text label.
+- **The drawings are generated.** The hero block between `<!-- diagram:begin -->`
+  and `<!-- diagram:end -->`, and each story drawing between `<!-- vg:NAME:begin -->`
+  and `<!-- vg:NAME:end -->`, are written by `assets/diagram/build-diagram.py`;
+  edit coordinates there, styles in `css/site.css`. A story drawing may only
+  depict facts its card already states.
 
 ## Verifying a change
 
@@ -61,11 +64,12 @@ phone widths go unchecked. Check 320 / 360 / 375 / 414 / 768 / 1024 / 1440 /
 1920 px for horizontal overflow, wrapped link labels, and a clean console, then
 confirm the page still renders from `file://`.
 
-Two probe traps that make gates pass vacuously: resolve colours through a 1 × 1
-canvas, because Chrome returns `oklch(...)` verbatim as the computed value and an
-`rgb()` regex returns null; and detect wrapped link labels with
-`Range.getClientRects()` over visible text nodes, because box height counts a
-44 px touch target as two lines. Scope any font-family probe to rendered body
+Full-page captures past Chrome's 16 384 px limit repeat tiles; capture in
+slices if the phone page grows past it. Probe traps that make gates pass
+vacuously: `html` and `body` clip horizontal overflow, so compare each element's
+box to the viewport rather than reading `scrollWidth`; and detect wrapped link
+labels with `Range.getClientRects()` over visible text nodes, because box height
+counts a 44 px touch target as two lines. Scope any font-family probe to rendered body
 text — `<html>` has no `font-family` and computes to Times.
 
 ## Maintaining this file

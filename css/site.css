@@ -270,7 +270,7 @@ svg { display: block; }
 .btn--solid { background: var(--on-night); color: var(--night); }
 .btn--solid:hover { background: var(--cost); }
 .btn--solid:active { background: var(--on-night-2); opacity: 1; }
-.btn--line { border-color: var(--night-line); color: var(--on-night); }
+.btn--line { border-color: var(--night-line); color: var(--fg); }
 .btn--line:hover { border-color: var(--on-night-2); background: var(--night-2); }
 .btn--line:active { background: var(--night-line); opacity: 1; }
 
@@ -859,5 +859,10 @@ svg { display: block; }
 
 @media print {
   .top, .skip-link, .legend__hint { display: none; }
-  .night { background: var(--paper); color: var(--ink); --fg: var(--ink); --fg-2: var(--ink-2); }
+  .night {
+    --fg: var(--ink); --fg-2: var(--ink-2); --line: var(--paper-line); --focus: var(--base-d); --bg: var(--paper);
+    --l-base: var(--base-d); --l-del: var(--del-d); --l-obs: var(--obs-d); --l-sec: var(--sec-d); --l-cost: var(--cost-d);
+    background: var(--paper); color: var(--fg);
+  }
+  .legend--live .legend__caps > .cap { grid-area: auto; visibility: visible; }
 }

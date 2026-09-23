@@ -8,6 +8,7 @@
   if (!fig || !legend) return;
   var keys = legend.querySelectorAll(".key");
   var pinned = null;
+  var hovered = null;
   legend.querySelector(".legend__hint").hidden = false;
   legend.classList.add("legend--live");
 
@@ -20,14 +21,14 @@
 
   keys.forEach(function (key) {
     var layer = key.dataset.layer;
-    key.addEventListener("pointerenter", function () { show(layer); });
-    key.addEventListener("pointerleave", function () { show(pinned); });
+    key.addEventListener("pointerenter", function () { hovered = layer; show(layer); });
+    key.addEventListener("pointerleave", function () { hovered = null; show(pinned); });
     key.addEventListener("focus", function () { show(layer); });
     key.addEventListener("blur", function () { show(pinned); });
     key.addEventListener("click", function () {
       pinned = pinned === layer ? null : layer;
       keys.forEach(function (k) { k.setAttribute("aria-pressed", String(k.dataset.layer === pinned)); });
-      show(pinned || layer);
+      show(pinned || hovered);
     });
   });
 })();

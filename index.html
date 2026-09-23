@@ -209,9 +209,9 @@
       <div class="legend__caps">
         <p class="legend__hint" hidden>Point at, focus, or tap a layer to isolate it in the drawing.</p>
         <p class="cap" id="cap-base" data-layer="base"><strong>Cloud &amp; Kubernetes.</strong> Multiple AWS EKS clusters across multiple environments, running every company application on a managed Aurora data layer. Multi-AZ, 99.99% availability.</p>
-        <p class="cap" id="cap-del" data-layer="del"><strong>GitOps delivery.</strong> Releases frozen at exact commits, shipped through GitHub Actions and ArgoCD; infrastructure is Terraform.</p>
+        <p class="cap" id="cap-del" data-layer="del"><strong>GitOps delivery.</strong> A reusable GitHub Actions release workflow that freezes releases at exact commits, merged into all sixteen production service repositories and validated end to end; ArgoCD and Terraform.</p>
         <p class="cap" id="cap-obs" data-layer="obs"><strong>Observability.</strong> ~2 TB/day of logs, metrics and traces, eBPF-collected with no manual instrumentation.</p>
-        <p class="cap" id="cap-sec" data-layer="sec"><strong>Security.</strong> CloudFront and AWS WAF at the edge, OIDC and Okta for access, Falco at runtime.</p>
+        <p class="cap" id="cap-sec" data-layer="sec"><strong>Security.</strong> CloudFront and AWS WAF at the edge, OIDC federation for AWS access, Falco at runtime.</p>
         <p class="cap" id="cap-cost" data-layer="cost"><strong>Cost.</strong> ~80% lower AWS spend. Spot for tolerant workloads, an on-demand pool for stateful ones, databases sized by measurement.</p>
       </div>
     </div>
@@ -401,14 +401,14 @@
         </figure>
         <p class="tag">GitOps delivery</p>
         <h3 class="ship__title">A release pipeline that ships exactly what was tested</h3>
-        <p class="ship__outcome">Merged into all sixteen production services</p>
-        <p class="ship__story">I rebuilt production releases around one reusable GitHub Actions workflow.</p>
+        <p class="ship__outcome">Merged into all sixteen production service repositories</p>
+        <p class="ship__story">I built one reusable GitHub Actions release workflow and validated it end to end.</p>
         <p class="ship__tools"><span>Tools</span> GitHub Actions (reusable workflows), Amazon ECR, ArgoCD, Helm, Git</p>
         <details class="more">
           <summary>Read more<span class="visually-hidden"> about the release pipeline</span></summary>
           <div class="more__body">
             <p>A release is frozen at exact commit SHAs, shared libraries included, and later promoted from that tag, never from the tip of main. Re-running a promotion reuses builds already made from the same commit. Patches take an explicit list of commits or a hotfix branch. Rollback is a GitOps revert that ArgoCD follows. Guards refuse a redeploy that would move production backwards, and check library tags before any tag is created.</p>
-            <p><strong>Outcome:</strong> merged into all sixteen production services. The full path (develop, freeze, promote, patch, rollback) was validated end to end, and the team has a step-by-step release guide and a cutover checklist.</p>
+            <p><strong>Outcome:</strong> merged into all sixteen production service repositories. The full path (develop, freeze, promote, patch, rollback) was validated end to end, and the team has a step-by-step release guide and a cutover checklist.</p>
           </div>
         </details>
       </article>
@@ -460,7 +460,7 @@
       </article>
       <article class="ship" data-layer="sec">
         <figure class="vg night" data-layer="sec">
-          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Traffic passing through CloudFront and AWS WAF, whose vetted rules move from Count to Block, before it reaches the platform.">
+          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Traffic passing through CloudFront and AWS WAF, whose managed rules are reviewed rule by rule, before it reaches the platform.">
 <!-- vg:edge:begin -->
 <g class="vg-plate"><polygon class="f-l" points="36.5,34.0 76.3,57.0 76.3,63.0 36.5,40.0"/><polygon class="f-r" points="116.2,34.0 76.3,57.0 76.3,63.0 116.2,40.0"/><polygon class="f-t" points="76.3,11.0 116.2,34.0 76.3,57.0 36.5,34.0"/></g>
 <g class="c-mute"><polygon class="f-l" points="69.4,16.0 76.3,20.0 76.3,27.0 69.4,23.0"/><polygon class="f-r" points="83.3,16.0 76.3,20.0 76.3,27.0 83.3,23.0"/><polygon class="f-t" points="76.3,12.0 83.3,16.0 76.3,20.0 69.4,16.0"/></g>
@@ -491,20 +491,20 @@
 </g>
 <text class="vg-label vg-label--mute" x="16" y="104" text-anchor="start">CloudFront</text>
 <text class="vg-label vg-label--hue" x="228" y="30" text-anchor="start">AWS WAF</text>
-<text class="vg-label " x="228" y="48" text-anchor="start">Count to Block</text>
+<text class="vg-label " x="228" y="48" text-anchor="start">Per-rule review</text>
 <!-- vg:edge:end -->
           </svg>
         </figure>
         <p class="tag">Security</p>
         <h3 class="ship__title">Edge protection tuned on real traffic</h3>
-        <p class="ship__outcome">Enforcement live in development</p>
-        <p class="ship__story">I went through a week of production WAF traffic rule by rule and moved the vetted managed rules from Count to Block in development first.</p>
+        <p class="ship__outcome">Every vetted managed rule reviewed against a week of real production traffic</p>
+        <p class="ship__story">I went through a week of production WAF traffic rule by rule, vetting each managed rule against real requests.</p>
         <p class="ship__tools"><span>Tools</span> AWS WAF (managed rule groups, Bot Control), CloudFront, CloudWatch dashboards, Terraform</p>
         <details class="more">
           <summary>Read more<span class="visually-hidden"> about edge protection</span></summary>
           <div class="more__body">
             <p>Traffic reaches the platform through CloudFront and AWS WAF. I also wrote a standing do-not-enable list for the rules that would block real customers, each with its measured reason.</p>
-            <p><strong>Outcome:</strong> enforcement live in development, and per-rule WAF dashboards live in development and production.</p>
+            <p><strong>Outcome:</strong> every vetted managed rule reviewed against a week of real production traffic, with per-rule WAF dashboards live in development and production.</p>
           </div>
         </details>
       </article>
@@ -632,7 +632,7 @@
       </article>
       <article class="ship" data-layer="base">
         <figure class="vg night" data-layer="base">
-          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="A node drain evicting one pod of a service at a time to another node, within the service's disruption budget.">
+          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="A node drain evicting one or two pods of a service at a time to another node, within the service's disruption budget.">
 <!-- vg:capacity:begin -->
 <g class="vg-plate vg-plate--mute"><polygon class="f-l" points="46.1,135.0 115.4,175.0 115.4,183.0 46.1,143.0"/><polygon class="f-r" points="184.7,135.0 115.4,175.0 115.4,183.0 184.7,143.0"/><polygon class="f-t" points="115.4,95.0 184.7,135.0 115.4,175.0 46.1,135.0"/></g>
 <g class="c-mute"><polygon class="f-l" points="99.8,99.0 115.4,108.0 115.4,126.0 99.8,117.0"/><polygon class="f-r" points="131.0,99.0 115.4,108.0 115.4,126.0 131.0,117.0"/><polygon class="f-t" points="115.4,90.0 131.0,99.0 115.4,108.0 99.8,99.0"/></g>

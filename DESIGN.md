@@ -150,7 +150,7 @@ the tile runs edge to edge and the drawing is capped at 14 rem tall, centred.
 | Correlated telemetry (case) | eBPF under unchanged pods, signals rising to logs, metrics and traces, one thread joining them |
 | Release pipeline | main → freeze → promote to the 16 services, with patch and rollback returning to the frozen release |
 | Databases sized by measurement | 15 days of I/O under the break-even line, beside the 4 Aurora clusters on Standard storage |
-| Edge protection | CloudFront → the AWS WAF wall, its rules filled (Block) or outlined (Count) → the platform |
+| Edge protection | CloudFront → the AWS WAF wall, its rules reviewed one by one, filled (vetted) or outlined (do-not-enable) → the platform |
 | Dashboards | the 3 rebuilt dashboards stacked, each an overview row above drill-down panels |
 | Sync waves | identity and secrets climbing ordered waves to a workload that keeps running; the migration job beside it as a Sync hook |
 | Capacity and disruption | a drain lifting one pod to another node's free slot, "one or two at a time" |

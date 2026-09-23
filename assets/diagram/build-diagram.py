@@ -314,8 +314,8 @@ def sizing():
 
 
 def edge():
-    """Traffic through CloudFront and AWS WAF to the platform; the vetted
-    rules move from Count to Block."""
+    """Traffic through CloudFront and AWS WAF to the platform; the managed
+    rules reviewed rule by rule, vetted ones filled, do-not-enable outlined."""
     g = Scene(182, 100)
     g.plate(-150, -28, -104, 18)                              # CloudFront
     for x, y in ((-138, -16), (-116, -16), (-138, 6), (-116, 6)):
@@ -334,7 +334,7 @@ def edge():
     g.end()
     g.text(16, 104, "CloudFront", "vg-label--mute")
     g.text(228, 30, "AWS WAF", "vg-label--hue")
-    g.text(228, 48, "Count to Block")
+    g.text(228, 48, "Per-rule review")
     return g.svg()
 
 

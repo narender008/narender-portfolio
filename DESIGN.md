@@ -68,6 +68,10 @@ it could move back without new pairings.
 
 ## Layout and components
 
+- **Top bar**: under 42 rem the section links scroll sideways. The right edge
+  fades so a clipped link reads as more to scroll rather than as broken, the
+  links run to the screen edge with room to scroll clear of the fade, and where
+  scroll timelines exist the left edge fades in once they have moved.
 - Content column: `--wide` (80 rem) with `--gutter` side padding; the top bar,
   hero and every section share one padding formula, so edges align.
 - **Hero**: name, role, a two-line intro, the three ways to reach Narender
@@ -81,11 +85,15 @@ it could move back without new pairings.
 - **About band**: the rest of the introduction beside the three figures that
   describe the practice rather than the platform (multi-AZ, 12+, ~20).
 - **Selected work** has two sizes. The two case studies are large panels
-  (paper-2, a 4 px rule in the layer hue). The other seven are an index: three
-  columns whose rows line up through `subgrid` (drawing, tag, title, outcome,
-  one or two sentences, tools, Read more). Six of them open on a story drawing
-  (see § Story drawings); the untinted "Whole platform" item has no drawing,
-  keeps a 2 px rule and spans the full row. The outcome is each item's one
+  (paper-2, a 4 px rule in the layer hue) of equal height, each opening on a
+  full-width drawing. The cost panel lists its eight levers in two columns
+  rather than behind Read more: they are the substance of that story, and they
+  fill the height the telemetry panel's outcome and closing line take (that
+  closing line sits on the panel's bottom edge). The other seven are an index:
+  three columns whose rows line up through `subgrid` (drawing, tag, title,
+  outcome, one or two sentences, tools, Read more), each opening on its
+  drawing; the untinted "Whole platform" item spans the full row with its
+  drawing in the third column. The outcome is each item's one
   headline; the theme title under the tag is a 15 px label in the secondary ink
   (it stays the `h3` for screen-reader navigation), because two stacked
   headings made the eye choose. The rest of each story sits in a native
@@ -131,18 +139,22 @@ the drawing's empty margins are cropped so the stack gets the width.
 ## Story drawings
 
 The captain asked for more diagrams, so the hero's language recurs in Selected
-work: each of the six story cards opens on a small night tile (360 × 200, the
-hero's drafting grid at a finer pitch) holding one isometric scene of that
-story, drawn in the bright layer hues exactly as the hero is.
+work: every story there opens on a night tile (360 × 200, the hero's drafting
+grid at a finer pitch) holding one isometric scene of that story, drawn in the
+bright layer hues exactly as the hero is. Nine in all. In the two case panels
+the tile runs edge to edge and the drawing is capped at 14 rem tall, centred.
 
-| Card | Scene |
+| Story | Scene |
 | --- | --- |
+| Cutting AWS spend (case) | a Spot pool for interruption-tolerant workloads, and the separate on-demand pool for persistent and stateful ones |
+| Correlated telemetry (case) | eBPF under unchanged pods, signals rising to logs, metrics and traces, one thread joining them |
 | Release pipeline | main → freeze → promote to the 16 services, with patch and rollback returning to the frozen release |
 | Databases sized by measurement | 15 days of I/O under the break-even line, beside the 4 Aurora clusters on Standard storage |
 | Edge protection | CloudFront → the AWS WAF wall, its rules filled (Block) or outlined (Count) → the platform |
 | Dashboards | the 3 rebuilt dashboards stacked, each an overview row above drill-down panels |
 | Sync waves | identity and secrets climbing ordered waves to a workload that keeps running; the migration job beside it as a Sync hook |
 | Capacity and disruption | a drain lifting one pod to another node's free slot, "one or two at a time" |
+| Whole platform | an architecture diagram of the request path (CloudFront to Traefik ingress, four hops) beside a delivery page with its checklist |
 
 Rules:
 - Only what the card says. A number drawn is a number the card states (16

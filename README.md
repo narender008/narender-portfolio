@@ -86,7 +86,7 @@ Three things to keep in mind:
   about a layer. See `DESIGN.md`.
 - **The drawings are generated.** Everything between `<!-- diagram:begin -->` and
   `<!-- diagram:end -->` (the hero) and between each `<!-- vg:NAME:begin -->` and
-  `<!-- vg:NAME:end -->` (the six story drawings in Selected work) is written by
+  `<!-- vg:NAME:end -->` (the nine story drawings in Selected work) is written by
   `python3 assets/diagram/build-diagram.py`.
 - **The sprite block is generated.** Everything between `<!-- sprite:begin -->`
   and `<!-- sprite:end -->` at the bottom of `index.html` is written by a script.

@@ -131,6 +131,22 @@ svg { display: block; }
   scrollbar-width: none;
 }
 .top__nav::-webkit-scrollbar { display: none; }
+/* Narrow screens: the links scroll sideways, so the right edge fades out (a
+   clipped link reads as "more", not as broken) and the nav runs to the screen
+   edge with room for the last link to scroll clear of the fade. Where scroll
+   timelines exist, the left edge fades in once the links have moved. */
+@property --nav-fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@media (max-width: 42rem) {
+  .top__nav {
+    margin-right: calc(-1 * var(--gutter));
+    padding-right: var(--space-7);
+    mask-image: linear-gradient(to right, transparent, var(--night) var(--nav-fade), var(--night) calc(100% - var(--space-7)), transparent);
+  }
+  @supports (animation-timeline: scroll()) {
+    .top__nav { animation: nav-fade linear both; animation-timeline: scroll(self inline); }
+    @keyframes nav-fade { to { --nav-fade: var(--space-7); } }
+  }
+}
 .top__nav a {
   flex: none;
   padding: var(--space-3);
@@ -384,11 +400,11 @@ svg { display: block; }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
   gap: var(--space-6);
-  align-items: start;
 }
 .case {
-  display: grid; gap: var(--space-4); align-content: start;
-  padding: var(--space-6);
+  --pad: var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-4);
+  padding: var(--pad);
   background: var(--paper-2);
   border-top: 4px solid var(--hue);
   border-radius: 0 0 var(--radius) var(--radius);
@@ -408,6 +424,16 @@ svg { display: block; }
 }
 .case__outcome { font-size: var(--text-md); }
 .case__lede { max-width: var(--measure); }
+.case__label { font-size: var(--text-sm); font-weight: 600; margin-bottom: calc(-1 * var(--space-2)); }
+.case__levers { font-size: var(--text-sm); }
+@media (min-width: 34rem) {
+  .case .case__levers { display: block; columns: 2; column-gap: var(--space-5); }
+  .case__levers li { break-inside: avoid; margin-bottom: var(--space-2); }
+}
+/* The panels match heights; the closing line sits on the bottom edge. */
+.case > .case__pov { margin-top: auto; }
+.case > .vg { margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--space-1); border-radius: 0; }
+.case .vg__svg { max-height: 14rem; }
 .case__pov {
   padding-top: var(--space-4);
   border-top: 1px solid var(--line);
@@ -468,6 +494,12 @@ svg { display: block; }
 .vg-spark { fill: none; stroke: var(--hue); stroke-width: 1.6; stroke-linejoin: round; }
 .vg-slot  { fill: none; stroke: var(--fg-2); stroke-width: 1.5; stroke-dasharray: 3 3; }
 .vg-slot--hue { stroke: var(--l-base); }
+.vg-signal { stroke: var(--hue); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.vg-thread { fill: none; stroke: var(--hue); stroke-width: 3; stroke-linecap: round; }
+.vg-knot   { fill: var(--night); stroke: var(--hue); stroke-width: 2; }
+.vg-box  { fill: none; stroke: var(--fg-2); stroke-width: 1.2; }
+.vg-tick { fill: none; stroke: var(--hue); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.vg-line { fill: var(--fg-2); opacity: 0.55; }
 .vg-flow { fill: none; stroke: var(--hue); stroke-width: 2.5; stroke-dasharray: 6 5; stroke-linecap: round; }
 .vg-head { fill: var(--hue); }
 .vg-rule { fill: none; stroke: var(--fg-2); stroke-width: 1.5; stroke-dasharray: 3 4; }
@@ -491,23 +523,25 @@ svg { display: block; }
 .ship__story { color: var(--fg-2); }
 .ship__tools { font-size: var(--text-sm); color: var(--fg-2); }
 .ship__tools span { font-weight: 600; color: var(--fg); margin-right: var(--space-1); }
-.ship--wide { grid-column: 1 / -1; grid-row: span 6; }
+.ship--wide { grid-column: 1 / -1; }
+.ship--wide > .vg { width: min(100%, 30rem); }
 @media (min-width: 68rem) {
   .ship--wide {
     grid-row: auto;
     grid-template-rows: none;
     grid-template-columns: subgrid;
     grid-template-areas:
-      "tag     story story"
-      "title   story story"
-      "outcome tools tools"
-      "outcome more  more";
+      "tag     story fig"
+      "title   story fig"
+      "outcome tools fig"
+      "outcome more  fig";
     align-content: start;
   }
+  .ship--wide > .vg         { grid-area: fig; width: auto; margin: 0; align-self: start; }
   .ship--wide .tag           { grid-area: tag; }
   .ship--wide .ship__title   { grid-area: title; }
   .ship--wide .ship__outcome { grid-area: outcome; }
-  .ship--wide .ship__story   { grid-area: story; max-width: var(--measure); }
+  .ship--wide .ship__story   { grid-area: story; }
   .ship--wide .ship__tools   { grid-area: tools; }
   .ship--wide .more          { grid-area: more; }
 }
@@ -805,7 +839,7 @@ svg { display: block; }
   .contact__rows { margin-top: var(--space-6); gap: var(--space-3); }
   .role { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-5); }
   .span__bar span { font-size: 0; padding: var(--space-2) 0; }
-  .case { padding: var(--space-5); }
+  .case { --pad: var(--space-5); }
   .shipped { grid-template-columns: minmax(0, 1fr); }
   .standing { grid-template-columns: minmax(0, 1fr); }
 }

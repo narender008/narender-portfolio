@@ -403,8 +403,93 @@ def capacity():
     g.text(348, 168, "at a time", "", "end")
     return g.svg()
 
+def pools():
+    """The cost case: a Spot pool for interruption-tolerant workloads and a
+    separate on-demand pool, kept off Spot, for persistent and stateful ones."""
+    g = Scene(176, 112)
+    g.plate(-124, -50, -20, 50)                               # Spot pool
+    for x in (-106, -84, -62, -40):
+        for y in (-32, -10, 12, 34):
+            g.cube(x, y, 0, 8, "c-hue", 14)
+    g.plate(20, -36, 92, 36, 0, 6, "vg-plate vg-plate--base")  # on-demand pool
+    for x, y in ((38, -18), (38, 18)):
+        g.cube(x, y, 0, 9, "c-base", 18)
+    for x, y in ((74, -18), (74, 18)):
+        g.cyl(x, y, 0, 9, 16, "c-base")
+    g.text(348, 30, "Spot pool", "vg-label--hue", "end")
+    g.text(348, 48, "interruption-tolerant", "vg-label--mute", "end")
+    g.text(16, 172, "on-demand pool", "vg-label--base")
+    g.text(16, 190, "persistent, stateful", "vg-label--mute")
+    return g.svg()
 
-VIGNETTES = {f.__name__: f for f in (release, sizing, edge, dashboards, waves, capacity)}
+
+def telemetry():
+    """The telemetry case: eBPF beneath unchanged pods collects logs, metrics
+    and traces, and one thread joins them."""
+    g = Scene(118, 126)
+    g.plate(-46, -32, 46, 32, 0, 5, "vg-plate vg-plate--hue")  # eBPF
+    g.plate(-46, -32, 46, 32, 30, 6)                          # the node, unchanged
+    for x in (-24, 0, 24):
+        for y in (-14, 14):
+            g.cube(x, y, 30, 7, "c-mute", 14)
+    tiles = [(66, -66), (96, -96), (126, -126)]
+    z = 76
+    for tx, ty in tiles:
+        a, b = g.P(46, -32 + (tx - 66) / 3, 4), g.P(tx - 10, ty + 10, z - 2)
+        g.w(f'<line class="vg-signal" x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}"/>')
+    for i, (tx, ty) in enumerate(tiles):
+        g.plate(tx - 13, ty - 13, tx + 13, ty + 13, z, 4, "vg-plate vg-plate--hue")
+        g.on_z(z)
+        if i == 0:                                            # logs
+            for k, ln in enumerate((16, 11, 14)):
+                g.w(f'<rect class="vg-tile" x="{tx - 8}" y="{ty - 7 + k * 6}" width="{ln}" height="3" rx="1.5"/>')
+        elif i == 1:                                          # metrics
+            g.w(f'<polyline class="vg-spark" points="{tx - 9},{ty + 4} {tx - 4},{ty - 2} {tx + 1},{ty + 2} {tx + 9},{ty - 6}"/>')
+        else:                                                 # traces
+            for k, (s0, ln) in enumerate(((0, 18), (4, 10), (8, 8))):
+                g.w(f'<rect class="vg-tile" x="{tx - 9 + s0}" y="{ty - 7 + k * 6}" width="{ln}" height="3" rx="1.5"/>')
+        g.end()
+    c = [g.P(tx, ty, z + 10) for tx, ty in tiles]
+    g.w(f'<polyline class="vg-thread" points="{fmt(c)}"/>')
+    for X, Y in c:
+        g.w(f'<circle class="vg-knot" cx="{X:.1f}" cy="{Y:.1f}" r="3.5"/>')
+    g.text(276, 30, "logs, metrics, traces", "vg-label--mute", "middle")
+    g.text(276, 118, "one thread", "vg-label--hue", "middle")
+    g.text(16, 172, "eBPF", "vg-label--hue")
+    g.text(16, 190, "no code changes", "vg-label--mute")
+    return g.svg()
+
+
+def docs():
+    """The whole-platform item: architecture diagrams (the production request
+    path, CloudFront to Traefik) and delivery pages with a cutover checklist."""
+    g = Scene(176, 116)
+    g.plate(-40, -130, 60, -40, 26, 3)                        # delivery page
+    g.on_z(26)
+    for k, (ln, tick) in enumerate(((70, True), (56, True), (64, False))):
+        y = -118 + k * 16
+        g.w(f'<rect class="vg-box" x="-28" y="{y}" width="9" height="9" rx="1.5"/>')
+        if tick:
+            g.w(f'<path class="vg-tick" d="M-26,{y + 4.5} l2.5,2.5 l4.5,-5"/>')
+        g.w(f'<rect class="vg-line" x="-13" y="{y + 2.5}" width="{ln}" height="4" rx="2"/>')
+    for k, ln in enumerate((80, 62)):
+        g.w(f'<rect class="vg-line" x="-28" y="{-66 + k * 10}" width="{ln}" height="4" rx="2"/>')
+    g.end()
+    g.plate(-60, -10, 60, 50, 0, 3)                           # architecture diagram
+    xs = (-44, -15, 15, 44)
+    for x in xs:
+        g.cube(x, 20, 0, 7, "c-base", 14)
+    for a, b in zip(xs, xs[1:]):
+        g.path([(a + 9, 20, 7), (b - 9, 20, 7)], "vg-flow")
+    g.text(16, 30, "delivery pages", "vg-label--mute")
+    g.text(348, 176, "CloudFront to", "", "end")
+    g.text(348, 194, "Traefik ingress", "", "end")
+    g.text(16, 194, "architecture diagrams", "vg-label--hue")
+    return g.svg()
+
+
+
+VIGNETTES = {f.__name__: f for f in (pools, telemetry, release, sizing, edge, dashboards, waves, capacity, docs)}
 
 page = pathlib.Path(__file__).resolve().parent.parent.parent / "index.html"
 html = page.read_text(encoding="utf-8")

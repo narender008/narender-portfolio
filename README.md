@@ -19,7 +19,7 @@ Three things to replace. Search the repo for `CHANGEME` to find two of them.
 | 3 | **Open Graph image URL** | `index.html` `<head>` — `og:image` | `https://CHANGEME.example.com/assets/og-cover.png` → same host. Facebook, LinkedIn, and X need an **absolute** URL here; a relative path will not preview. The image itself already exists and needs no work. |
 
 The LinkedIn URL is real (`linkedin.com/in/narendra096`) and appears in both the
-Contact section and the colophon.
+hero buttons and the Contact section.
 
 Nothing else is a placeholder. Every name, date, employer, metric, certification,
 and contact detail on the page came from the résumé and a follow-up interview.
@@ -75,7 +75,7 @@ band, `#work` (Selected work), `#practice` (How I work), `#toolset`,
 `#experience`, `#credentials`, `#contact`, footer. Longer text sits in native
 `<details class="more">` "Read more" blocks, so it needs no script.
 
-Three things to keep in mind:
+Four things to keep in mind:
 
 - **Colours and fonts go through tokens.** Set them in `css/tokens.css`; never
   write a hex value or a font name into `css/site.css`. Contrast was verified

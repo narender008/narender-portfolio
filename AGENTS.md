@@ -22,9 +22,9 @@ and its reasoning in `DESIGN.md` instead of quietly editing the rule it replaces
 
 ## Sharp edges
 
-- **Tokens only.** `css/site.css` and `css/resume.css` must never contain a hex, `oklch()`, `rgb()`, or
-  a literal font name. Colour and type live in `css/tokens.css` and are consumed as
-  `var(--…)`. Contrast was verified numerically across every token pair, so an
+- **Tokens only.** `css/site.css` and `css/resume.css` must never contain a hex,
+  `oklch()`, `rgb()`, or a literal font name. Colour and type live in
+  `css/tokens.css` and are consumed as `var(--…)`. Contrast was verified numerically across every token pair, so an
   inline colour is an unverified colour.
 - **Hues follow the surface.** `.night` and `.paper` set `--fg`, `--fg-2`,
   `--focus` and the `--l-*` layer hues; `data-layer` picks one as `--hue`. Use

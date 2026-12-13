@@ -115,7 +115,7 @@ Then open the PDF and check three things:
    the root `font-size` in `css/resume.css` a little.
 2. Select all and paste into a text editor: each job is followed by its own
    lines. Résumé parsers read the file in that order.
-3. It is under 500 KB (about 270 KB now).
+3. It is under 500 KB (about 280 KB as committed).
 
 ## Logos
 

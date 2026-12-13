@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narender Kumar — Principal Platform &amp; Reliability Engineer — Résumé</title>
+<meta name="author" content="Narender Kumar">
+<meta name="description" content="Résumé of Narender Kumar, Principal Platform &amp; Reliability Engineer, Bengaluru, India.">
+<!-- Source of assets/Narender-Kumar-Resume.pdf. Print it with the recipe in
+     README.md § Résumé. Every fact here must also be on index.html. -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/resume.css">
+</head>
+<body>
+
+<header class="head">
+  <h1 class="head__name">Narender Kumar</h1>
+  <p class="head__role">Principal Platform &amp; Reliability Engineer</p>
+  <ul class="head__contact">
+    <li>Bengaluru, India</li>
+    <li><a href="mailto:narendra096@outlook.com">narendra096@outlook.com</a></li>
+    <li><a href="tel:+919540567864">+91 95405 67864</a></li>
+    <li><a href="https://www.linkedin.com/in/narendra096/">linkedin.com/in/narendra096</a></li>
+  </ul>
+</header>
+
+<main>
+<p class="summary">I build cloud platforms that stay up, stay secure and cost less. 11 years across SRE, DevOps, cloud infrastructure and observability, on AWS and Kubernetes. I lead a team of around twenty and own the whole path: release pipeline, edge, Kubernetes estate and the data layer beneath it.</p>
+
+<section aria-label="Main results">
+  <dl class="figures">
+    <div data-layer="base"><dt>production availability</dt><dd>99.99%</dd></div>
+    <div data-layer="cost"><dt>lower AWS cloud spend</dt><dd>~80%</dd></div>
+    <div data-layer="base"><dt>nodes across the EKS cluster estate</dt><dd>~200</dd></div>
+    <div data-layer="obs"><dt>of logs, metrics and traces per day</dt><dd>~2 TB</dd></div>
+  </dl>
+</section>
+
+<section aria-labelledby="experience">
+  <h2 id="experience">Experience</h2>
+
+  <article class="role">
+    <header class="role__when">
+      <h3 class="role__title">Principal Platform &amp; Reliability Engineer</h3>
+      <p class="role__org">Rfe Technology <span>Remote</span></p>
+      <p class="role__dates">May 2025 – Present</p>
+    </header>
+    <ul class="points">
+      <li data-layer="base"><b>Availability.</b> Architected and operate the AWS EKS clusters that run all company applications, at 99.99% availability across production environments.</li>
+      <li data-layer="base"><b>Disaster recovery.</b> Designed and implemented a multi-AZ setup with automated failover and tested restore runbooks. No single point of failure.</li>
+      <li data-layer="sec"><b>Security.</b> CloudFront and AWS WAF at the edge, OIDC federation for AWS access, Falco at runtime. Reviewed every vetted managed WAF rule against a week of real production traffic.</li>
+      <li data-layer="cost"><b>Cost.</b> Reduced AWS spend by roughly 80% through rightsizing, Spot, Graviton, Savings Plans, storage tiering and ongoing cost governance.</li>
+      <li data-layer="cost"><b>Databases.</b> Measured fifteen days of real I/O on the Aurora PostgreSQL fleet, then moved all four clusters to Standard storage.</li>
+      <li data-layer="del"><b>Delivery.</b> Built one reusable GitHub Actions release workflow, merged into all sixteen production service repositories. A release is frozen at exact commits, and rollback is a GitOps revert that ArgoCD follows.</li>
+      <li data-layer="obs"><b>Observability.</b> Built an in-house, full-stack solution and layered an eBPF-based Groundcover deployment over it: full visibility with no application instrumentation.</li>
+      <li data-layer="base"><b>Capacity.</b> Set autoscaling and production disruption budgets from a thirty-day utilisation study of both Kubernetes clusters, and right-sized the CI runner fleet from fourteen days of peaks.</li>
+      <li><b>Architecture.</b> Documented the platform as it runs: architecture and sequence diagrams, a release guide and a cutover checklist.</li>
+      <li><b>Leadership.</b> Lead around twenty engineers across SRE, DevOps and cloud architecture. 12+ internal clients onboarded to shared platform tooling.</li>
+    </ul>
+  </article>
+
+  <article class="role">
+    <header class="role__when">
+      <h3 class="role__title">Cloud DevOps Specialist</h3>
+      <p class="role__org">TekSystems <span>Nike engagement, Bengaluru</span></p>
+      <p class="role__dates">May 2024 – Apr 2025</p>
+    </header>
+    <ul class="points">
+      <li>Led the migration from Splunk to the LGTM stack (Loki, Grafana, Tempo, Mimir) on AWS EKS, cutting observability licensing cost and improving query performance.</li>
+      <li>Designed and implemented high-availability monitoring on Grafana, with Amazon RDS and S3 for long-term log and metric retention.</li>
+      <li>Automated infrastructure provisioning with Crossplane to improve environment consistency and delivery speed.</li>
+      <li>Integrated OIDC authentication with Okta to harden access control across Kubernetes clusters.</li>
+    </ul>
+  </article>
+
+  <article class="role role--page">
+    <header class="role__when">
+      <h3 class="role__title">Sr. Site Reliability Engineer</h3>
+      <p class="role__org">Wipro Ltd. <span>Cisco, TQHD Pathfinder Scale, Bengaluru</span></p>
+      <p class="role__dates">Oct 2021 – May 2024</p>
+    </header>
+    <ul class="points">
+      <li>Managed Kubernetes clusters and full-stack monitoring for 14+ clients in a secured, militarised air-gapped zone with no direct external access.</li>
+      <li>Architected and implemented a distributed OpenSearch stack with cross-cluster search spanning every Kubernetes cluster, for unified log analytics.</li>
+      <li>Founding team member of the OpenTelemetry Collector setup. Diagnosed and resolved a memory leak caused by a misconfigured Prometheus exporter.</li>
+      <li>Managed application delivery via ArgoCD to a GitOps standard, and built Prometheus-backed Grafana dashboards for reliability and capacity visibility.</li>
+      <li>Upgraded bare-metal Kubernetes clusters with Kubespray pipelines in Jenkins.</li>
+      <li>Implemented vulnerability-scanning metrics to strengthen security posture.</li>
+    </ul>
+  </article>
+
+  <article class="role">
+    <header class="role__when">
+      <h3 class="role__title">Site Reliability Engineer</h3>
+      <p class="role__org">BNP Paribas India Solutions <span>Mumbai</span></p>
+      <p class="role__dates">Jan 2020 – Oct 2021</p>
+    </header>
+    <ul class="points">
+      <li>Designed and implemented CI/CD pipelines spanning source control, build automation, deployment and monitoring.</li>
+      <li>Supported the Client Onboarding &amp; Referential domain: account creation, referential data management and KYC formalities across the application suite.</li>
+      <li>Migrated the application tooling and infrastructure stack, improving reliability.</li>
+    </ul>
+  </article>
+
+  <article class="role">
+    <header class="role__when">
+      <h3 class="role__title">DevOps Engineer</h3>
+      <p class="role__org">CGI Information Systems <span>CGI Accelerate, Advantage ERP, Mumbai</span></p>
+      <p class="role__dates">Dec 2015 – Jan 2020</p>
+    </header>
+    <ul class="points">
+      <li>Set up client environments for ERP data upgrades, successfully upgrading Los Angeles County, Monterey County, and multiple state and local agencies.</li>
+      <li>Managed and upgraded Kubernetes clusters for high availability, scalability and performance.</li>
+      <li>Managed source code, builds and deployments, delivering release packages on Windows and Unix platforms, and supported time-sensitive production incidents.</li>
+    </ul>
+  </article>
+</section>
+
+<section aria-labelledby="tools">
+  <h2 id="tools">Tools</h2>
+  <dl class="tools">
+    <div data-layer="base"><dt>Cloud &amp; Kubernetes</dt><dd>AWS, Kubernetes, AWS EKS, EKS Auto Mode, Docker, Amazon ECR, Linux administration, Kubespray</dd></div>
+    <div data-layer="sec"><dt>Edge &amp; security</dt><dd>AWS WAF (managed rule groups, Bot Control, rate-limit rules), mTLS, CloudFront, Route 53, AWS IAM, IRSA, OIDC, Okta, AWS Secrets Manager, Sealed Secrets, AWS Security Hub, AWS Config, Falco</dd></div>
+    <div data-layer="del"><dt>Infrastructure as code</dt><dd>Terraform, Crossplane</dd></div>
+    <div data-layer="del"><dt>CI/CD &amp; release</dt><dd>GitHub Actions, Actions Runner Controller, ArgoCD, Helm, Kustomize, GitLab CI/CD, Bitbucket, Jenkins, Trivy, SonarQube</dd></div>
+    <div data-layer="obs"><dt>Observability</dt><dd>Groundcover (eBPF), Grafana, Prometheus, PromQL, Loki, Tempo, Mimir, OpenTelemetry Collector, OpenSearch, ClickHouse, FluentBit, Amazon CloudWatch</dd></div>
+    <div data-layer="cost"><dt>Scaling &amp; capacity</dt><dd>Karpenter, Horizontal Pod Autoscaler, KEDA, PodDisruptionBudgets, Spot, Graviton, Savings Plans, AWS Compute Optimizer</dd></div>
+    <div data-layer="base"><dt>Data &amp; recovery</dt><dd>Aurora PostgreSQL, Aurora Serverless v2, Amazon RDS, RDS Proxy, ElastiCache / Valkey, Amazon MSK (Kafka), Debezium, Amazon S3, AWS Backup, Velero</dd></div>
+    <div><dt>Scripting</dt><dd>Bash, Python, Git, Claude Code</dd></div>
+  </dl>
+</section>
+
+<section aria-labelledby="credentials">
+  <h2 id="credentials">Credentials and education</h2>
+  <dl class="creds">
+    <div><dt>CKS</dt><dd><b>Certified Kubernetes Security Specialist</b> CNCF / Linux Foundation</dd></div>
+    <div><dt>CKA</dt><dd><b>Certified Kubernetes Administrator</b> CNCF / Linux Foundation</dd></div>
+    <div><dt>2015</dt><dd><b>B.Tech, Information Technology</b> Galgotias College of Engineering &amp; Technology, Greater Noida</dd></div>
+    <div><dt>EN / HI</dt><dd><b>English and Hindi</b> Fluent in both</dd></div>
+  </dl>
+</section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+/* Print styles for resume.html, the source of assets/Narender-Kumar-Resume.pdf.
+ * Tokens only, as in site.css: no colour or font literal belongs in this file.
+ * Stands apart from site.css, so a change to the page cannot move a page break.
+ */
+
+@page { size: A4; margin: 13mm 16mm 12mm; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* The token scale is in rem. This root size maps --text-base to 9.8pt and
+   shrinks the space scale with it, so the sheet needs no scale of its own. */
+html { font-size: 9.2pt; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.42;
+  /* Browsers drop backgrounds in print, and the iso tiles are backgrounds. */
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+b { font-weight: 650; }
+
+[data-layer="base"] { --hue: var(--base-d); }
+[data-layer="del"]  { --hue: var(--del-d); }
+[data-layer="obs"]  { --hue: var(--obs-d); }
+[data-layer="sec"]  { --hue: var(--sec-d); }
+[data-layer="cost"] { --hue: var(--cost-d); }
+
+/* ---- Head ---------------------------------------------------------------- */
+.head__name {
+  font-family: var(--font-display);
+  font-size: 3.6rem; font-weight: 800; font-stretch: 125%;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+}
+.head__role {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 600; font-stretch: 112%;
+  line-height: var(--leading-snug);
+}
+.head__contact {
+  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5);
+  margin-top: var(--space-3);
+  color: var(--ink-2);
+}
+
+.summary {
+  margin-top: var(--space-5);
+  font-size: var(--text-md);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ---- Main results -------------------------------------------------------- */
+.figures {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+.figures div {
+  display: flex; flex-direction: column-reverse; justify-content: flex-end;
+  padding-top: var(--space-2);
+  border-top: 2px solid var(--hue);
+}
+.figures dd {
+  font-family: var(--font-display);
+  font-size: 2.2rem; font-weight: 800; font-stretch: 112%;
+  line-height: 1.1;
+}
+.figures dt { font-size: var(--text-sm); line-height: 1.3; color: var(--ink-2); text-wrap: balance; }
+
+/* ---- Sections ------------------------------------------------------------ */
+h2 {
+  margin-top: var(--space-6);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--paper-line);
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 800; font-stretch: 125%;
+  line-height: var(--leading-snug);
+  break-after: avoid;
+}
+
+.role, .tools div, .creds div {
+  display: grid; grid-template-columns: 11.5rem 1fr; column-gap: var(--space-5);
+}
+.role { margin-top: var(--space-5); }
+h2 + .role { margin-top: var(--space-4); }
+.role--page { break-before: page; margin-top: 0; }
+.role__when { break-inside: avoid; }
+.role__title {
+  font-family: var(--font-display);
+  font-size: var(--text-base); font-weight: 700; font-stretch: 106%;
+  line-height: 1.25;
+}
+.role__org { margin-top: var(--space-1); font-weight: 600; line-height: 1.3; }
+.role__org span { display: block; font-weight: 400; font-size: var(--text-sm); color: var(--ink-2); }
+.role__dates { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--ink-2); }
+
+.points { display: grid; align-content: start; gap: 0.35rem; }
+.points li { padding-left: 1.3rem; text-indent: -1.3rem; break-inside: avoid; text-wrap: pretty; }
+
+/* The site's iso tile, in a layer's hue where the line is about that layer.
+   It is in flow on purpose: a positioned tile or line makes Chromium print
+   every bullet after every job heading, and text copied from the PDF (or read
+   by a résumé parser) then loses which job a line belongs to. */
+.points li::before {
+  content: "";
+  display: inline-block;
+  width: 0.85em; height: 0.5em;
+  margin-right: calc(1.3rem - 0.85em);
+  vertical-align: 0.1em;
+  background: var(--hue, var(--ink-2));
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+/* ---- Tools, credentials -------------------------------------------------- */
+.tools, .creds { margin-top: var(--space-3); display: grid; gap: var(--space-1); }
+.tools div, .creds div { break-inside: avoid; }
+.tools dt { font-weight: 650; color: var(--hue, var(--ink)); }
+.creds { grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-5); }
+.creds div { grid-template-columns: 4.8rem 1fr; column-gap: var(--space-3); }
+.creds dt { font-family: var(--font-display); font-weight: 800; font-stretch: 112%; white-space: nowrap; }
+.creds dd { color: var(--ink-2); line-height: 1.35; }
+.creds b { display: block; color: var(--ink); }
+
+/* ---- On screen ----------------------------------------------------------- */
+@media screen {
+  html { font-size: 100%; }
+  body { max-width: 60rem; margin-inline: auto; padding: var(--space-7) var(--gutter); }
+}
+@media screen and (max-width: 42rem) {
+  .head__name { font-size: 2.4rem; }
+  .figures { grid-template-columns: repeat(2, 1fr); }
+  .role, .tools div, .creds div { grid-template-columns: 1fr; row-gap: var(--space-1); }
+}

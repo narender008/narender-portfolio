@@ -173,6 +173,18 @@ Rules:
   `<!-- vg:NAME:begin -->` and `<!-- vg:NAME:end -->`; the figure, its
   `aria-label` and the tile styles (`.vg`, `.vg-*`) are hand-written.
 
+## Résumé sheet
+
+`resume.html` is the page's facts on two A4 pages, printed to PDF (see README
+§ Résumé). It takes the system's static parts only: ink on the white of the
+sheet, both typefaces, figures on a rule in their layer's hue, and the iso tile
+as the bullet. Lines of the current role open with their layer's word, so the hue
+is never the only key; lines of earlier roles carry a neutral tile.
+
+- It is a light surface and uses `--ink`, `--ink-2`, `--paper-line` and the deep
+  hue set directly. Keep those tokens even if `index.html` stops using them.
+- On white the lowest pair is `--sec-d`, 5.46:1; `--ink-2` is 7.85:1.
+
 ## Motion
 
 One orchestrated moment: on load the stack assembles bottom-up (plates, then

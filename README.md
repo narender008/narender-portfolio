@@ -10,13 +10,12 @@ step, no `npm install`, no runtime CDN calls. Open `index.html` and it works.
 
 ## Before you publish
 
-Three things to replace. Search the repo for `CHANGEME` to find two of them.
+Two things to replace. Search the repo for `CHANGEME` to find both.
 
 | # | What | Where | Do this |
 | --- | --- | --- | --- |
-| 1 | **Résumé PDF is missing** | `assets/Narender-Kumar-Resume.pdf` | Drop the real PDF at **exactly** that path. Two links point at it (the hero button and the Contact row) and both 404 until you do. No placeholder PDF was generated. |
-| 2 | **Open Graph host** | `index.html` `<head>` — `og:url` | `https://CHANGEME.example.com/` → the real site URL. |
-| 3 | **Open Graph image URL** | `index.html` `<head>` — `og:image` | `https://CHANGEME.example.com/assets/og-cover.png` → same host. Facebook, LinkedIn, and X need an **absolute** URL here; a relative path will not preview. The image itself already exists and needs no work. |
+| 1 | **Open Graph host** | `index.html` `<head>` — `og:url` | `https://CHANGEME.example.com/` → the real site URL. |
+| 2 | **Open Graph image URL** | `index.html` `<head>` — `og:image` | `https://CHANGEME.example.com/assets/og-cover.png` → same host. Facebook, LinkedIn, and X need an **absolute** URL here; a relative path will not preview. The image itself already exists and needs no work. |
 
 The LinkedIn URL is real (`linkedin.com/in/narendra096`) and appears in both the
 hero buttons and the Contact section.
@@ -50,14 +49,16 @@ the entry point; every asset path is relative.
 
 ```
 index.html                  the whole page
+resume.html                 the résumé, a 2-page A4 print page (source of the PDF)
 css/
   fonts.css                 @font-face — typefaces embedded as data: URIs
   tokens.css                the design system: colour, type, space
   site.css                  page styles (references tokens only, never literals)
+  resume.css                print styles for resume.html (same rule)
 js/
   site.js                   one interaction: the hero drawing's layer legend
 assets/
-  Narender-Kumar-Resume.pdf ← YOU ADD THIS
+  Narender-Kumar-Resume.pdf printed from resume.html, see § Résumé
   favicon.svg               browser tab icon
   apple-touch-icon.png      generated from favicon.svg
   og-cover.png              social preview card, 1200×630, captured from the hero
@@ -91,6 +92,30 @@ Four things to keep in mind:
 - **The sprite block is generated.** Everything between `<!-- sprite:begin -->`
   and `<!-- sprite:end -->` at the bottom of `index.html` is written by a script.
   Hand edits there are overwritten — see § Logos.
+
+## Résumé
+
+Both résumé links on the page open `assets/Narender-Kumar-Resume.pdf`. It is
+printed from `resume.html`, so never edit the PDF: edit `resume.html`, print it
+again and commit both. `resume.html` may only state what `index.html` states, so
+a change to a role, number, tool or credential there belongs in both files.
+
+Run this from the repo root with Chrome or Chromium (on macOS the program is
+`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`):
+
+```sh
+google-chrome --headless --no-pdf-header-footer \
+  --print-to-pdf=assets/Narender-Kumar-Resume.pdf "file://$PWD/resume.html"
+```
+
+Then open the PDF and check three things:
+
+1. It has exactly two pages. The page break is fixed before the Wipro role, so
+   text that outgrows a page shows up as a third one. Shorten the text, or lower
+   the root `font-size` in `css/resume.css` a little.
+2. Select all and paste into a text editor: each job is followed by its own
+   lines. Résumé parsers read the file in that order.
+3. It is under 500 KB (about 280 KB as committed).
 
 ## Logos
 

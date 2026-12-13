@@ -4,7 +4,8 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 
 ## What this is
 
-A single static page — `index.html` plus three stylesheets and one small script.
+A single static page — `index.html` plus three stylesheets and one small script —
+and `resume.html` with `css/resume.css`, the print source of the résumé PDF.
 No framework, no build step, no package manager. `python3 -m http.server 8000` is
 the whole dev loop; double-clicking `index.html` also works and is a supported
 scenario, not just a convenience.
@@ -21,9 +22,9 @@ and its reasoning in `DESIGN.md` instead of quietly editing the rule it replaces
 
 ## Sharp edges
 
-- **Tokens only.** `css/site.css` must never contain a hex, `oklch()`, `rgb()`, or
-  a literal font name. Colour and type live in `css/tokens.css` and are consumed as
-  `var(--…)`. Contrast was verified numerically across every token pair, so an
+- **Tokens only.** `css/site.css` and `css/resume.css` must never contain a hex,
+  `oklch()`, `rgb()`, or a literal font name. Colour and type live in
+  `css/tokens.css` and are consumed as `var(--…)`. Contrast was verified numerically across every token pair, so an
   inline colour is an unverified colour.
 - **Hues follow the surface.** `.night` and `.paper` set `--fg`, `--fg-2`,
   `--focus` and the `--l-*` layer hues; `data-layer` picks one as `--hue`. Use
@@ -43,6 +44,10 @@ and its reasoning in `DESIGN.md` instead of quietly editing the rule it replaces
   is described anonymously below the employer name (no internal service, cluster,
   or product names), and cost appears only as the ~80 % reduction, never in
   absolute figures.
+- **The résumé PDF is generated.** `assets/Narender-Kumar-Resume.pdf` is printed
+  from `resume.html` (recipe in `README.md` § Résumé). A fact changed on
+  `index.html` changes there too, followed by a reprint. Keep positioned text out
+  of `css/resume.css`: Chromium prints it last, which scrambles copied text.
 - **The logo sprite is generated.** The block between `<!-- sprite:begin -->` and
   `<!-- sprite:end -->` in `index.html` is written by `assets/logos/build-sprite.py`
   from `assets/logos/*.svg`; hand edits are overwritten. Marks are inline (not

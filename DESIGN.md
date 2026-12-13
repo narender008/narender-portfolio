@@ -356,6 +356,8 @@ Checked in December 2026 with Playwright's Chromium, Firefox and WebKit at 320, 
 - **Keyboard**: every link, button, layer key and Read more is reached in order
   with a visible ring, and nothing takes focus off screen. Focus shows a key's
   caption; Enter and Space pin its layer or open the disclosure.
+- **Large text**: with a default size of 20 or 24 px, nothing is cut off at 320 to
+  500 px and the name stays in one piece.
 - **Links**: a section link, clicked or tapped, lands with the title clear of the
   bar. A press must not move the bar's links: one that slides away before the
   release gets no click.

@@ -46,7 +46,9 @@
   /* Only a block that starts below the window waits, so nothing that is already
    * on screen disappears first. Blocks that come into view together, such as a
    * row of cards, follow one another. The wide upper margin counts what a jump
-   * passed over as seen, so it is there on the way back. */
+   * passed over as seen, so it is there on the way back. The lower one is a fixed
+   * length: a share of a very tall window is more than the page has left under
+   * its last blocks, and those would wait for ever. */
   if (!still.matches && "IntersectionObserver" in window) {
     var arrivals = new IntersectionObserver(function (entries) {
       entries.filter(function (entry) { return entry.isIntersecting; }).forEach(function (entry, i) {
@@ -55,7 +57,7 @@
         delete entry.target.dataset.await;
         entry.target.dataset.arrive = "";
       });
-    }, { rootMargin: "100000px 0px -12% 0px" });
+    }, { rootMargin: "100000px 0px -96px 0px" });
     all(".rise").filter(function (el) {
       return el.getBoundingClientRect().top >= window.innerHeight;
     }).forEach(function (el) {
@@ -172,7 +174,8 @@
    * their new place, but the scroll itself is one step while nothing else moves:
    * in Chrome, a second smooth scroll can stop the page on its way to a link. */
   function follow() {
-    if (shown === current || nav.matches(":active")) return;   /* never under a finger */
+    if (shown === current) return;
+    if (nav.matches(":active")) return restSoon();   /* never under a finger */
     shown = current;
     var from = nav.scrollLeft;
     nav.scrollLeft = inNav(current);
@@ -305,7 +308,7 @@
       lightPanels(pointer.x + aside, pointer.y + scrolled);
       pullButtons(pointer.x + aside, pointer.y + scrolled);
     }
-    var drawn = scrolled < window.innerHeight * 1.5;
+    var drawn = scrolled < start + 360 + window.innerHeight * 1.5;
     var apart = clamp((scrolled - start) / 360, 0, 1);
     if (!pointer) {
       if (drawn) moveParts(apart, at ? at.x / window.innerWidth - 0.5 : 0, at ? at.y / window.innerHeight - 0.5 : 0);
@@ -334,14 +337,24 @@
   document.addEventListener("pointermove", point, { passive: true });
   document.documentElement.addEventListener("pointerleave", rest);
   var resting = 0;
-  window.addEventListener("scroll", function () {
+  function restSoon() {
     clearTimeout(resting);
     resting = setTimeout(follow, 160);
+  }
+  window.addEventListener("scroll", function () {
+    restSoon();
     places.clear();          /* the hero holds its place while the page moves */
     if (pointer) aim(document.elementFromPoint(pointer.x, pointer.y));
     queue();
   }, { passive: true });
-  window.addEventListener("resize", function () { places.clear(); readParts(); queue(); });
+  window.addEventListener("resize", function () {
+    markBeside();            /* a new width can put other cards side by side */
+    shown = undefined;       /* and scroll the bar's links out of sight */
+    restSoon();
+    places.clear();
+    readParts();
+    queue();
+  });
   /* An open card makes its row tall. The closed ones beside it leave the row's
    * shared lines for as long, so they do not stretch; the label that was clicked
    * stays where it is. */
@@ -351,12 +364,15 @@
   document.addEventListener("click", function (event) {
     if (event.target.closest(".more summary")) clicked = event.target.closest(".more").getBoundingClientRect().top;
   });
-  document.addEventListener("toggle", function (event) {
+  function markBeside() {
     var rows = ships.map(function (ship) { return ship.parentElement.offsetTop; });
     ships.forEach(function (ship, i) {
       var beside = !isOpen(ship) && ships.some(function (other, j) { return rows[i] === rows[j] && isOpen(other); });
       ship.toggleAttribute("data-beside", beside);
     });
+  }
+  document.addEventListener("toggle", function (event) {
+    markBeside();
     if (clicked !== null) window.scrollBy({ top: event.target.getBoundingClientRect().top - clicked, behavior: "instant" });
     clicked = null;
     places.clear();

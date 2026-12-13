@@ -47,8 +47,10 @@
   --text-md:      1.1875rem;                                  /* 19 lede     */
   --text-lg:      clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);     /* h3          */
   --text-xl:      clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);     /* big figures */
-  --text-2xl:     clamp(2.25rem, 1.4rem + 3.4vw, 4rem);       /* h2          */
-  --text-name:    clamp(2.75rem, 0.8rem + 5.3vw, 5.75rem);    /* h1 name     */
+  /* The vw in the two lower ends keeps "Narender" and "Credentials" in one
+     piece when a person sets large text on a phone. */
+  --text-2xl:     clamp(min(2.25rem, 13vw), 1.4rem + 3.4vw, 4rem);     /* h2      */
+  --text-name:    clamp(min(2.75rem, 15vw), 0.8rem + 5.3vw, 5.75rem);  /* h1 name */
 
   --leading-tight: 0.95;
   --leading-snug:  1.2;

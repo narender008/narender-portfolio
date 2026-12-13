@@ -105,8 +105,9 @@ svg { display: block; }
 }
 /* The pointer's light: a round window that follows the pointer, over a brighter
    copy of the grid that is moved back by the same amount and so stays still.
-   Both moves are transforms, so following the pointer paints nothing. The copy
-   takes the plane's exact size, or the two gradients would not line up. */
+   Both moves are transforms on layers of their own, so following the pointer
+   paints nothing. The copy takes the plane's exact size, or the two gradients
+   would not line up. */
 .light {
   --r: 17rem;
   display: none;
@@ -117,10 +118,12 @@ svg { display: block; }
   mask-image: radial-gradient(closest-side, var(--night), transparent);
   opacity: 0;
   transition: opacity 0.45s var(--ease);
+  will-change: transform;
 }
 .light__lines {
   position: absolute; left: var(--r); top: var(--r);
   width: 100cqw; height: 100cqh;
+  will-change: transform;
   background-image:
     repeating-linear-gradient(30deg, var(--light-line) 0 1px, transparent 1px 44px),
     repeating-linear-gradient(150deg, var(--light-line) 0 1px, transparent 1px 44px);
@@ -160,32 +163,36 @@ svg { display: block; }
   }
 }
 
-/* Panels: the glass that answers the pointer. Script sets --px/--py (pointer
-   position in the panel) and --rx/--ry (-1 to 1, the lean). */
+/* Panels: the glass that answers the pointer. Script gives each one a
+   .panel__light and sets --px/--py on that (pointer position in the panel) and
+   --rx/--ry on the panel (-1 to 1, the lean). The light is an element of its own
+   because a position set on the panel would restyle everything in it. */
+@property --rx { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --ry { syntax: "<number>"; inherits: false; initial-value: 0; }
 .panel {
   position: relative;
   isolation: isolate;
   border-radius: var(--radius-panel);
 }
-.panel::before, .panel::after {
+.panel__light { position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none; }
+.panel__light::before, .panel__light::after {
   content: "";
-  position: absolute; inset: -1px; z-index: -1;
+  position: absolute; inset: 0;
   border-radius: inherit;
   opacity: 0;
   transition: opacity 0.35s var(--ease);
-  pointer-events: none;
 }
 /* The lit edge: a ring cut out of a spot of the layer's hue. Every panel in the
    group gets one, so the light runs across the gap to its neighbours. */
-.panel::before {
+.panel__light::before {
   padding: 1.5px;
   background: radial-gradient(15rem circle at var(--px) var(--py), var(--hue, var(--on-night)), transparent 72%);
   mask: linear-gradient(var(--night) 0 0) content-box exclude, linear-gradient(var(--night) 0 0);
 }
-.panel::after {
+.panel__light::after {
   background: radial-gradient(19rem circle at var(--px) var(--py), color-mix(in srgb, var(--hue, var(--on-night)) var(--spot), transparent), transparent 65%);
 }
-.lit[data-on] .panel::before, .panel[data-hot]::after { opacity: 1; }
+.lit[data-on] .panel__light::before, .panel[data-hot] > .panel__light::after { opacity: 1; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .panel { transition: transform 0.6s var(--ease); }
   /* A panel that is open is being read, so it stays flat. */
@@ -506,24 +513,20 @@ svg { display: block; }
 .lb-sec  { fill: var(--sec); }
 .lb-cost { fill: var(--l-cost); }
 
-/* The parts move with the page: script sets --apart (0 to 1 over the first
-   360 px of scroll) and --ex/--ey (-0.5 to 0.5, where the pointer is). Each
-   part says how far it travels, in drawing units, and how near it floats. */
-.part {
-  translate:
-    calc((var(--dx, 0) * var(--apart, 0) - 22 * var(--near, 0.7) * var(--ex, 0)) * var(--motion) * 1px)
-    calc((var(--dy, 0) * var(--apart, 0) - 16 * var(--near, 0.7) * var(--ey, 0)) * var(--motion) * 1px);
-}
+/* The parts move with the page: script opens them over 360 px of scroll and lets
+   them follow the pointer. Each part says how far it travels
+   (--dx, --dy, in drawing units) and how near it floats (--near). */
+.part { --dx: 0; --dy: 0; --near: 0.7; }
 .part--aws     { --dy: 44; --near: 0.3; }
 .part--nodes   { --dy: -11; --near: 0.95; }
 .part--obs     { --dy: -51; --near: 1.5; }
 .part--signals { --dy: -11; --near: 0.95; }
 .part--git     { --dx: -31; --dy: -22; --near: 1.2; }
 /* Both kinds of upright stretch from their cluster end to the plate that leaves
-   them: 44 of a guide's 120 units, 40 of a signal's 152. */
+   them, by --grow: 44 of a guide's 120 units, 40 of a signal's 152. */
 .guide, .signal { transform-box: fill-box; }
-.guide  { transform-origin: 50% 0;    scale: 1 calc(1 + var(--apart, 0) * var(--motion) * 44 / 120); }
-.signal { transform-origin: 50% 100%; scale: 1 calc(1 + var(--apart, 0) * var(--motion) * 40 / 152); }
+.guide  { transform-origin: 50% 0;    --grow: 0.367; }
+.signal { transform-origin: 50% 100%; --grow: 0.263; }
 
 /* Isolating a layer: script sets data-active on the figure. */
 .layer { transition: opacity 0.25s var(--ease); }
@@ -1038,6 +1041,17 @@ svg { display: block; }
     .flow__step::after  { transform-origin: 0 0; animation: fill-y linear both; animation-timeline: --flow; animation-range: cover calc(8% + var(--n) * 7.5%) cover calc(15.5% + var(--n) * 7.5%); }
     .flow__step::before { animation: light-up linear both; animation-timeline: --flow; animation-range: cover calc(5% + var(--n) * 7.5%) cover calc(9% + var(--n) * 7.5%); }
     @keyframes light-up { from { border-color: var(--night-line); color: var(--on-night-2); } }
+  }
+}
+/* Where there is no pointer, the lit edge answers the scroll: it comes up as a
+   panel crosses the middle of the window. Only its opacity moves. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .panel__light::before {
+      background: linear-gradient(160deg, var(--hue, var(--on-night)), transparent 45% 60%, var(--hue, var(--on-night)));
+      animation: edge linear both; animation-timeline: view();
+    }
+    @keyframes edge { 0%, 22%, 78%, 100% { opacity: 0; } 42%, 58% { opacity: 1; } }
   }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 68.01rem) {

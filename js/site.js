@@ -114,7 +114,7 @@
   /* One frame loop for both. It runs while something is still catching up with
    * the pointer and then stops. */
   var top = document.querySelector(".top");
-  var drawing = figure.querySelector("svg");
+  var parts = all(".part, .guide, .signal", figure).map(function (el) { return { el: el }; });
   var light = document.querySelector(".light");
   var lines = light.firstElementChild;
   var magnets = all(".magnet");
@@ -123,6 +123,12 @@
   var group = null;          /* the .lit group under the pointer */
   var hot = null;            /* the panel under the pointer */
   var places = new Map();    /* panel or button -> its box in page pixels */
+  var glows = new Map(all(".panel").map(function (panel) {
+    var el = document.createElement("span");
+    el.className = "panel__light";
+    el.setAttribute("aria-hidden", "true");
+    return [panel, panel.appendChild(el)];
+  }));                       /* panel -> the element that draws its light */
   var last = 0;
   var frame = 0;
   var nav = document.querySelector(".top__nav");
@@ -157,6 +163,32 @@
     if (next) next.setAttribute("aria-current", "true");
     nav.scrollTo({ left: inNav(next), behavior: still.matches ? "auto" : "smooth" });
     current = next;
+  }
+
+  /* How each part moves, from the stylesheet; a phone's width has its own. The
+   * layers start to part at once where the drawing stands beside the text, and
+   * on a phone, where it is below it, when it has come well into the window.
+   * clientHeight, because innerHeight changes as a phone's address bar folds. */
+  var stage = document.querySelector(".hero__stage");
+  var start = 0;             /* page scroll at which the layers start to part */
+  function readParts() {
+    var motion = Number(getComputedStyle(figure).getPropertyValue("--motion"));
+    start = getComputedStyle(stage).position === "sticky" ? 0 :
+      Math.max(0, figure.getBoundingClientRect().top + window.scrollY - document.documentElement.clientHeight * 0.6);
+    parts.forEach(function (part) {
+      var css = getComputedStyle(part.el);
+      ["dx", "dy", "near", "grow"].forEach(function (name) { part[name] = css.getPropertyValue("--" + name) * motion; });
+    });
+  }
+  readParts();
+
+  /* apart: 0 to 1. ex, ey: -0.5 to 0.5. Written as translate and scale, because a
+   * variable set on a part would restyle everything in it in every frame. */
+  function moveParts(apart, ex, ey) {
+    parts.forEach(function (part) {
+      if (part.grow) part.el.style.scale = "1 " + (1 + part.grow * apart);
+      else part.el.style.translate = (part.dx * apart - 22 * part.near * ex) + "px " + (part.dy * apart - 16 * part.near * ey) + "px";
+    });
   }
 
   function cool() {
@@ -217,13 +249,14 @@
     panels.forEach(function (panel) {
       var box = place(panel);
       var px = x - box.x, py = y - box.y;
+      var glow = glows.get(panel).style;
       /* The edge light reaches 15rem; a panel beyond it has nothing to redraw. */
       if (panel !== hot && (px < -240 || py < -240 || px > box.w + 240 || py > box.h + 240)) {
-        if (panel.style.getPropertyValue("--px")) { panel.style.removeProperty("--px"); panel.style.removeProperty("--py"); }
+        if (glow.getPropertyValue("--px")) { glow.removeProperty("--px"); glow.removeProperty("--py"); }
         return;
       }
-      panel.style.setProperty("--px", px + "px");
-      panel.style.setProperty("--py", py + "px");
+      glow.setProperty("--px", px + "px");
+      glow.setProperty("--py", py + "px");
       if (panel === hot) {
         /* A wide panel leans half as far, or its ends would swing. */
         var lean = box.w > 420 ? 0.5 : 1;
@@ -255,8 +288,11 @@
       pullButtons(pointer.x + aside, pointer.y + scrolled);
     }
     var drawn = scrolled < window.innerHeight * 1.5;
-    if (drawn) drawing.style.setProperty("--apart", clamp(scrolled / 360, 0, 1));
-    if (!pointer) return;
+    var apart = clamp((scrolled - start) / 360, 0, 1);
+    if (!pointer) {
+      if (drawn) moveParts(apart, at ? at.x / window.innerWidth - 0.5 : 0, at ? at.y / window.innerHeight - 0.5 : 0);
+      return;
+    }
 
     var catchUp = 1 - Math.pow(0.84, Math.min(64, now - last) / 16.7);
     last = now;
@@ -266,10 +302,7 @@
     var x = Math.round(at.x), y = Math.round(at.y);
     light.style.transform = "translate(" + x + "px," + y + "px)";
     lines.style.transform = "translate(" + -x + "px," + -y + "px)";
-    if (drawn) {
-      drawing.style.setProperty("--ex", (at.x / window.innerWidth - 0.5).toFixed(3));
-      drawing.style.setProperty("--ey", (at.y / window.innerHeight - 0.5).toFixed(3));
-    }
+    if (drawn) moveParts(apart, at.x / window.innerWidth - 0.5, at.y / window.innerHeight - 0.5);
     if (Math.abs(pointer.x - at.x) + Math.abs(pointer.y - at.y) > 1) queue();
   }
   function queue() { if (!frame) frame = requestAnimationFrame(tick); }
@@ -287,7 +320,7 @@
     if (pointer) aim(document.elementFromPoint(pointer.x, pointer.y));
     queue();
   }, { passive: true });
-  window.addEventListener("resize", function () { places.clear(); queue(); });
+  window.addEventListener("resize", function () { places.clear(); readParts(); queue(); });
   /* An open card makes its row tall. The closed ones beside it leave the row's
    * shared lines for as long, so they do not stretch; the label that was clicked
    * stays where it is. */
@@ -309,7 +342,7 @@
   }, true);
   still.addEventListener("change", function () {
     rest();
-    ["--apart", "--ex", "--ey"].forEach(function (name) { drawing.style.removeProperty(name); });
+    parts.forEach(function (part) { part.el.style.removeProperty("translate"); part.el.style.removeProperty("scale"); });
     queue();
   });
   queue();

@@ -193,7 +193,9 @@ layer; clicking pins it (`aria-pressed`). With no script the legend is a plain
 key, its hint stays hidden, and the drawing shows every layer. An inline script in
 the head marks the page as scripted before first paint; when that happened later,
 the captions collapsed on screen and the page jumped. It takes the mark away again
-if `js/site.js` does not load or stops, and the page is then the scriptless one.
+if `js/site.js` does not load or stops, and the page is then the scriptless one. It
+also asks for both typefaces, or the first paint uses a system face and the text
+moves when they arrive.
 
 Labels inside the SVG are `aria-hidden`; the SVG has a `<title>` and `<desc>`,
 and the legend carries the same facts as text. Under 34 rem the labels hide and
@@ -256,10 +258,11 @@ figures count up once. After that, motion only answers a person.
 
 | When | What moves |
 | --- | --- |
-| The page scrolls | the progress line; the top bar becomes a pill and marks the section being read; the drawing's layers part over the first 360 px, while the hero holds its place; the How I work rail fills and lights its stages |
+| The page scrolls | the progress line; the top bar becomes a pill and marks the section being read; the drawing's layers part over 360 px, while the hero holds its place, or on a phone as the drawing crosses the window; the How I work rail fills and lights its stages |
 | A block comes into view | it arrives once, 26 px up; blocks that come into view together follow 80 ms apart |
 | The pointer moves | the light on the grid; the drawing shifts a few pixels; the main button leans toward the pointer |
 | The pointer is on a panel | light on its edge and surface, and on its neighbours' edges; it leans up to 6 degrees, or half of that over 420 px wide |
+| A panel crosses the middle of a touch screen | its edge lights up in its hue, as it does near a pointer |
 | A layer is isolated | delivery or telemetry traffic runs for as long as the layer is shown |
 
 Rules:
@@ -276,6 +279,10 @@ Rules:
   the grid moves by transform for this reason; moving its mask or its gradient
   would repaint the window on every frame. Two small exceptions: the bar's one
   change to a pill, and the light inside the panels near the pointer.
+- **Set a value that changes in every frame on the element it moves, never above
+  it.** A custom property set on a panel or on a part of the drawing restyles
+  everything inside. That is why a panel's light is an element of its own, which
+  script adds, and why the drawing's parts get their `translate` directly.
 - A count never changes the layout, and a screen reader gets the final number
   from the first moment. The availability counts from 99.00 %: a lower figure, even
   for a moment, would say something untrue.

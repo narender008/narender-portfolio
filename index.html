@@ -30,8 +30,9 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
 <!-- Set before first paint, so the legend's captions do not collapse on screen. Taken
-     away if js/site.js does not load or stops, so nothing waits for a script that is gone. -->
-<script>document.documentElement.classList.add("js");addEventListener("error",function(){document.documentElement.classList.remove("js")},true);</script>
+     away if js/site.js does not load or stops, so nothing waits for a script that is gone.
+     The fonts are asked for here, or the first paint uses a system face and the page shifts. -->
+<script>document.documentElement.classList.add("js");document.fonts.load("1em 'Mona Sans'");document.fonts.load("1em 'Hubot Sans'");addEventListener("error",function(){document.documentElement.classList.remove("js")},true);</script>
 </head>
 
 <body>
@@ -42,7 +43,7 @@
 
 <header class="top">
   <div class="top__bar glass">
-    <a class="top__home" href="#main" aria-label="Narender Kumar, back to top">NK</a>
+    <a class="top__home" href="#main" aria-label="NK, Narender Kumar, back to top">NK</a>
     <nav class="top__nav" aria-label="Sections">
       <a href="#expertise">Expertise</a>
       <a href="#work">Work</a>

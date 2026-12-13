@@ -320,18 +320,18 @@ top bar is read at about 100 scroll positions.
 
 | Measured on the page | Lowest | Text |
 | --- | --- | --- |
-| Number tiles | 4.97 | secondary |
+| Number tiles | 4.69 | secondary |
 | Area cards | 6.89 | main |
 | Work panels, closed | 5.18 | secondary |
 | Work panels, details open | 5.02 | secondary |
 | Quiet buttons | 7.61 | main |
 | Layer keys | 6.94 | main |
-| Hero text, section heads, layer caption | 4.69 | secondary |
+| Hero text, section heads, layer caption | 4.83 | secondary |
 | How I work, Credentials, Contact, footer | 4.83 | secondary |
 | Experience | 4.97 | secondary |
 | Toolset | 6.70 | main |
 | Top bar, at the top of the page | 7.83 | secondary |
-| Top bar, over the moving page | 9.04 | secondary |
+| Top bar, over the moving page | 6.64 | secondary |
 | Labels of the hero drawing | 5.65 | hue on its night outline |
 | Labels of the story drawings | 5.34 | hue on its night outline |
 

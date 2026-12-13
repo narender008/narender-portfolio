@@ -1084,6 +1084,8 @@ svg { display: block; }
      foot of a small screen, one below them would open out of sight. */
   .js .legend__caps { order: -1; }
   .js .legend__caps > * { align-self: end; }
+  /* The colour light is brightest here; the quieter text would fall to 4.06:1. */
+  .cap, .legend__hint { color: var(--fg); }
 }
 @media (min-width: 40rem) and (max-width: 60rem) {
   .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }

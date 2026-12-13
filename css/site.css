@@ -1023,6 +1023,8 @@ svg { display: block; }
      with data-await and swaps it for data-arrive when it comes into view; --d
      is its place among the blocks that came into view with it. */
   [data-await] { opacity: 0; }
+  /* Firefox would hold the page to a block that is still moving, and scroll it. */
+  [data-await], [data-arrive] { overflow-anchor: none; }
   [data-arrive] {
     animation: rise 0.7s var(--ease) backwards;
     animation-delay: calc(var(--d, 0) * 80ms);

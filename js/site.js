@@ -61,6 +61,9 @@
     }).forEach(function (el) {
       el.dataset.await = "";
       arrivals.observe(el);
+      el.addEventListener("animationend", function (event) {
+        if (event.animationName === "rise") delete el.dataset.arrive;
+      });
     });
 
     /* On a phone the drawing starts below the window; it assembles once it can
@@ -135,6 +138,7 @@
   var links = all("a", nav);
   var sections = links.map(function (link) { return document.querySelector(link.hash); });
   var current = null;        /* the link of the section being read */
+  var shown = null;          /* the link the bar last scrolled to */
 
   /* A box from offsets, not getBoundingClientRect: a panel that leans or is
    * still arriving would report where it is drawn, and chase itself. */
@@ -161,8 +165,22 @@
     if (next === current) return;
     if (current) current.removeAttribute("aria-current");
     if (next) next.setAttribute("aria-current", "true");
-    nav.scrollTo({ left: inNav(next), behavior: still.matches ? "auto" : "smooth" });
     current = next;
+  }
+
+  /* On a phone the bar follows once the page has come to rest. The links glide to
+   * their new place, but the scroll itself is one step while nothing else moves:
+   * in Chrome, a second smooth scroll can stop the page on its way to a link. */
+  function follow() {
+    if (shown === current || nav.matches(":active")) return;   /* never under a finger */
+    shown = current;
+    var from = nav.scrollLeft;
+    nav.scrollLeft = inNav(current);
+    var moved = nav.scrollLeft - from;
+    if (!moved || still.matches) return;
+    links.slice(0, -1).forEach(function (link) {
+      link.animate({ translate: [moved + "px", "0"] }, { duration: 350, easing: "ease-out" });
+    });
   }
 
   /* How each part moves, from the stylesheet; a phone's width has its own. The
@@ -315,7 +333,10 @@
   });
   document.addEventListener("pointermove", point, { passive: true });
   document.documentElement.addEventListener("pointerleave", rest);
+  var resting = 0;
   window.addEventListener("scroll", function () {
+    clearTimeout(resting);
+    resting = setTimeout(follow, 160);
     places.clear();          /* the hero holds its place while the page moves */
     if (pointer) aim(document.elementFromPoint(pointer.x, pointer.y));
     queue();

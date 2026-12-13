@@ -1,20 +1,21 @@
-/* Design tokens. Every colour, font and spacing value site.css uses lives here.
- * Direction: "systems-visual" - a deep cobalt night and a cool paper, with five
+/* Design tokens. Every colour, font, light, motion and spacing value site.css
+ * uses lives here. Direction: "systems-visual" - a deep cobalt night with five
  * layer hues that encode the platform stack drawn in the hero. A hue always
  * means its layer; it is never used as decoration. See DESIGN.md.
- * Contrast is verified numerically for every text pairing - see DESIGN.md § Contrast.
+ * Contrast is verified numerically for every text pairing, and on glass against
+ * the brightest background the page can put behind it - see DESIGN.md § Contrast.
  */
 
 :root {
   /* ---- Surfaces ---------------------------------------------------------- */
-  --night:        #121d45;   /* dark sections                              */
+  --night:        #121d45;   /* the page                                   */
   --night-2:      #1a2759;   /* raised on night                            */
   --night-line:   #2c3c7a;   /* rules on night                             */
   --on-night:     #eef2fc;   /* text on night                              */
-  --on-night-2:   #b9c3e3;   /* secondary text on night                    */
+  --on-night-2:   #c6cfea;   /* secondary text on night and on glass       */
 
-  --paper:        #f3f6fc;   /* light sections                             */
-  --paper-2:      #e6ecf8;   /* raised on paper, alternate light section   */
+  /* Paper is the printed page only. */
+  --paper:        #f3f6fc;
   --paper-line:   #c9d3e8;   /* rules on paper                             */
   --ink:          #121d45;   /* text on paper (the same cobalt as night)   */
   --ink-2:        #44507a;   /* secondary text on paper                    */
@@ -26,7 +27,7 @@
   --obs:          #3ddcc3;   /* observability                               */
   --sec:          #ff8378;   /* security                                    */
   --cost:         #ffb84d;   /* cost                                        */
-  /* Deep set: the same hues darkened to carry text on paper.                 */
+  /* Deep set: the same hues darkened for a solid's shaded side and for print. */
   --base-d:       #2a55d6;
   --del-d:        #6a3fcf;
   --obs-d:        #07705f;
@@ -68,6 +69,34 @@
   --measure: 64ch;
   --wide:    80rem;
 
-  --radius:  6px;
-  --ease:    cubic-bezier(0.2, 0.7, 0.2, 1);
+  --radius:       6px;
+  --radius-panel: 14px;
+
+  /* ---- Glass, light and motion -------------------------------------------- */
+  /* The owner's settings: blur 0 px, tint 8 %, tilt 6 deg, colour light 40 %,
+     standard motion. Change them here; the script reads nothing else.        */
+  --glass-blur:   0px;
+  --glass-tint:   rgb(150 178 255 / 0.08);
+  --tilt:         6deg;       /* a card's limit; half on panels over 420 px   */
+  --glow:         0.4;        /* share of --glow-peak                         */
+  --motion:       1;          /* 0.5 calm, 1 standard, 1.7 bold               */
+
+  /* With no blur, whatever is behind a panel stays sharp behind its text. The
+     dimming below is what keeps that text at 4.5:1 under the colour light and
+     the pointer light together; raising either needs the contrast check again. */
+  --glass-dim:    0.75;
+  --glass-sat:    1.6;
+  --glass-sheen:  linear-gradient(160deg, rgb(255 255 255 / 0.05), transparent 45%);
+  --glass-edge:   rgb(190 205 255 / 0.2);
+  --glass-depth:  inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 -1px 0 rgb(8 14 44 / 0.35), 0 22px 44px -22px rgb(3 7 28 / 0.75);
+  --glass-solid:  #1f2f6b;    /* the panel where glass is missing or unwanted */
+  --bar-veil:     rgb(18 29 69 / 0.9);   /* page text passes under the top bar */
+
+  --glow-peak:    0.62;
+  --spot:         14%;        /* pointer light on a panel's surface, in its hue */
+  --light-line:   rgb(107 149 255 / 0.35);   /* drafting grid under the pointer */
+  --light-fill:   rgb(107 149 255 / 0.05);
+  --light-over:   0.3;        /* what is left of it while the pointer is on a panel */
+
+  --ease:         cubic-bezier(0.2, 0.7, 0.2, 1);
 }

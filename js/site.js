@@ -61,6 +61,18 @@
       el.dataset.await = "";
       arrivals.observe(el);
     });
+
+    /* On a phone the drawing starts below the window; it assembles once it can
+     * be seen. */
+    var box = figure.getBoundingClientRect();
+    if (box.top + box.height * 0.3 > window.innerHeight) {
+      figure.dataset.wait = "";
+      new IntersectionObserver(function (entries, seen) {
+        if (!entries[0].isIntersecting) return;
+        delete figure.dataset.wait;
+        seen.disconnect();
+      }, { threshold: 0.3 }).observe(figure);
+    }
   }
 
   /* ---- The hero figures count up once ------------------------------------- */
@@ -81,10 +93,11 @@
       return { dd: dd, text: text, shown: shown, before: parts[1], from: places ? Math.floor(end) : 0, end: end,
                after: parts[3], places: places };
     });
-    var began = null;
+    var began = null, printing = false;
+    window.addEventListener("beforeprint", function () { printing = true; step(began); }, { once: true });
     function step(now) {
       if (began === null) began = now;
-      var t = Math.min(1, (now - began) / 1100);
+      var t = printing ? 1 : Math.min(1, (now - began) / 1100);
       var eased = 1 - Math.pow(1 - t, 4);
       runs.forEach(function (run) {
         run.shown.textContent = run.before + (run.from + (run.end - run.from) * eased).toFixed(run.places) + run.after;
@@ -128,6 +141,9 @@
     return box;
   }
 
+  /* Where the bar's links scroll to for one of them to be in clear view. */
+  function inNav(link) { return link.offsetLeft - nav.offsetLeft - nav.clientWidth / 3; }
+
   /* The section that has passed the upper third of the window; at the end of the
    * page the last one, which can be too short to get there. */
   function mark() {
@@ -138,8 +154,7 @@
     if (current) current.removeAttribute("aria-current");
     if (next) {
       next.setAttribute("aria-current", "true");
-      /* On a phone the links scroll sideways. */
-      nav.scrollTo({ left: next.offsetLeft - nav.offsetLeft - nav.clientWidth / 3, behavior: still.matches ? "auto" : "smooth" });
+      nav.scrollTo({ left: inNav(next), behavior: still.matches ? "auto" : "smooth" });
     }
     current = next;
   }
@@ -229,15 +244,15 @@
 
   function tick(now) {
     frame = 0;
-    var scrolled = window.scrollY;
+    var scrolled = window.scrollY, aside = window.scrollX;
     mark();
     top.classList.toggle("top--pill", scrolled > 30);
     if (still.matches) return;
 
     if (pointer) {
       magnets.forEach(place);   /* all reads before the first write */
-      lightPanels(pointer.x + window.scrollX, pointer.y + scrolled);
-      pullButtons(pointer.x + window.scrollX, pointer.y + scrolled);
+      lightPanels(pointer.x + aside, pointer.y + scrolled);
+      pullButtons(pointer.x + aside, pointer.y + scrolled);
     }
     var drawn = scrolled < window.innerHeight * 1.5;
     if (drawn) drawing.style.setProperty("--apart", clamp(scrolled / 360, 0, 1));
@@ -259,8 +274,12 @@
   }
   function queue() { if (!frame) frame = requestAnimationFrame(tick); }
 
-  /* By keyboard on a phone's width, a link would take focus off the bar's edge. */
-  nav.addEventListener("focusin", function (event) { event.target.scrollIntoView({ block: "nearest", inline: "center" }); });
+  /* On a phone's width the links scroll sideways, and one that takes focus by
+   * keyboard can be past the bar's edge. A press must not move them: the link
+   * would slide away before the release. */
+  nav.addEventListener("focusin", function (event) {
+    if (event.target.matches(":focus-visible")) nav.scrollLeft = inNav(event.target);
+  });
   document.addEventListener("pointermove", point, { passive: true });
   document.documentElement.addEventListener("pointerleave", rest);
   window.addEventListener("scroll", function () {
@@ -269,7 +288,25 @@
     queue();
   }, { passive: true });
   window.addEventListener("resize", function () { places.clear(); queue(); });
-  document.addEventListener("toggle", function () { places.clear(); }, true);
+  /* An open card makes its row tall. The closed ones beside it leave the row's
+   * shared lines for as long, so they do not stretch; the label that was clicked
+   * stays where it is. */
+  var ships = all(".slot--ship:not(.slot--wide) > .ship");
+  var isOpen = function (ship) { return ship.querySelector(".more").open; };
+  var clicked = null;        /* where the label was before the card changed */
+  document.addEventListener("click", function (event) {
+    if (event.target.closest(".more summary")) clicked = event.target.closest(".more").getBoundingClientRect().top;
+  });
+  document.addEventListener("toggle", function (event) {
+    var rows = ships.map(function (ship) { return ship.parentElement.offsetTop; });
+    ships.forEach(function (ship, i) {
+      var beside = !isOpen(ship) && ships.some(function (other, j) { return rows[i] === rows[j] && isOpen(other); });
+      ship.toggleAttribute("data-beside", beside);
+    });
+    if (clicked !== null) window.scrollBy({ top: event.target.getBoundingClientRect().top - clicked, behavior: "instant" });
+    clicked = null;
+    places.clear();
+  }, true);
   still.addEventListener("change", function () {
     rest();
     ["--apart", "--ex", "--ey"].forEach(function (name) { drawing.style.removeProperty(name); });

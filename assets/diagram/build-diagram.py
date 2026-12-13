@@ -300,7 +300,7 @@ def release():
     g.text(230, 108, "promote")
     g.text(254, 150, "patch")
     g.text(224, 22, "rollback", "", "middle")
-    g.text(348, 44, "16 services", "vg-label--hue", "end")
+    g.text(348, 32, "16 services", "vg-label--hue", "end")
     return g.svg()
 
 

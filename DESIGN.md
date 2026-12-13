@@ -116,8 +116,9 @@ and a panel's colour light on the slot around it.
 
 - **Order**: Hero, Expertise, Selected work, How I work, Experience, Toolset,
   Credentials, Contact: the offer, the proof, the method, then the record.
-- **Top bar**: seven section links and a line that shows how far the page is
-  read. Under 48 rem the links scroll sideways. The right edge
+- **Top bar**: seven section links, the current one marked, and a line that shows
+  how far the page is read. Under 48 rem the links scroll sideways, and the bar
+  brings the current one into view. The right edge
   fades so a clipped link reads as more to scroll rather than as broken, the
   links run to the screen edge with room to scroll clear of the fade, and where
   scroll timelines exist the left edge fades in once they have moved.
@@ -187,7 +188,8 @@ Interaction: pointing at, focusing, or tapping a legend key dims every other
 layer; clicking pins it (`aria-pressed`). With no script the legend is a plain
 key, its hint stays hidden, and the drawing shows every layer. An inline script in
 the head marks the page as scripted before first paint; when that happened later,
-the captions collapsed on screen and the page jumped.
+the captions collapsed on screen and the page jumped. It takes the mark away again
+if `js/site.js` does not load or stops, and the page is then the scriptless one.
 
 Labels inside the SVG are `aria-hidden`; the SVG has a `<title>` and `<desc>`,
 and the legend carries the same facts as text. Under 34 rem the labels hide and
@@ -275,8 +277,11 @@ Rules:
   for a moment, would say something untrue.
 - **Motion nobody sees is a fault.** A block arrives when it is on screen itself, not
   when its section starts, and the hero holds still while its layers part. The hold
-  is for a window that shows the whole hero at once, two columns and 46rem high.
-- A panel that is open is being read and does not lean.
+  is for a window that shows the whole hero at once, two columns and 47.5rem high.
+  On a phone the drawing starts below the window, and the stack assembles when it is
+  reached.
+- A panel that is open is being read and does not lean, and the closed cards beside
+  it keep their own height.
 
 ## Contrast
 
@@ -298,20 +303,56 @@ computed from the tokens:
 | on-night-2 / glass-solid | 8.06 | | |
 
 Glass has no single background, so it is measured instead: the page is drawn
-without its glyphs, the pointer is put where its light is strongest, and the
-brightest pixel under each line of text is the background.
+without its glyphs at 1440, 768 and 375 px, the pointer is put in five places on
+and beside each item, and the worst pixel behind each line of text counts. The
+top bar is read at about 100 scroll positions.
 
-@@PIXELS@@
+| Measured on the page | Lowest | Text |
+| --- | --- | --- |
+| Number tiles | 4.97 | secondary |
+| Area cards | 6.89 | main |
+| Work panels, closed | 5.18 | secondary |
+| Work panels, details open | 5.02 | secondary |
+| Quiet buttons | 7.61 | main |
+| Layer keys | 6.94 | main |
+| Hero text, section heads, layer caption | 4.69 | secondary |
+| How I work, Credentials, Contact, footer | 4.83 | secondary |
+| Experience | 4.97 | secondary |
+| Toolset | 6.70 | main |
+| Top bar, at the top of the page | 7.83 | secondary |
+| Top bar, over the moving page | 9.04 | secondary |
+| Labels of the hero drawing | 5.65 | hue on its night outline |
+| Labels of the story drawings | 5.34 | hue on its night outline |
 
-Focus ring, where 3:1 is needed: amber is 9.49:1 on night, 7.28:1 on a fallback
-panel and 3.47:1 on the brightest spot of a glass panel.
+The focus ring needs 3:1. Amber is 5.07:1 at its lowest on glass and 3.90:1 at its
+lowest on the open page.
 
 Text contrast wins over a setting. Raise tint, colour light or the pointer light
 only with these readings taken again.
 
 ## Verification
 
-@@VERIF@@
+Checked in December 2026 with Playwright's Chromium, Firefox and WebKit at 320, 360,
+375, 414, 768, 1024, 1440 and 1920 px:
+
+- **Layout**: no element outside the viewport, no wrapped link, button or summary
+  label (`Range.getClientRects()` over text nodes), no hidden text after a full
+  scroll, clean console.
+- **Fallbacks**: complete with script off, with the script file missing or
+  stopping, with reduced motion, with reduced transparency, without
+  `backdrop-filter`, without scroll timelines, in forced colours and in print.
+  From `file://` it draws the same boxes and pixels as when served.
+- **Keyboard**: every link, button, layer key and Read more is reached in order
+  with a visible ring, and nothing takes focus off screen. Focus shows a key's
+  caption; Enter and Space pin its layer or open the disclosure.
+- **Links**: a section link, clicked or tapped, lands with the title clear of the
+  bar. A press must not move the bar's links: one that slides away before the
+  release gets no click.
+- **The hero** fits above the fold at 1440×900 and 1280×800 and in every window in
+  which it holds.
+
+Headless Firefox and WebKit do not paint `backdrop-filter`, so check the look of the
+glass in a real window of each. WebKit's tab order is not checked.
 
 `html` and `body` clip horizontal overflow, so `scrollWidth` can no longer
 reveal it: check each element's box against the viewport instead.

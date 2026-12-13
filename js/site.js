@@ -45,7 +45,8 @@
   /* ---- Each block arrives once --------------------------------------------- */
   /* Only a block that starts below the window waits, so nothing that is already
    * on screen disappears first. Blocks that come into view together, such as a
-   * row of cards, follow one another. */
+   * row of cards, follow one another. The wide upper margin counts what a jump
+   * passed over as seen, so it is there on the way back. */
   if (!still.matches && "IntersectionObserver" in window) {
     var arrivals = new IntersectionObserver(function (entries) {
       entries.filter(function (entry) { return entry.isIntersecting; }).forEach(function (entry, i) {
@@ -54,7 +55,7 @@
         delete entry.target.dataset.await;
         entry.target.dataset.arrive = "";
       });
-    }, { rootMargin: "0px 0px -12% 0px" });
+    }, { rootMargin: "100000px 0px -12% 0px" });
     all(".rise").filter(function (el) {
       return el.getBoundingClientRect().top >= window.innerHeight;
     }).forEach(function (el) {

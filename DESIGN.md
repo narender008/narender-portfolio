@@ -277,7 +277,7 @@ Rules:
   for a moment, would say something untrue.
 - **Motion nobody sees is a fault.** A block arrives when it is on screen itself, not
   when its section starts, and the hero holds still while its layers part. The hold
-  is for a window that shows the whole hero at once, two columns and 47.5rem high.
+  is for a window that shows the whole hero at once, 62rem wide and 48rem high.
   On a phone the drawing starts below the window, and the stack assembles when it is
   reached.
 - A panel that is open is being read and does not lean, and the closed cards beside

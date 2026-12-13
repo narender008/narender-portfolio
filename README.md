@@ -3,8 +3,8 @@
 A single-page portfolio site for Narender Kumar, Principal Platform & Reliability
 Engineer (SRE / DevOps / cloud infrastructure).
 
-Plain HTML and CSS with ~30 lines of vanilla JavaScript. No framework, no build
-step, no `npm install`, no runtime CDN calls. Open `index.html` and it works.
+Plain HTML and CSS with one small file of vanilla JavaScript. No framework, no
+build step, no `npm install`, no runtime CDN calls. Open `index.html` and it works.
 
 ---
 
@@ -21,9 +21,8 @@ The LinkedIn URL is real (`linkedin.com/in/narendra096`) and appears in both the
 hero buttons and the Contact section.
 
 Nothing else is a placeholder. Every name, date, employer, metric, certification,
-and contact detail on the page came from the résumé and a follow-up interview.
-One figure is worth a second look before publishing — see `DESIGN.md`
-§ Traceability note.
+and contact detail on the page came from the résumé, interviews with the owner and
+the owner's own answers.
 
 **No GitHub link is included.** None was supplied, and one more `CHANGEME` was not
 worth it. To add one, copy an `<li>` in `.contact__rows` in the Contact section.
@@ -56,7 +55,8 @@ css/
   site.css                  page styles (references tokens only, never literals)
   resume.css                print styles for resume.html (same rule)
 js/
-  site.js                   one interaction: the hero drawing's layer legend
+  site.js                   the drawing's legend, the top bar's pill, arrivals,
+                            the count, and what answers the pointer
 assets/
   Narender-Kumar-Resume.pdf printed from resume.html, see § Résumé
   favicon.svg               browser tab icon
@@ -71,12 +71,21 @@ DESIGN.md                   design system, reasoning, contrast and checks
 ## Editing the content
 
 All copy lives in `index.html` as plain markup — no templating. The sections in
-DOM order are hero (headline figures, the drawing and its legend), the About
-band, `#work` (Selected work), `#practice` (How I work), `#toolset`,
-`#experience`, `#credentials`, `#contact`, footer. Longer text sits in native
+DOM order are hero (headline figures, the drawing and its legend), `#expertise`
+(What I do), `#work` (Selected work), `#practice` (How I work), `#experience`,
+`#toolset`, `#credentials`, `#contact`, footer. Longer text sits in native
 `<details class="more">` "Read more" blocks, so it needs no script.
 
-Four things to keep in mind:
+Two things go stale with time:
+
+- **The Experience bar.** `--m` on the last segment is the number of months in the
+  current role: 19 is May 2025 to December 2026. Add one for each month since,
+  then move the year ticks (`.span__years` in `css/site.css`) to match the new
+  total of all five segments.
+- **"11 years".** It counts from December 2015. Change it on the page (the title,
+  the link preview, the hero, the Experience heading) and in `resume.html`.
+
+Six things to keep in mind:
 
 - **Colours and fonts go through tokens.** Set them in `css/tokens.css`; never
   write a hex value or a font name into `css/site.css`. Contrast was verified
@@ -85,6 +94,11 @@ Four things to keep in mind:
 - **Layer hues mean layers.** `data-layer="base|del|obs|sec|cost"` colours an
   element by the platform layer it belongs to; leave it off anything that is not
   about a layer. See `DESIGN.md`.
+- **Glass goes on six things only**, and nothing above a glass element may carry
+  `opacity`, `filter`, `mask` or `will-change`. See `DESIGN.md` § Glass and light.
+- **The look has settings.** Blur, tint, tilt, colour light and the amount of
+  motion are tokens at the end of `css/tokens.css`. More tint, more light or less
+  dimming needs the contrast check again.
 - **The drawings are generated.** Everything between `<!-- diagram:begin -->` and
   `<!-- diagram:end -->` (the hero) and between each `<!-- vg:NAME:begin -->` and
   `<!-- vg:NAME:end -->` (the nine story drawings in Selected work) is written by
@@ -184,13 +198,13 @@ PY
 
 ## Regenerating the social image
 
-`assets/og-cover.png` is a 1200×630 capture of the hero with the top bar, intro,
+`assets/og-cover.png` is a 1200×630 capture of the hero with the top bar, promise,
 buttons, figures and legend hidden. After changing the hero, open the page at a
 1200×630 viewport, run this in the console, and screenshot the viewport:
 
 ```js
 document.head.append(Object.assign(document.createElement("style"), { textContent:
-  ".top,.legend,.hero__lede,.hero__actions,.figures{display:none!important}" +
+  ".top,.legend,.hero__lede,.hero__where,.actions,.tiles{display:none!important}" +
   ".hero{height:630px;padding-block:0!important}*{animation:none!important}" }));
 ```
 
@@ -204,11 +218,12 @@ rsvg-convert -w 180 -h 180 assets/favicon.svg -o assets/apple-touch-icon.png
 
 Semantic landmarks, `h1 → h2 → h3 → h4` with no skipped levels, a skip link,
 visible `:focus-visible` rings on every control, `prefers-reduced-motion`
-honoured (the drawing is then static), and WCAG 2.1 AA contrast computed for
-every token pairing. The drawing has a text `<title>`/`<desc>` and its legend
+honoured (the page is then still), solid panels for anyone who asks for reduced
+transparency or more contrast, and WCAG 2.1 AA contrast computed for every token
+pairing and measured on the glass. The drawing has a text `<title>`/`<desc>` and its legend
 captions repeat its facts as text. The page is fully readable and navigable
-with JavaScript disabled; only the layer isolation and the one-slot legend
-caption need it.
+with JavaScript disabled; only the layer isolation, the one-slot legend caption
+and the motion need it.
 
 If you change a colour or add a section, re-check contrast — the method and the
 numbers are in `DESIGN.md`.

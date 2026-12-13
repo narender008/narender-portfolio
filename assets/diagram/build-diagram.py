@@ -6,7 +6,9 @@ Run from the repo root:  python3 assets/diagram/build-diagram.py
 Writes static SVG between <!-- diagram:begin --> and <!-- diagram:end -->.
 The page never runs this; it is the editable source for coordinates that are
 miserable to change by hand. Styling lives in css/site.css (.pl-*, .node--*,
-.sync, .signal, .dg-label ...); layer isolation keys off the l-* classes.
+.sync, .signal, .dg-label ...); layer isolation keys off the l-* classes, and
+the part--* classes say which plate a group travels with when the page scrolls
+or the pointer moves the drawing.
 
 Iso projection: plan (x, y) at height z -> screen (OX + (x-y)*C, OY + (x+y)*S - z).
 """
@@ -47,13 +49,16 @@ out = []
 w = out.append
 
 # ---- Cloud: AWS base plate, split into availability zones -----------------
-w('<g class="layer l-base" style="--i:0">')
+w('<g class="layer l-base part part--aws" style="--i:0">')
 w(plate(170, 0, 14, "pl-base"))
 w(iso_group(0))
 for x in (-57, 57):
     w(f'<line class="az" x1="{x}" y1="-170" x2="{x}" y2="170"/>')
 w('</g>')
-# projection guides from cluster corners down to the base plane
+w('</g>')
+# projection guides from cluster corners down to the base plane; their own group,
+# because they stretch to keep both ends attached when the plates move apart
+w('<g class="layer l-base part part--guides" style="--i:0">')
 for cx, cy in ((-130, 130), (130, -130), (130, 130)):
     (a, b), (c, d) = P(cx, cy, 130), P(cx, cy, 0)
     w(f'<line class="guide" x1="{a:.1f}" y1="{b + 10:.1f}" x2="{c:.1f}" y2="{d:.1f}"/>')
@@ -61,25 +66,25 @@ w('</g>')
 
 # ---- Data: the managed Aurora layer on the base plate (sized by measurement,
 # so it lights up under Cost too) ------------------------------------------
-w('<g class="layer l-base l-cost" style="--i:1">')
+w('<g class="layer l-base l-cost part part--aws" style="--i:1">')
 for x, y in ((40, 150), (100, 150), (150, 100), (150, 40)):
     X, Y = P(x, y, 0)
     w(f'<use class="db" href="#db" x="{X:.1f}" y="{Y:.1f}"/>')
 w('</g>')
 
 # ---- Security perimeter around the cluster plane (drawn under it) ---------
-w('<g class="layer l-sec" style="--i:3">')
+w('<g class="layer l-sec part part--k8s" style="--i:3">')
 w(f'<polygon class="perimeter" points="{fmt(rhombus(152, 124))}"/>')
 w('</g>')
 
 # ---- Kubernetes: cluster plate -------------------------------------------
-w('<g class="layer l-base" style="--i:2">')
+w('<g class="layer l-base part part--k8s" style="--i:2">')
 w(plate(130, 130, 10, "pl-k8s"))
 w('</g>')
 
 # ---- Delivery: Git -> ArgoCD sync onto the cluster plane -------------------
 gx, gy = -300, 40
-w('<g class="layer l-del" style="--i:9">')
+w('<g class="layer l-del part part--git" style="--i:9">')
 w(f'<path class="sync" d="M{P(gx + 22, gy, 130)[0]:.1f},{P(gx + 22, gy, 130)[1]:.1f} '
   f'L{P(-146, gy, 130)[0]:.1f},{P(-146, gy, 130)[1]:.1f}"/>')
 w(f'<polygon class="sync-head" points="{fmt([P(-126, gy, 130), P(-146, gy - 10, 130), P(-146, gy + 10, 130)])}"/>')
@@ -89,7 +94,7 @@ w('</g>')
 coords = [-95, -57, -19, 19, 57, 95]
 nodes = [(x, y) for x in coords for y in coords if x + y > -150]
 nodes.sort(key=lambda p: (p[0] + p[1], p[0]))
-w('<g class="nodes">')
+w('<g class="nodes part part--nodes">')
 for i, (x, y) in enumerate(nodes):
     X, Y = P(x, y, 130)
     ondemand = y >= 57 and x >= -19
@@ -98,10 +103,13 @@ for i, (x, y) in enumerate(nodes):
 w('</g>')
 
 # ---- Observability: eBPF signals rising to a floating telemetry plate ------
-w('<g class="layer l-obs" style="--i:10">')
+# The signals are their own group for the same reason as the guides.
+w('<g class="layer l-obs part part--signals" style="--i:10">')
 for x, y in ((-19, -57), (19, -19), (-57, 19), (57, -57), (19, 57)):
     (a, b), (c, d) = P(x, y, 130 + 18), P(x, y, 300)
     w(f'<line class="signal" x1="{a:.1f}" y1="{b:.1f}" x2="{c:.1f}" y2="{d:.1f}"/>')
+w('</g>')
+w('<g class="layer l-obs part part--obs" style="--i:10">')
 w(plate(85, 300, 8, "pl-obs"))
 w(iso_group(300))
 # metrics: a sparkline
@@ -116,7 +124,7 @@ w('</g>')
 w('</g>')
 
 # ---- Git repository block (on top of the sync path) -----------------------
-w('<g class="layer l-del" style="--i:9">')
+w('<g class="layer l-del part part--git" style="--i:9">')
 top = [P(gx - 22, gy - 22, 170), P(gx + 22, gy - 22, 170), P(gx + 22, gy + 22, 170), P(gx - 22, gy + 22, 170)]
 l, f, r = top[3], top[2], top[1]
 side = [l, f, r, (r[0], r[1] + 40), (f[0], f[1] + 40), (l[0], l[1] + 40)]
@@ -131,7 +139,7 @@ w('</g>')
 
 # ---- Security shield at the front corner of the perimeter -----------------
 sx, sy = P(152, 152, 124)
-w('<g class="layer l-sec" style="--i:4">')
+w('<g class="layer l-sec part part--k8s" style="--i:4">')
 w(f'<path class="shield" transform="translate({sx:.1f} {sy + 4:.1f})" '
   'd="M0,-15 L12,-10 L12,0 C12,8 6,13 0,16 C-6,13 -12,8 -12,0 L-12,-10 Z"/>')
 w(f'<path class="shield-tick" transform="translate({sx:.1f} {sy + 4:.1f})" d="M-5,0 L-1,4 L6,-4"/>')
@@ -142,26 +150,30 @@ def label(x, y, text, cls, anchor="start"):
     w(f'<text class="dg-label {cls}" x="{x:.0f}" y="{y:.0f}" text-anchor="{anchor}">{text}</text>')
 
 
-bx, by = P(-170, 170, 0)
-w('<g class="layer l-base" style="--i:11" aria-hidden="true">')
+def labels(layer, part):
+    """Open a label group that travels with its plate."""
+    w(f'<g class="layer l-{layer} part part--{part}" style="--i:11" aria-hidden="true">')
+
+
+labels("base", "aws")
 label(40, 468, "AWS, multi-AZ", "lb-base")
-kx, ky = P(130, -130, 130)
-label(640, 320, "EKS clusters", "lb-base")
 label(560, 548, "Aurora data layer", "lb-base")
 w('</g>')
+labels("base", "k8s")
+label(640, 320, "EKS clusters", "lb-base")
+w('</g>')
 ox_, oy_ = P(85, -85, 300)
-w('<g class="layer l-obs" style="--i:11" aria-hidden="true">')
+labels("obs", "obs")
 label(ox_ + 8, oy_ + 6, "~2 TB/day telemetry", "lb-obs")
 w('</g>')
 gxs, gys = P(gx - 22, gy + 22, 170)
-w('<g class="layer l-del" style="--i:11" aria-hidden="true">')
+labels("del", "git")
 label(gxs + 30, gys - 58, "Git to ArgoCD", "lb-del", "middle")
 w('</g>')
-w('<g class="layer l-sec" style="--i:11" aria-hidden="true">')
+labels("sec", "k8s")
 label(sx + 22, sy + 10, "WAF, OIDC, Falco", "lb-sec")
 w('</g>')
-cx_, cy_ = P(95, 95, 130)
-w('<g class="layer l-cost" style="--i:11" aria-hidden="true">')
+labels("cost", "nodes")
 w('<text class="dg-label lb-cost" x="162" y="318" text-anchor="end">Spot and on-demand<tspan x="162" dy="19">node pools</tspan></text>')
 w('</g>')
 
@@ -288,7 +300,7 @@ def release():
     g.text(230, 108, "promote")
     g.text(254, 150, "patch")
     g.text(224, 22, "rollback", "", "middle")
-    g.text(348, 44, "16 services", "vg-label--hue", "end")
+    g.text(348, 32, "16 services", "vg-label--hue", "end")
     return g.svg()
 
 
@@ -461,8 +473,8 @@ def telemetry():
 
 
 def docs():
-    """The whole-platform item: architecture diagrams (the production request
-    path, CloudFront to Traefik) and delivery pages with a cutover checklist."""
+    """The whole-platform item: architecture diagrams, the production request
+    path among them, and delivery pages with a cutover checklist."""
     g = Scene(176, 116)
     g.plate(-40, -130, 60, -40, 26, 3)                        # delivery page
     g.on_z(26)
@@ -482,8 +494,7 @@ def docs():
     for a, b in zip(xs, xs[1:]):
         g.path([(a + 9, 20, 7), (b - 9, 20, 7)], "vg-flow")
     g.text(16, 30, "delivery pages", "vg-label--mute")
-    g.text(348, 176, "CloudFront to", "", "end")
-    g.text(348, 194, "Traefik ingress", "", "end")
+    g.text(348, 194, "request path", "", "end")
     g.text(16, 194, "architecture diagrams", "vg-label--hue")
     return g.svg()
 

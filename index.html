@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>Narender Kumar — Principal Platform &amp; Reliability Engineer</title>
+<title>Narender Kumar — Principal Platform &amp; Reliability Engineer, 11 years</title>
 <meta name="description" content="Narender Kumar — Principal Platform &amp; Reliability Engineer, Bengaluru. AWS EKS at ~200 nodes and ~2 TB/day of telemetry: 99.99% availability, ~80% lower cloud spend.">
 <meta name="author" content="Narender Kumar">
 <meta name="theme-color" content="#121d45">
 
 <!-- Open Graph / Twitter. Replace CHANGEME.example.com with the real host. -->
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Narender Kumar — Principal Platform &amp; Reliability Engineer">
-<meta property="og:description" content="Ten-plus years across SRE, DevOps, cloud infrastructure, and observability. AWS EKS at ~200 nodes and ~2 TB/day of telemetry, owned end to end.">
+<meta property="og:title" content="Narender Kumar — Principal Platform &amp; Reliability Engineer, 11 years">
+<meta property="og:description" content="11 years across SRE, DevOps, cloud infrastructure and observability. AWS EKS at ~200 nodes and ~2 TB/day of telemetry, owned end to end.">
 <meta property="og:url" content="https://CHANGEME.example.com/">
 <meta property="og:image" content="https://CHANGEME.example.com/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -29,22 +29,31 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
+<!-- Set before first paint, so the legend's captions do not collapse on screen. Taken
+     away if js/site.js does not load or stops, so nothing waits for a script that is gone.
+     The fonts are asked for here, or the first paint uses a system face and the page shifts. -->
+<script>document.documentElement.classList.add("js");document.fonts.load("1em 'Mona Sans'");document.fonts.load("1em 'Hubot Sans'");addEventListener("error",function(){document.documentElement.classList.remove("js")},true);</script>
 </head>
 
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
+<!-- The drafting plane behind the whole page, and the light the pointer casts on it. -->
+<div class="plane" aria-hidden="true"><div class="light"><div class="light__lines"></div></div></div>
+
 <header class="top">
-  <div class="top__inner">
-    <a class="top__home" href="#main" aria-label="Narender Kumar, back to top">NK</a>
+  <div class="top__bar glass">
+    <a class="top__home" href="#main" aria-label="NK, Narender Kumar, back to top">NK</a>
     <nav class="top__nav" aria-label="Sections">
+      <a href="#expertise">Expertise</a>
       <a href="#work">Work</a>
       <a href="#practice">Practice</a>
-      <a href="#toolset">Toolset</a>
       <a href="#experience">Experience</a>
+      <a href="#toolset">Toolset</a>
       <a href="#credentials">Credentials</a>
       <a href="#contact">Contact</a>
     </nav>
+    <span class="top__progress" aria-hidden="true"></span>
   </div>
 </header>
 
@@ -53,62 +62,66 @@
   <!-- Hero. The platform, drawn as the stack it is: AWS at the base, the EKS
        cluster on it, delivery arriving from Git, telemetry rising off the nodes,
        a perimeter around it, and the node pools that carry the cost story. -->
-  <section class="hero night" aria-labelledby="hero-name">
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="hero__stage">
     <div class="hero__text">
       <h1 id="hero-name">
         <span class="hero__name">Narender Kumar</span>
         <span class="hero__role">Principal Platform &amp; Reliability Engineer</span>
       </h1>
-      <p class="hero__where">SRE and DevOps, Bengaluru, India</p>
-      <p class="hero__lede">I design, deploy, and own cloud-native platforms end to end on AWS and Kubernetes.</p>
-      <div class="hero__actions">
-        <a class="btn btn--solid" href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Download résumé</a>
-        <a class="btn btn--line" href="mailto:narendra096@outlook.com">narendra096@outlook.com</a>
-        <a class="btn btn--line" href="https://www.linkedin.com/in/narendra096/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+      <p class="hero__lede">I build cloud platforms that <strong>stay up</strong>, <strong>stay secure</strong> and <strong>cost less</strong>.</p>
+      <p class="hero__where"><strong>11 years</strong> across SRE, DevOps, cloud infrastructure and observability. AWS and Kubernetes. Bengaluru, India.</p>
+      <div class="actions">
+        <a class="btn btn--solid magnet" href="mailto:narendra096@outlook.com">Start a conversation</a>
+        <a class="btn btn--quiet glass" href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Résumé</a>
+        <a class="btn btn--quiet glass" href="https://www.linkedin.com/in/narendra096/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
       <!-- The headline figures, each keyed to its layer. -->
-      <dl class="figures">
-        <div class="metric" data-layer="base"><dt>production availability</dt><dd>99.99%</dd></div>
-        <div class="metric" data-layer="cost"><dt>lower AWS cloud spend</dt><dd>~80%</dd></div>
-        <div class="metric" data-layer="base"><dt>nodes under management, across the EKS cluster estate</dt><dd>~200</dd></div>
-        <div class="metric" data-layer="obs"><dt>of logs, metrics and traces ingested per day</dt><dd>~2&nbsp;TB</dd></div>
+      <dl class="tiles lit">
+        <div class="tile glass panel" data-layer="base"><dt>production availability</dt><dd>99.99%</dd></div>
+        <div class="tile glass panel" data-layer="cost"><dt>lower AWS cloud spend</dt><dd>~80%</dd></div>
+        <div class="tile glass panel" data-layer="base"><dt>nodes across the EKS cluster estate</dt><dd>~200</dd></div>
+        <div class="tile glass panel" data-layer="obs"><dt>of telemetry ingested per day</dt><dd>~2&nbsp;TB</dd></div>
       </dl>
     </div>
 
-    <figure class="stack" id="stack">
-      <div class="stack__art">
-        <svg class="stack__svg" viewBox="0 0 740 600" role="img" aria-labelledby="stack-title stack-desc">
-          <title id="stack-title">The platform I run, drawn as layers</title>
-          <desc id="stack-desc">An exploded isometric drawing. At the base, an AWS plate split into availability zones, carrying the Aurora data layer. Above it, the EKS cluster with its nodes, split into Spot and on-demand pools. Delivery arrives from a Git repository through ArgoCD. Telemetry rises from the nodes to an observability plate carrying metrics, logs and traces. A security perimeter surrounds the cluster.</desc>
+    <div class="hero__art">
+      <figure class="stack" id="stack">
+        <div class="stack__art">
+          <svg class="stack__svg" viewBox="0 0 740 600" role="img" aria-labelledby="stack-title stack-desc">
+            <title id="stack-title">The platform I run, drawn as layers</title>
+            <desc id="stack-desc">An exploded isometric drawing. At the base, an AWS plate split into availability zones, carrying the Aurora data layer. Above it, the EKS cluster with its nodes, split into Spot and on-demand pools. Delivery arrives from a Git repository through ArgoCD. Telemetry rises from the nodes to an observability plate carrying metrics, logs and traces. A security perimeter surrounds the cluster.</desc>
 <!-- diagram:begin -->
 <defs><symbol id="cube" overflow="visible"><polygon class="cube-l" points="-19.1,-18 0,-7 0,11 -19.1,0"/><polygon class="cube-r" points="0,-7 19.1,-18 19.1,0 0,11"/><polygon class="cube-t" points="0,-29 19.1,-18 0,-7 -19.1,-18"/></symbol><symbol id="db" overflow="visible"><path class="db-s" d="M-16,-26 V0 A16 9.2 0 0 0 16,0 V-26 Z"/><path class="db-b" d="M-16,-13 A16 9.2 0 0 0 16,-13"/><ellipse class="db-t" cx="0" cy="-26" rx="16" ry="9.2"/></symbol></defs>
-<g class="layer l-base" style="--i:0">
+<g class="layer l-base part part--aws" style="--i:0">
 <polygon class="pl-base-side" points="105.6,400.0 400.0,570.0 694.4,400.0 694.4,414.0 400.0,584.0 105.6,414.0"/><polygon class="pl-base-top" points="400.0,230.0 694.4,400.0 400.0,570.0 105.6,400.0"/>
 <g transform="matrix(0.866 0.5 -0.866 0.5 400 400)">
 <line class="az" x1="-57" y1="-170" x2="-57" y2="170"/>
 <line class="az" x1="57" y1="-170" x2="57" y2="170"/>
 </g>
+</g>
+<g class="layer l-base part part--guides" style="--i:0">
 <line class="guide" x1="174.8" y1="280.0" x2="174.8" y2="400.0"/>
 <line class="guide" x1="625.2" y1="280.0" x2="625.2" y2="400.0"/>
 <line class="guide" x1="400.0" y1="410.0" x2="400.0" y2="530.0"/>
 </g>
-<g class="layer l-base l-cost" style="--i:1">
+<g class="layer l-base l-cost part part--aws" style="--i:1">
 <use class="db" href="#db" x="304.7" y="495.0"/>
 <use class="db" href="#db" x="356.7" y="525.0"/>
 <use class="db" href="#db" x="443.3" y="525.0"/>
 <use class="db" href="#db" x="495.3" y="495.0"/>
 </g>
-<g class="layer l-sec" style="--i:3">
+<g class="layer l-sec part part--k8s" style="--i:3">
 <polygon class="perimeter" points="400.0,124.0 663.3,276.0 400.0,428.0 136.7,276.0"/>
 </g>
-<g class="layer l-base" style="--i:2">
+<g class="layer l-base part part--k8s" style="--i:2">
 <polygon class="pl-k8s-side" points="174.8,270.0 400.0,400.0 625.2,270.0 625.2,280.0 400.0,410.0 174.8,280.0"/><polygon class="pl-k8s-top" points="400.0,140.0 625.2,270.0 400.0,400.0 174.8,270.0"/>
 </g>
-<g class="layer l-del" style="--i:9">
+<g class="layer l-del part part--git" style="--i:9">
 <path class="sync" d="M124.6,151.0 L238.9,217.0"/>
 <polygon class="sync-head" points="256.2,227.0 247.6,212.0 230.3,222.0"/>
 </g>
-<g class="nodes">
+<g class="nodes part part--nodes">
 <use class="layer l-base l-cost node node--spot" href="#cube" x="334.2" y="213.0" style="--i:3.00"/>
 <use class="layer l-base l-cost node node--spot" href="#cube" x="400.0" y="213.0" style="--i:3.18"/>
 <use class="layer l-base l-cost node node--spot" href="#cube" x="465.8" y="213.0" style="--i:3.36"/>
@@ -143,12 +156,14 @@
 <use class="layer l-base node node--od" href="#cube" x="432.9" y="346.0" style="--i:8.58"/>
 <use class="layer l-base node node--od" href="#cube" x="400.0" y="365.0" style="--i:8.76"/>
 </g>
-<g class="layer l-obs" style="--i:10">
+<g class="layer l-obs part part--signals" style="--i:10">
 <line class="signal" x1="432.9" y1="214.0" x2="432.9" y2="62.0"/>
 <line class="signal" x1="432.9" y1="252.0" x2="432.9" y2="100.0"/>
 <line class="signal" x1="334.2" y1="233.0" x2="334.2" y2="81.0"/>
 <line class="signal" x1="498.7" y1="252.0" x2="498.7" y2="100.0"/>
 <line class="signal" x1="367.1" y1="290.0" x2="367.1" y2="138.0"/>
+</g>
+<g class="layer l-obs part part--obs" style="--i:10">
 <polygon class="pl-obs-side" points="252.8,100.0 400.0,185.0 547.2,100.0 547.2,108.0 400.0,193.0 252.8,108.0"/><polygon class="pl-obs-top" points="400.0,15.0 547.2,100.0 400.0,185.0 252.8,100.0"/>
 <g transform="matrix(0.866 0.5 -0.866 0.5 400 100)">
 <polyline class="trace-line" points="-68,-60 -48,-66 -30,-52 -12,-70 8,-58 28,-74 48,-62 68,-68"/>
@@ -163,87 +178,182 @@
 <rect class="trace-span" x="-16" y="63" width="58" height="6" rx="3"/>
 </g>
 </g>
-<g class="layer l-del" style="--i:9">
+<g class="layer l-del part part--git" style="--i:9">
 <polygon class="git-side" points="67.5,100.0 105.6,122.0 143.7,100.0 143.7,140.0 105.6,162.0 67.5,140.0"/><polygon class="git-top" points="105.6,78.0 143.7,100.0 105.6,122.0 67.5,100.0"/>
 <g transform="matrix(0.866 0.5 -0.866 0.5 400 230)">
 <g transform="translate(-300 40)"><path class="git-glyph" d="M-10,-10 L10,-10 M-10,-10 L-10,10 M-10,0 L4,0"/><circle class="git-dot" cx="-10" cy="-10" r="3.2"/><circle class="git-dot" cx="10" cy="-10" r="3.2"/><circle class="git-dot" cx="-10" cy="10" r="3.2"/><circle class="git-dot" cx="4" cy="0" r="3.2"/></g>
 </g>
 </g>
-<g class="layer l-sec" style="--i:4">
+<g class="layer l-sec part part--k8s" style="--i:4">
 <path class="shield" transform="translate(400.0 432.0)" d="M0,-15 L12,-10 L12,0 C12,8 6,13 0,16 C-6,13 -12,8 -12,0 L-12,-10 Z"/>
 <path class="shield-tick" transform="translate(400.0 432.0)" d="M-5,0 L-1,4 L6,-4"/>
 </g>
-<g class="layer l-base" style="--i:11" aria-hidden="true">
+<g class="layer l-base part part--aws" style="--i:11" aria-hidden="true">
 <text class="dg-label lb-base" x="40" y="468" text-anchor="start">AWS, multi-AZ</text>
-<text class="dg-label lb-base" x="640" y="320" text-anchor="start">EKS clusters</text>
 <text class="dg-label lb-base" x="560" y="548" text-anchor="start">Aurora data layer</text>
 </g>
-<g class="layer l-obs" style="--i:11" aria-hidden="true">
+<g class="layer l-base part part--k8s" style="--i:11" aria-hidden="true">
+<text class="dg-label lb-base" x="640" y="320" text-anchor="start">EKS clusters</text>
+</g>
+<g class="layer l-obs part part--obs" style="--i:11" aria-hidden="true">
 <text class="dg-label lb-obs" x="555" y="106" text-anchor="start">~2 TB/day telemetry</text>
 </g>
-<g class="layer l-del" style="--i:11" aria-hidden="true">
+<g class="layer l-del part part--git" style="--i:11" aria-hidden="true">
 <text class="dg-label lb-del" x="97" y="42" text-anchor="middle">Git to ArgoCD</text>
 </g>
-<g class="layer l-sec" style="--i:11" aria-hidden="true">
+<g class="layer l-sec part part--k8s" style="--i:11" aria-hidden="true">
 <text class="dg-label lb-sec" x="422" y="438" text-anchor="start">WAF, OIDC, Falco</text>
 </g>
-<g class="layer l-cost" style="--i:11" aria-hidden="true">
+<g class="layer l-cost part part--nodes" style="--i:11" aria-hidden="true">
 <text class="dg-label lb-cost" x="162" y="318" text-anchor="end">Spot and on-demand<tspan x="162" dy="19">node pools</tspan></text>
 </g>
 <!-- diagram:end -->
-        </svg>
-      </div>
-    </figure>
+          </svg>
+        </div>
+      </figure>
 
-    <!-- One line per key; each key's detail is its caption below. With script
-         the captions share one slot and show for the key in use; without it
-         they read as a plain list. -->
-    <div class="legend">
-      <ul class="legend__list">
-        <li><button class="key" type="button" data-layer="base" aria-controls="stack" aria-pressed="false" aria-describedby="cap-base">Cloud &amp; Kubernetes</button></li>
-        <li><button class="key" type="button" data-layer="del" aria-controls="stack" aria-pressed="false" aria-describedby="cap-del">GitOps delivery</button></li>
-        <li><button class="key" type="button" data-layer="obs" aria-controls="stack" aria-pressed="false" aria-describedby="cap-obs">Observability</button></li>
-        <li><button class="key" type="button" data-layer="sec" aria-controls="stack" aria-pressed="false" aria-describedby="cap-sec">Security</button></li>
-        <li><button class="key" type="button" data-layer="cost" aria-controls="stack" aria-pressed="false" aria-describedby="cap-cost">Cost</button></li>
-      </ul>
-      <div class="legend__caps">
-        <p class="legend__hint" hidden>Point at, focus, or tap a layer to isolate it in the drawing.</p>
-        <p class="cap" id="cap-base" data-layer="base"><strong>Cloud &amp; Kubernetes.</strong> Multiple AWS EKS clusters across multiple environments, running every company application on a managed Aurora data layer. Multi-AZ, 99.99% availability.</p>
-        <p class="cap" id="cap-del" data-layer="del"><strong>GitOps delivery.</strong> A reusable GitHub Actions release workflow that freezes releases at exact commits, merged into all sixteen production service repositories and validated end to end; ArgoCD and Terraform.</p>
-        <p class="cap" id="cap-obs" data-layer="obs"><strong>Observability.</strong> ~2 TB/day of logs, metrics and traces, eBPF-collected with no manual instrumentation.</p>
-        <p class="cap" id="cap-sec" data-layer="sec"><strong>Security.</strong> CloudFront and AWS WAF at the edge, OIDC federation for AWS access, Falco at runtime.</p>
-        <p class="cap" id="cap-cost" data-layer="cost"><strong>Cost.</strong> ~80% lower AWS spend. Spot for tolerant workloads, an on-demand pool for stateful ones, databases sized by measurement.</p>
+      <!-- One line per key; each key's detail is its caption below. With script
+           the captions share one slot and show for the key in use; without it
+           they read as a plain list. -->
+      <div class="legend">
+        <ul class="legend__list">
+          <li><button class="key glass" type="button" data-layer="base" aria-controls="stack" aria-pressed="false" aria-describedby="cap-base">Cloud &amp; Kubernetes</button></li>
+          <li><button class="key glass" type="button" data-layer="del" aria-controls="stack" aria-pressed="false" aria-describedby="cap-del">Delivery</button></li>
+          <li><button class="key glass" type="button" data-layer="obs" aria-controls="stack" aria-pressed="false" aria-describedby="cap-obs">Observability</button></li>
+          <li><button class="key glass" type="button" data-layer="sec" aria-controls="stack" aria-pressed="false" aria-describedby="cap-sec">Security</button></li>
+          <li><button class="key glass" type="button" data-layer="cost" aria-controls="stack" aria-pressed="false" aria-describedby="cap-cost">Cost</button></li>
+        </ul>
+        <div class="legend__caps">
+          <p class="legend__hint">Choose a layer to see it alone in the drawing.</p>
+          <p class="cap" id="cap-base" data-layer="base"><strong>Cloud &amp; Kubernetes.</strong> Multiple AWS EKS clusters across multiple environments, running every company application on a managed Aurora data layer. Multi-AZ, 99.99% availability.</p>
+          <p class="cap" id="cap-del" data-layer="del"><strong>GitOps delivery.</strong> A reusable GitHub Actions release workflow that freezes releases at exact commits, merged into all sixteen production service repositories and validated end to end; ArgoCD and Terraform.</p>
+          <p class="cap" id="cap-obs" data-layer="obs"><strong>Observability.</strong> ~2 TB/day of logs, metrics and traces, eBPF-collected with no manual instrumentation.</p>
+          <p class="cap" id="cap-sec" data-layer="sec"><strong>Security.</strong> CloudFront and AWS WAF at the edge, OIDC federation for AWS access, Falco at runtime.</p>
+          <p class="cap" id="cap-cost" data-layer="cost"><strong>Cost.</strong> ~80% lower AWS spend. Spot for tolerant workloads, an on-demand pool for stateful ones, databases sized by measurement.</p>
+        </div>
       </div>
+    </div>
     </div>
   </section>
 
-  <!-- About. The rest of the introduction, and the figures that describe the
-       practice rather than the platform. -->
-  <section class="about paper paper--alt" aria-labelledby="about-title">
-    <h2 class="visually-hidden" id="about-title">About</h2>
-    <div class="about__text">
-      <p class="about__lead">Ten-plus years across SRE, DevOps, cloud infrastructure, and observability, building in-house and eBPF-based observability, CI/CD, and infrastructure-as-code automation for enterprise-scale environments.</p>
-      <p>The work is reliability, security, cost efficiency, and performance. Day to day that covers the whole path: the release pipeline, the edge (CloudFront and AWS WAF), the Kubernetes estate, and the managed data layer beneath it.</p>
+  <!-- What I do. Seven areas of expertise: the promise, the proof, and a link to
+       the part of the page that carries it. Results first; certificates and
+       tools last. -->
+  <section class="section" id="expertise" aria-labelledby="expertise-title">
+    <div class="section__head rise">
+      <h2 class="section__title" id="expertise-title">What I do</h2>
+      <p class="section__deck">Seven areas of one practice, from SRE and DevOps to cloud security and platform engineering. Each card links to the work behind it.</p>
     </div>
-    <dl class="about__figures">
-      <div class="metric" data-layer="base"><dt>DR and HA architected end to end: automated failover with tested restore runbooks</dt><dd class="metric__word">multi&#8209;AZ</dd></div>
-      <div class="metric" data-layer="del"><dt>internal clients onboarded and supported on shared platform tooling</dt><dd>12+</dd></div>
-      <div class="metric"><dt>engineers in the team I lead across SRE, DevOps and cloud architecture</dt><dd>~20</dd></div>
-    </dl>
+    <ul class="areas lit">
+      <li class="slot slot--5">
+        <div class="area glass panel rise">
+          <h3 class="area__name">Reliability and operations</h3>
+          <p class="area__say">Systems that stay up, and a tested way back when they do not.</p>
+          <ul class="chips">
+            <li>99.99% availability</li>
+            <li>Multi-AZ, automated failover</li>
+            <li>No single point of failure</li>
+            <li>Tested restore runbooks</li>
+            <li>On-call ownership</li>
+          </ul>
+          <a class="area__link" href="#role-rfe">Experience: the current role</a>
+        </div>
+      </li>
+      <li class="slot slot--7" data-layer="sec">
+        <div class="area glass panel rise">
+          <h3 class="area__name">Security and DevSecOps</h3>
+          <p class="area__say">Protection that is tuned on real traffic, from the edge to the runtime.</p>
+          <ul class="chips">
+            <li>Every vetted managed WAF rule reviewed on a week of real traffic</li>
+            <li>WAF implementation</li>
+            <li>Rate limit rules</li>
+            <li>mTLS setup</li>
+            <li>CloudFront and AWS WAF at the edge</li>
+            <li>Falco at runtime</li>
+            <li>OIDC access with Okta</li>
+            <li>Air-gapped Kubernetes for 14+ clients</li>
+            <li>CKS and CKA</li>
+          </ul>
+          <a class="area__link" href="#edge-protection">Work: edge protection</a>
+        </div>
+      </li>
+      <li class="slot slot--4" data-layer="base">
+        <div class="area glass panel rise">
+          <h3 class="area__name">Cloud and platform engineering</h3>
+          <p class="area__say">The platform that every application runs on.</p>
+          <ul class="chips">
+            <li>AWS EKS at ~200 nodes</li>
+            <li>12+ internal clients on shared platform tooling</li>
+            <li>Capacity set from a 30-day study</li>
+            <li>Terraform and Crossplane</li>
+          </ul>
+          <a class="area__link" href="#capacity">Work: measured capacity</a>
+        </div>
+      </li>
+      <li class="slot slot--4" data-layer="del">
+        <div class="area glass panel rise">
+          <h3 class="area__name">Delivery and GitOps</h3>
+          <p class="area__say">Releases that ship exactly what was tested.</p>
+          <ul class="chips">
+            <li>One release workflow, 16 services</li>
+            <li>Rollback by GitOps revert</li>
+            <li>ArgoCD sync waves</li>
+          </ul>
+          <a class="area__link" href="#release-pipeline">Work: the release pipeline</a>
+        </div>
+      </li>
+      <li class="slot slot--4" data-layer="obs">
+        <div class="area glass panel rise">
+          <h3 class="area__name">Observability</h3>
+          <p class="area__say">Full visibility with no change to application code.</p>
+          <ul class="chips">
+            <li>~2 TB of telemetry per day</li>
+            <li>No application instrumentation (eBPF)</li>
+            <li>Splunk to LGTM migration</li>
+          </ul>
+          <a class="area__link" href="#telemetry">Work: correlated telemetry</a>
+        </div>
+      </li>
+      <li class="slot slot--7" data-layer="cost">
+        <div class="area glass panel rise">
+          <h3 class="area__name">Cost engineering</h3>
+          <p class="area__say">Cloud spend that follows measurement.</p>
+          <ul class="chips">
+            <li>~80% lower AWS spend</li>
+            <li>4 Aurora clusters moved to Standard storage after 15 days of measured I/O</li>
+            <li>Spot, Graviton and Savings Plans</li>
+          </ul>
+          <a class="area__link" href="#aws-spend">Work: AWS spend</a>
+        </div>
+      </li>
+      <li class="slot slot--5">
+        <div class="area glass panel rise">
+          <h3 class="area__name">Technical leadership</h3>
+          <p class="area__say">Lead the team, and teach the system.</p>
+          <ul class="chips">
+            <li>~20 engineers across SRE, DevOps and cloud architecture</li>
+            <li>Decision reviews</li>
+            <li>Architecture pages the team learns from</li>
+          </ul>
+          <a class="area__link" href="#architecture">Work: architecture pages</a>
+        </div>
+      </li>
+    </ul>
   </section>
 
   <!-- Selected work. Rfe Technology, described anonymously: no internal names.
        Each item leads with its outcome; the full account sits behind Read more. -->
-  <section class="section paper" id="work" aria-labelledby="work-title">
-    <div class="section__head">
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="section__head rise">
       <h2 class="section__title" id="work-title">Selected work</h2>
       <p class="section__deck">Finished work at Rfe Technology, tagged with the layer of the stack it changed.</p>
     </div>
 
-    <div class="cases">
-      <article class="case" data-layer="cost">
-        <figure class="vg night" data-layer="cost">
-          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Two node pools: a Spot pool for workloads that tolerate interruption, and a separate on-demand pool for persistent and stateful workloads.">
+    <div class="cases lit">
+      <div class="slot slot--case" data-layer="cost">
+        <article class="case glass panel rise" id="aws-spend">
+          <figure class="vg" data-layer="cost">
+            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Two node pools: a Spot pool for workloads that tolerate interruption, and a separate on-demand pool for persistent and stateful workloads.">
 <!-- vg:pools:begin -->
 <g class="vg-plate"><polygon class="f-l" points="25.3,75.0 115.4,127.0 115.4,133.0 25.3,81.0"/><polygon class="f-r" points="202.0,77.0 115.4,127.0 115.4,133.0 202.0,83.0"/><polygon class="f-t" points="111.9,25.0 202.0,77.0 115.4,127.0 25.3,75.0"/></g>
 <g class="c-hue"><polygon class="f-l" points="98.1,29.0 111.9,37.0 111.9,51.0 98.1,43.0"/><polygon class="f-r" points="125.8,29.0 111.9,37.0 111.9,51.0 125.8,43.0"/><polygon class="f-t" points="111.9,21.0 125.8,29.0 111.9,37.0 98.1,29.0"/></g>
@@ -272,27 +382,29 @@
 <text class="vg-label vg-label--base" x="16" y="172" text-anchor="start">on-demand pool</text>
 <text class="vg-label vg-label--mute" x="16" y="190" text-anchor="start">persistent, stateful</text>
 <!-- vg:pools:end -->
-          </svg>
-        </figure>
-        <p class="tag">Cost</p>
-        <h3 class="case__title">Cutting AWS spend by roughly 80%</h3>
-        <p class="case__lede">Every company application runs on this estate. The judgement that mattered was segmentation: workloads that tolerate interruption go to Spot, and persistent and stateful workloads keep an on-demand pool of their own.</p>
-        <p class="case__label">The levers</p>
-        <ul class="bullets case__levers">
-          <li>Rightsizing the cluster</li>
-          <li>Spot instances for suitable workloads</li>
-          <li>A separate on-demand pool for persistent and stateful workloads, deliberately kept off Spot</li>
-          <li>Better consolidation policies, for tighter bin-packing across nodes</li>
-          <li>Migration to Graviton instances</li>
-          <li>Savings Plans adoption</li>
-          <li>Storage tiering</li>
-          <li>Ongoing cost governance against industry best practice</li>
-        </ul>
-      </article>
+            </svg>
+          </figure>
+          <p class="tag">Cost</p>
+          <h3 class="case__title">Cutting AWS spend by roughly 80%</h3>
+          <p class="case__lede">Every company application runs on this estate. The judgement that mattered was segmentation: workloads that tolerate interruption go to Spot, and persistent and stateful workloads keep an on-demand pool of their own.</p>
+          <p class="case__label">The levers</p>
+          <ul class="bullets case__levers">
+            <li>Rightsizing the cluster</li>
+            <li>Spot instances for suitable workloads</li>
+            <li>A separate on-demand pool for persistent and stateful workloads, deliberately kept off Spot</li>
+            <li>Better consolidation policies, for tighter bin-packing across nodes</li>
+            <li>Migration to Graviton instances</li>
+            <li>Savings Plans adoption</li>
+            <li>Storage tiering</li>
+            <li>Ongoing cost governance against industry best practice</li>
+          </ul>
+        </article>
+      </div>
 
-      <article class="case" data-layer="obs">
-        <figure class="vg night" data-layer="obs">
-          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="eBPF beneath unchanged application pods collects logs, metrics and traces, joined by one thread with no code changes.">
+      <div class="slot slot--case" data-layer="obs">
+        <article class="case glass panel rise" id="telemetry">
+          <figure class="vg" data-layer="obs">
+            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="eBPF beneath unchanged application pods collects logs, metrics and traces, joined by one thread with no code changes.">
 <!-- vg:telemetry:begin -->
 <g class="vg-plate vg-plate--hue"><polygon class="f-l" points="50.5,119.0 130.1,165.0 130.1,170.0 50.5,124.0"/><polygon class="f-r" points="185.5,133.0 130.1,165.0 130.1,170.0 185.5,138.0"/><polygon class="f-t" points="105.9,87.0 185.5,133.0 130.1,165.0 50.5,119.0"/></g>
 <g class="vg-plate"><polygon class="f-l" points="50.5,89.0 130.1,135.0 130.1,141.0 50.5,95.0"/><polygon class="f-r" points="185.5,103.0 130.1,135.0 130.1,141.0 185.5,109.0"/><polygon class="f-t" points="105.9,57.0 185.5,103.0 130.1,135.0 50.5,89.0"/></g>
@@ -330,32 +442,33 @@
 <text class="vg-label vg-label--hue" x="16" y="172" text-anchor="start">eBPF</text>
 <text class="vg-label vg-label--mute" x="16" y="190" text-anchor="start">no code changes</text>
 <!-- vg:telemetry:end -->
-          </svg>
-        </figure>
-        <p class="tag">Observability</p>
-        <h3 class="case__title">Correlated telemetry with no application instrumentation</h3>
-        <p class="case__outcome">Full visibility: deep, low-overhead, code-free monitoring.</p>
-        <p class="case__lede">The signals were being collected; the thread between them was not. The fix had to land without adding manual instrumentation to application code.</p>
-        <details class="more">
-          <summary>Read more<span class="visually-hidden"> about correlated telemetry</span></summary>
-          <div class="more__body">
-            <dl class="steps">
-              <div><dt>Before</dt><dd>A Grafana-based stack. The telemetry it produced was not rich enough to work from.</dd></div>
-              <div><dt>Problem</dt><dd>Context was lost between logs, metrics, and traces. The three signals did not correlate.</dd></div>
-              <div><dt>Approach</dt><dd>Evaluated eBPF-based tooling, then implemented Groundcover in a BYOC (bring-your-own-cloud) deployment across the organisation.</dd></div>
-              <div><dt>Result</dt><dd>Full visibility with no manual instrumentation: deep, low-overhead, code-free monitoring.</dd></div>
-            </dl>
-          </div>
-        </details>
-        <p class="case__pov">Observability you have to instrument by hand is observability you won’t have when it matters.</p>
-      </article>
+            </svg>
+          </figure>
+          <p class="tag">Observability</p>
+          <h3 class="case__title">Correlated telemetry with no application instrumentation</h3>
+          <p class="case__outcome">Full visibility: deep, low-overhead, code-free monitoring.</p>
+          <p class="case__lede">The signals were being collected; the thread between them was not. The fix had to land without adding manual instrumentation to application code.</p>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about correlated telemetry</span></summary>
+            <div class="more__body">
+              <dl class="steps">
+                <div><dt>Before</dt><dd>A Grafana-based stack. The telemetry it produced was not rich enough to work from.</dd></div>
+                <div><dt>Problem</dt><dd>Context was lost between logs, metrics, and traces. The three signals did not correlate.</dd></div>
+                <div><dt>Approach</dt><dd>Evaluated eBPF-based tooling, then implemented Groundcover in a BYOC (bring-your-own-cloud) deployment across the organisation.</dd></div>
+                <div><dt>Result</dt><dd>Full visibility with no manual instrumentation: deep, low-overhead, code-free monitoring.</dd></div>
+              </dl>
+            </div>
+          </details>
+          <p class="case__pov">Observability you have to instrument by hand is observability you won’t have when it matters.</p>
+        </article>
+      </div>
     </div>
 
-<!-- work-more:begin -->
-    <div class="shipped">
-      <article class="ship" data-layer="del">
-        <figure class="vg night" data-layer="del">
-          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="A release frozen from main at exact commits, promoted to sixteen production services, with a patch feeding the release and a rollback returning to it.">
+    <div class="shipped lit">
+      <div class="slot slot--ship" data-layer="del">
+        <article class="ship glass panel rise" id="release-pipeline">
+          <figure class="vg" data-layer="del">
+            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="A release frozen from main at exact commits, promoted to sixteen production services, with a patch feeding the release and a rollback returning to it.">
 <!-- vg:release:begin -->
 <g class="vg-plate"><polygon class="f-l" points="46.8,156.0 91.8,182.0 91.8,188.0 46.8,162.0"/><polygon class="f-r" points="136.8,156.0 91.8,182.0 91.8,188.0 136.8,162.0"/><polygon class="f-t" points="91.8,130.0 136.8,156.0 91.8,182.0 46.8,156.0"/></g>
 <g class="c-mute"><polygon class="f-l" points="74.5,154.0 81.4,158.0 81.4,166.0 74.5,162.0"/><polygon class="f-r" points="88.3,154.0 81.4,158.0 81.4,166.0 88.3,162.0"/><polygon class="f-t" points="81.4,150.0 88.3,154.0 81.4,158.0 74.5,154.0"/></g>
@@ -395,26 +508,28 @@
 <text class="vg-label " x="230" y="108" text-anchor="start">promote</text>
 <text class="vg-label " x="254" y="150" text-anchor="start">patch</text>
 <text class="vg-label " x="224" y="22" text-anchor="middle">rollback</text>
-<text class="vg-label vg-label--hue" x="348" y="44" text-anchor="end">16 services</text>
+<text class="vg-label vg-label--hue" x="348" y="32" text-anchor="end">16 services</text>
 <!-- vg:release:end -->
-          </svg>
-        </figure>
-        <p class="tag">GitOps delivery</p>
-        <h3 class="ship__title">A release pipeline that ships exactly what was tested</h3>
-        <p class="ship__outcome">Merged into all sixteen production service repositories</p>
-        <p class="ship__story">I built one reusable GitHub Actions release workflow and validated it end to end.</p>
-        <p class="ship__tools"><span>Tools</span> GitHub Actions (reusable workflows), Amazon ECR, ArgoCD, Helm, Git</p>
-        <details class="more">
-          <summary>Read more<span class="visually-hidden"> about the release pipeline</span></summary>
-          <div class="more__body">
-            <p>A release is frozen at exact commit SHAs, shared libraries included, and later promoted from that tag, never from the tip of main. Re-running a promotion reuses builds already made from the same commit. Patches take an explicit list of commits or a hotfix branch. Rollback is a GitOps revert that ArgoCD follows. Guards refuse a redeploy that would move production backwards, and check library tags before any tag is created.</p>
-            <p><strong>Outcome:</strong> merged into all sixteen production service repositories. The full path (develop, freeze, promote, patch, rollback) was validated end to end, and the team has a step-by-step release guide and a cutover checklist.</p>
-          </div>
-        </details>
-      </article>
-      <article class="ship" data-layer="cost">
-        <figure class="vg night" data-layer="cost">
-          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Four Aurora clusters beside fifteen days of measured I/O, drawn under the I/O-Optimized break-even line.">
+            </svg>
+          </figure>
+          <p class="tag">GitOps delivery</p>
+          <h3 class="ship__title">A release pipeline that ships exactly what was tested</h3>
+          <p class="ship__outcome">Merged into all sixteen production service repositories</p>
+          <p class="ship__story">I built one reusable GitHub Actions release workflow and validated it end to end.</p>
+          <p class="ship__tools"><span>Tools</span> GitHub Actions (reusable workflows), Amazon ECR, ArgoCD, Helm, Git</p>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about the release pipeline</span></summary>
+            <div class="more__body">
+              <p>A release is frozen at exact commit SHAs, shared libraries included, and later promoted from that tag, never from the tip of main. Re-running a promotion reuses builds already made from the same commit. Patches take an explicit list of commits or a hotfix branch. Rollback is a GitOps revert that ArgoCD follows. Guards refuse a redeploy that would move production backwards, and check library tags before any tag is created.</p>
+              <p><strong>Outcome:</strong> merged into all sixteen production service repositories. The full path (develop, freeze, promote, patch, rollback) was validated end to end, and the team has a step-by-step release guide and a cutover checklist.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+      <div class="slot slot--ship" data-layer="cost">
+        <article class="ship glass panel rise" id="database-sizing">
+          <figure class="vg" data-layer="cost">
+            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Four Aurora clusters beside fifteen days of measured I/O, drawn under the I/O-Optimized break-even line.">
 <!-- vg:sizing:begin -->
 <g class="vg-plate"><polygon class="f-l" points="63.5,162.0 84.3,174.0 84.3,180.0 63.5,168.0"/><polygon class="f-r" points="243.6,82.0 84.3,174.0 84.3,180.0 243.6,88.0"/><polygon class="f-t" points="222.8,70.0 243.6,82.0 84.3,174.0 63.5,162.0"/></g>
 <g class="c-hue"><polygon class="f-l" points="80.8,140.0 87.8,144.0 87.8,164.0 80.8,160.0"/><polygon class="f-r" points="93.8,140.5 87.8,144.0 87.8,164.0 93.8,160.5"/><polygon class="f-t" points="86.9,136.5 93.8,140.5 87.8,144.0 80.8,140.0"/></g>
@@ -443,24 +558,26 @@
 <text class="vg-label vg-label--base" x="348" y="172" text-anchor="end">4 clusters</text>
 <text class="vg-label vg-label--mute" x="348" y="190" text-anchor="end">Standard storage</text>
 <!-- vg:sizing:end -->
-          </svg>
-        </figure>
-        <p class="tag">Cost</p>
-        <h3 class="ship__title">Databases sized by measurement</h3>
-        <p class="ship__outcome">Standard storage live on every Aurora cluster</p>
-        <p class="ship__story">I measured fifteen days of real I/O on the Aurora PostgreSQL fleet against the I/O-Optimized break-even point, then moved all four clusters to Standard storage.</p>
-        <p class="ship__tools"><span>Tools</span> Aurora PostgreSQL, Aurora Serverless v2, Terraform, GitHub Actions, CloudWatch</p>
-        <details class="more">
-          <summary>Read more<span class="visually-hidden"> about database sizing</span></summary>
-          <div class="more__body">
-            <p>Terraform and live state were left in agreement. The development databases moved to Aurora Serverless v2. I also hardened the workflow that scales the development data plane: a long run now keeps valid credentials, and treats a failed API call as an error rather than as a finished step.</p>
-            <p><strong>Outcome:</strong> Standard storage live on every cluster, development running on Serverless v2, and the repaired scale-down ran clean end to end.</p>
-          </div>
-        </details>
-      </article>
-      <article class="ship" data-layer="sec">
-        <figure class="vg night" data-layer="sec">
-          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Traffic passing through CloudFront and AWS WAF, whose managed rules are reviewed rule by rule, before it reaches the platform.">
+            </svg>
+          </figure>
+          <p class="tag">Cost</p>
+          <h3 class="ship__title">Databases sized by measurement</h3>
+          <p class="ship__outcome">Standard storage live on every Aurora cluster</p>
+          <p class="ship__story">I measured fifteen days of real I/O on the Aurora PostgreSQL fleet against the I/O-Optimized break-even point, then moved all four clusters to Standard storage.</p>
+          <p class="ship__tools"><span>Tools</span> Aurora PostgreSQL, Aurora Serverless v2, Terraform, GitHub Actions, CloudWatch</p>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about database sizing</span></summary>
+            <div class="more__body">
+              <p>Terraform and live state were left in agreement. The development databases moved to Aurora Serverless v2. I also hardened the workflow that scales the development data plane: a long run now keeps valid credentials, and treats a failed API call as an error rather than as a finished step.</p>
+              <p><strong>Outcome:</strong> Standard storage live on every cluster, development running on Serverless v2, and the repaired scale-down ran clean end to end.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+      <div class="slot slot--ship" data-layer="sec">
+        <article class="ship glass panel rise" id="edge-protection">
+          <figure class="vg" data-layer="sec">
+            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Traffic passing through CloudFront and AWS WAF, whose managed rules are reviewed rule by rule, before it reaches the platform.">
 <!-- vg:edge:begin -->
 <g class="vg-plate"><polygon class="f-l" points="36.5,34.0 76.3,57.0 76.3,63.0 36.5,40.0"/><polygon class="f-r" points="116.2,34.0 76.3,57.0 76.3,63.0 116.2,40.0"/><polygon class="f-t" points="76.3,11.0 116.2,34.0 76.3,57.0 36.5,34.0"/></g>
 <g class="c-mute"><polygon class="f-l" points="69.4,16.0 76.3,20.0 76.3,27.0 69.4,23.0"/><polygon class="f-r" points="83.3,16.0 76.3,20.0 76.3,27.0 83.3,23.0"/><polygon class="f-t" points="76.3,12.0 83.3,16.0 76.3,20.0 69.4,16.0"/></g>
@@ -493,24 +610,26 @@
 <text class="vg-label vg-label--hue" x="228" y="30" text-anchor="start">AWS WAF</text>
 <text class="vg-label " x="228" y="48" text-anchor="start">Per-rule review</text>
 <!-- vg:edge:end -->
-          </svg>
-        </figure>
-        <p class="tag">Security</p>
-        <h3 class="ship__title">Edge protection tuned on real traffic</h3>
-        <p class="ship__outcome">Every vetted managed rule reviewed against a week of real production traffic</p>
-        <p class="ship__story">I went through a week of production WAF traffic rule by rule, vetting each managed rule against real requests.</p>
-        <p class="ship__tools"><span>Tools</span> AWS WAF (managed rule groups, Bot Control), CloudFront, CloudWatch dashboards, Terraform</p>
-        <details class="more">
-          <summary>Read more<span class="visually-hidden"> about edge protection</span></summary>
-          <div class="more__body">
-            <p>Traffic reaches the platform through CloudFront and AWS WAF. I also wrote a standing do-not-enable list for the rules that would block real customers, each with its measured reason.</p>
-            <p><strong>Outcome:</strong> every vetted managed rule reviewed against a week of real production traffic, with per-rule WAF dashboards live in development and production.</p>
-          </div>
-        </details>
-      </article>
-      <article class="ship" data-layer="obs">
-        <figure class="vg night" data-layer="obs">
-          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Three rebuilt dashboards, Golden Signals, Kubernetes and Dependencies, each with an overview row above engineering drill-downs.">
+            </svg>
+          </figure>
+          <p class="tag">Security</p>
+          <h3 class="ship__title">Edge protection tuned on real traffic</h3>
+          <p class="ship__outcome">Every vetted managed rule reviewed against a week of real production traffic</p>
+          <p class="ship__story">I went through a week of production WAF traffic rule by rule, vetting each managed rule against real requests.</p>
+          <p class="ship__tools"><span>Tools</span> AWS WAF (managed rule groups, Bot Control), CloudFront, CloudWatch dashboards, Terraform</p>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about edge protection</span></summary>
+            <div class="more__body">
+              <p>Traffic reaches the platform through CloudFront and AWS WAF. I also wrote a standing do-not-enable list for the rules that would block real customers, each with its measured reason.</p>
+              <p><strong>Outcome:</strong> every vetted managed rule reviewed against a week of real production traffic, with per-rule WAF dashboards live in development and production.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+      <div class="slot slot--ship" data-layer="obs">
+        <article class="ship glass panel rise" id="dashboards">
+          <figure class="vg" data-layer="obs">
+            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Three rebuilt dashboards, Golden Signals, Kubernetes and Dependencies, each with an overview row above engineering drill-downs.">
 <!-- vg:dashboards:begin -->
 <g class="vg-plate vg-plate--hue"><polygon class="f-l" points="27.1,127.0 127.6,185.0 127.6,189.0 27.1,131.0"/><polygon class="f-r" points="196.9,145.0 127.6,185.0 127.6,189.0 196.9,149.0"/><polygon class="f-t" points="96.4,87.0 196.9,145.0 127.6,185.0 27.1,127.0"/></g>
 <g transform="matrix(0.866 0.5 -0.866 0.5 112.0 136.0)">
@@ -570,23 +689,25 @@
 </g>
 <text class="vg-label vg-label--hue" x="209" y="71" text-anchor="start">Golden Signals</text>
 <!-- vg:dashboards:end -->
-          </svg>
-        </figure>
-        <p class="tag">Observability</p>
-        <h3 class="ship__title">Dashboards that answer the question</h3>
-        <p class="ship__outcome">All three dashboards rebuilt and live</p>
-        <p class="ship__story">I reviewed the shared Golden Signals, Kubernetes, and Dependencies dashboards in Groundcover for duplicate panels, dead data, and gaps, then rebuilt them to an approved change list.</p>
-        <p class="ship__tools"><span>Tools</span> Groundcover, PromQL, Groundcover API</p>
-        <details class="more">
-          <summary>Read more<span class="visually-hidden"> about the dashboards</span></summary>
-          <div class="more__body">
-            <p>A stakeholder overview row sits on top, engineering drill-downs below. Every query was validated against the API before and after the write. Each dashboard changed in a single revision that can be rolled back.</p>
-          </div>
-        </details>
-      </article>
-      <article class="ship" data-layer="del">
-        <figure class="vg night" data-layer="del">
-          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="ArgoCD applying identity and secret resources in ordered sync waves and the migration job as a Sync hook, beneath a workload that keeps running.">
+            </svg>
+          </figure>
+          <p class="tag">Observability</p>
+          <h3 class="ship__title">Dashboards that answer the question</h3>
+          <p class="ship__outcome">All three dashboards rebuilt and live</p>
+          <p class="ship__story">I reviewed the shared Golden Signals, Kubernetes, and Dependencies dashboards in Groundcover for duplicate panels, dead data, and gaps, then rebuilt them to an approved change list.</p>
+          <p class="ship__tools"><span>Tools</span> Groundcover, PromQL, Groundcover API</p>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about the dashboards</span></summary>
+            <div class="more__body">
+              <p>A stakeholder overview row sits on top, engineering drill-downs below. Every query was validated against the API before and after the write. Each dashboard changed in a single revision that can be rolled back.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+      <div class="slot slot--ship" data-layer="del">
+        <article class="ship glass panel rise" id="sync-waves">
+          <figure class="vg" data-layer="del">
+            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="ArgoCD applying identity and secret resources in ordered sync waves and the migration job as a Sync hook, beneath a workload that keeps running.">
 <!-- vg:waves:begin -->
 <g class="vg-plate"><polygon class="f-l" points="63.4,174.0 91.1,190.0 91.1,196.0 63.4,180.0"/><polygon class="f-r" points="115.4,176.0 91.1,190.0 91.1,196.0 115.4,182.0"/><polygon class="f-t" points="87.6,160.0 115.4,176.0 91.1,190.0 63.4,174.0"/></g>
 <g class="c-hue"><polygon class="f-l" points="79.0,166.0 89.4,172.0 89.4,181.0 79.0,175.0"/><polygon class="f-r" points="99.8,166.0 89.4,172.0 89.4,181.0 99.8,175.0"/><polygon class="f-t" points="89.4,160.0 99.8,166.0 89.4,172.0 79.0,166.0"/></g>
@@ -615,24 +736,26 @@
 <text class="vg-label vg-label--hue" x="348" y="174" text-anchor="end">Sync hook</text>
 <text class="vg-label vg-label--mute" x="348" y="192" text-anchor="end">migration</text>
 <!-- vg:waves:end -->
-          </svg>
-        </figure>
-        <p class="tag">GitOps delivery</p>
-        <h3 class="ship__title">GitOps delivery that stays out of the workload’s way</h3>
-        <p class="ship__outcome">A sync never recreates what a workload depends on</p>
-        <p class="ship__story">Identity and secret resources now come from ordered ArgoCD sync waves instead of PreSync hooks, and the database migration job runs as a Sync hook.</p>
-        <p class="ship__tools"><span>Tools</span> ArgoCD, Helm, Kubernetes</p>
-        <details class="more">
-          <summary>Read more<span class="visually-hidden"> about ArgoCD sync waves</span></summary>
-          <div class="more__body">
-            <p>A sync therefore never recreates anything a running workload depends on. The change sits in the shared Helm chart templates, so every service picks it up.</p>
-            <p><strong>Outcome:</strong> merged with all checks green.</p>
-          </div>
-        </details>
-      </article>
-      <article class="ship" data-layer="base">
-        <figure class="vg night" data-layer="base">
-          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="A node drain evicting one or two pods of a service at a time to another node, within the service's disruption budget.">
+            </svg>
+          </figure>
+          <p class="tag">GitOps delivery</p>
+          <h3 class="ship__title">GitOps delivery that stays out of the workload’s way</h3>
+          <p class="ship__outcome">A sync never recreates what a workload depends on</p>
+          <p class="ship__story">Identity and secret resources now come from ordered ArgoCD sync waves instead of PreSync hooks, and the database migration job runs as a Sync hook.</p>
+          <p class="ship__tools"><span>Tools</span> ArgoCD, Helm, Kubernetes</p>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about ArgoCD sync waves</span></summary>
+            <div class="more__body">
+              <p>A sync therefore never recreates anything a running workload depends on. The change sits in the shared Helm chart templates, so every service picks it up.</p>
+              <p><strong>Outcome:</strong> merged with all checks green.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+      <div class="slot slot--ship" data-layer="base">
+        <article class="ship glass panel rise" id="capacity">
+          <figure class="vg" data-layer="base">
+            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="A node drain evicting one or two pods of a service at a time to another node, within the service's disruption budget.">
 <!-- vg:capacity:begin -->
 <g class="vg-plate vg-plate--mute"><polygon class="f-l" points="46.1,135.0 115.4,175.0 115.4,183.0 46.1,143.0"/><polygon class="f-r" points="184.7,135.0 115.4,175.0 115.4,183.0 184.7,143.0"/><polygon class="f-t" points="115.4,95.0 184.7,135.0 115.4,175.0 46.1,135.0"/></g>
 <g class="c-mute"><polygon class="f-l" points="99.8,99.0 115.4,108.0 115.4,126.0 99.8,117.0"/><polygon class="f-r" points="131.0,99.0 115.4,108.0 115.4,126.0 131.0,117.0"/><polygon class="f-t" points="115.4,90.0 131.0,99.0 115.4,108.0 99.8,99.0"/></g>
@@ -654,29 +777,31 @@
 <text class="vg-label " x="348" y="150" text-anchor="end">one or two</text>
 <text class="vg-label " x="348" y="168" text-anchor="end">at a time</text>
 <!-- vg:capacity:end -->
-          </svg>
-        </figure>
-        <p class="tag">Cloud &amp; Kubernetes</p>
-        <h3 class="ship__title">Capacity and disruption set from measurement</h3>
-        <p class="ship__outcome">All three changes merged</p>
-        <p class="ship__story">The groundwork was a thirty-day utilisation study of every service and platform namespace in both Kubernetes clusters, plus a month of autoscaler history.</p>
-        <p class="ship__tools"><span>Tools</span> Kubernetes Horizontal Pod Autoscaler, PodDisruptionBudgets, Actions Runner Controller, Helm, ArgoCD, Groundcover, Prometheus</p>
-        <details class="more">
-          <summary>Read more<span class="visually-hidden"> about capacity and disruption</span></summary>
-          <div class="more__body">
-            <p>Three changes that landed:</p>
-            <ul class="bullets">
-              <li>A data-processing service moved from a fixed replica count to metrics-driven autoscaling in development and production, with its CPU request set from measured load.</li>
-              <li>The self-hosted CI runner fleet was right-sized from fourteen days of peaks across more than a thousand runner pods. Every limit is at least twice the observed peak, and every container, including the Docker-in-Docker build container, carries explicit requests and limits.</li>
-              <li>Production PodDisruptionBudgets moved from minAvailable to per-service maxUnavailable integers. A drain evicts one or two pods of a service at a time, and integers are used because percentages round down to zero on small replica counts.</li>
-            </ul>
-            <p><strong>Outcome:</strong> all three changes merged. The service autoscales in both environments, the runner fleet runs at its new sizes, and each production service’s disruption budget is sized to its replica count.</p>
-          </div>
-        </details>
-      </article>
-      <article class="ship ship--wide">
-        <figure class="vg night" data-layer="base">
-          <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Architecture diagrams tracing the production request path from CloudFront to Traefik ingress, beside delivery pages with a cutover checklist.">
+            </svg>
+          </figure>
+          <p class="tag">Cloud &amp; Kubernetes</p>
+          <h3 class="ship__title">Capacity and disruption set from measurement</h3>
+          <p class="ship__outcome">All three changes merged</p>
+          <p class="ship__story">The groundwork was a thirty-day utilisation study of every service and platform namespace in both Kubernetes clusters, plus a month of autoscaler history.</p>
+          <p class="ship__tools"><span>Tools</span> Kubernetes Horizontal Pod Autoscaler, PodDisruptionBudgets, Actions Runner Controller, Helm, ArgoCD, Groundcover, Prometheus</p>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about capacity and disruption</span></summary>
+            <div class="more__body">
+              <p>Three changes that landed:</p>
+              <ul class="bullets">
+                <li>A data-processing service moved from a fixed replica count to metrics-driven autoscaling in development and production, with its CPU request set from measured load.</li>
+                <li>The self-hosted CI runner fleet was right-sized from fourteen days of peaks across more than a thousand runner pods. Every limit is at least twice the observed peak, and every container, including the Docker-in-Docker build container, carries explicit requests and limits.</li>
+                <li>Production PodDisruptionBudgets moved from minAvailable to per-service maxUnavailable integers. A drain evicts one or two pods of a service at a time, and integers are used because percentages round down to zero on small replica counts.</li>
+              </ul>
+              <p><strong>Outcome:</strong> all three changes merged. The service autoscales in both environments, the runner fleet runs at its new sizes, and each production service’s disruption budget is sized to its replica count.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+      <div class="slot slot--ship slot--wide">
+        <article class="ship ship--wide glass panel rise" id="architecture">
+          <figure class="vg" data-layer="base">
+            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Architecture diagrams, the production request path among them, beside delivery pages with a cutover checklist.">
 <!-- vg:docs:begin -->
 <g class="vg-plate"><polygon class="f-l" points="176.0,50.0 262.6,100.0 262.6,103.0 176.0,53.0"/><polygon class="f-r" points="340.5,55.0 262.6,100.0 262.6,103.0 340.5,58.0"/><polygon class="f-t" points="253.9,5.0 340.5,55.0 262.6,100.0 176.0,50.0"/></g>
 <g transform="matrix(0.866 0.5 -0.866 0.5 176.0 90.0)">
@@ -703,47 +828,46 @@
 <polyline class="vg-flow" points="179.5,131.0 189.0,136.5"/>
 <polygon class="vg-head" points="189.0,136.5 178.9,135.9 183.4,128.1"/>
 <text class="vg-label vg-label--mute" x="16" y="30" text-anchor="start">delivery pages</text>
-<text class="vg-label " x="348" y="176" text-anchor="end">CloudFront to</text>
-<text class="vg-label " x="348" y="194" text-anchor="end">Traefik ingress</text>
+<text class="vg-label " x="348" y="194" text-anchor="end">request path</text>
 <text class="vg-label vg-label--hue" x="16" y="194" text-anchor="start">architecture diagrams</text>
 <!-- vg:docs:end -->
-          </svg>
-        </figure>
-        <p class="tag">Whole platform</p>
-        <h3 class="ship__title">Architecture the team can learn from</h3>
-        <p class="ship__outcome">Architecture diagrams and delivery pages published</p>
-        <p class="ship__story">I documented the platform as it actually runs, for the team to work from.</p>
-        <p class="ship__tools"><span>Tools</span> Lucidchart, Confluence, Mermaid</p>
-        <details class="more">
-          <summary>Read more<span class="visually-hidden"> about the architecture documentation</span></summary>
-          <div class="more__body">
-            <p>What it covers:</p>
-            <ul class="bullets">
-              <li>the AWS infrastructure</li>
-              <li>service-to-service communication</li>
-              <li>the production request path, from CloudFront through VPC origins to a private load balancer and Traefik ingress</li>
-              <li>the release process</li>
-              <li>sequence diagrams of the main production flows</li>
-            </ul>
-            <p>Each piece opens with a plain sentence and glosses every term, so an engineer can learn a system from it.</p>
-            <p><strong>Outcome:</strong> architecture diagrams and delivery pages published for the team, including a release guide with screenshots and a cutover checklist.</p>
-          </div>
-        </details>
-      </article>
+            </svg>
+          </figure>
+          <p class="tag">Whole platform</p>
+          <h3 class="ship__title">Architecture the team can learn from</h3>
+          <p class="ship__outcome">Architecture diagrams and delivery pages published</p>
+          <p class="ship__story">I documented the platform as it actually runs, for the team to work from.</p>
+          <p class="ship__tools"><span>Tools</span> Lucidchart, Confluence, Mermaid</p>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about the architecture documentation</span></summary>
+            <div class="more__body">
+              <p>What it covers:</p>
+              <ul class="bullets">
+                <li>the AWS infrastructure</li>
+                <li>service-to-service communication</li>
+                <li>the production request path</li>
+                <li>the release process</li>
+                <li>sequence diagrams of the main production flows</li>
+              </ul>
+              <p>Each piece opens with a plain sentence and glosses every term, so an engineer can learn a system from it.</p>
+              <p><strong>Outcome:</strong> architecture diagrams and delivery pages published for the team, including a release guide with screenshots and a cutover checklist.</p>
+            </div>
+          </details>
+        </article>
+      </div>
     </div>
-<!-- work-more:end -->
   </section>
 
   <!-- How I work. The first five items are a real sequence: the path a change
        takes to production. The rest are standing responsibilities. -->
-  <section class="section night" id="practice" aria-labelledby="practice-title">
-    <div class="section__head">
+  <section class="section" id="practice" aria-labelledby="practice-title">
+    <div class="section__head rise">
       <h2 class="section__title" id="practice-title">How I work</h2>
       <p class="section__deck">The path a change takes to production, and the standing work around it.</p>
     </div>
 
-    <h3 class="sub">The path of a change</h3>
-    <ol class="flow">
+    <h3 class="sub rise">The path of a change</h3>
+    <ol class="flow rise">
       <li class="flow__step">
         <h4>Evidence before change</h4>
         <p>I measure first, usually fifteen to thirty days of real utilisation, traffic, or I/O, before resizing anything that carries real traffic. A snapshot is not a baseline.</p>
@@ -766,8 +890,8 @@
       </li>
     </ol>
 
-    <h3 class="sub">Standing work</h3>
-    <dl class="standing">
+    <h3 class="sub rise">Standing work</h3>
+    <dl class="standing rise">
       <div>
         <dt>Incident response</dt>
         <dd>Incident management and on-call ownership.</dd>
@@ -795,173 +919,29 @@
     </dl>
   </section>
 
-  <!-- Toolset. Grouped by the layer each tool serves, in the hero's colours.
-       Marks are aria-hidden and always sit beside a text label. -->
-  <section class="section paper" id="toolset" aria-labelledby="toolset-title">
-    <div class="section__head">
-      <h2 class="section__title" id="toolset-title">Toolset</h2>
-      <p class="section__deck">Grouped by capability, and coloured by the layer of the stack each group serves.</p>
-    </div>
-
-    <div class="tools">
-      <div class="group" data-layer="base">
-        <h3 class="group__name">Cloud &amp; Kubernetes</h3>
-        <ul class="group__items">
-          <li>AWS</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-kubernetes"></use></svg>Kubernetes</li>
-          <li>AWS EKS</li>
-          <li>EKS Auto Mode</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-docker"></use></svg>Docker</li>
-          <li>Amazon ECR</li>
-          <li>Linux administration</li>
-          <li>Kubespray</li>
-        </ul>
-      </div>
-      <div class="group" data-layer="base">
-        <h3 class="group__name">Data &amp; messaging</h3>
-        <ul class="group__items">
-          <li>Aurora PostgreSQL</li>
-          <li>Aurora Serverless v2</li>
-          <li>RDS Proxy</li>
-          <li>Performance Insights</li>
-          <li>Amazon RDS</li>
-          <li>ElastiCache / Valkey</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-apachekafka"></use></svg>Amazon MSK <span class="group__note">Kafka</span></li>
-          <li>Debezium on MSK Connect</li>
-          <li>Amazon S3</li>
-        </ul>
-      </div>
-      <div class="group" data-layer="base">
-        <h3 class="group__name">Backup &amp; recovery</h3>
-        <ul class="group__items">
-          <li>AWS Backup</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-velero"></use></svg>Velero</li>
-          <li>EBS CSI Driver</li>
-        </ul>
-      </div>
-      <div class="group" data-layer="cost">
-        <h3 class="group__name">Scaling &amp; capacity</h3>
-        <ul class="group__items">
-          <li>Karpenter</li>
-          <li>Horizontal Pod Autoscaler</li>
-          <li>KEDA</li>
-          <li>PodDisruptionBudgets</li>
-          <li>Spot and on-demand node pools</li>
-          <li>Graviton</li>
-          <li>Savings Plans</li>
-          <li>AWS Cost Explorer</li>
-          <li>AWS Compute Optimizer</li>
-        </ul>
-      </div>
-      <div class="group" data-layer="del">
-        <h3 class="group__name">Infrastructure as code</h3>
-        <ul class="group__items">
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-terraform"></use></svg>Terraform</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-crossplane"></use></svg>Crossplane</li>
-        </ul>
-      </div>
-      <div class="group" data-layer="del">
-        <h3 class="group__name">CI/CD &amp; release</h3>
-        <ul class="group__items">
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-githubactions"></use></svg>GitHub Actions <span class="group__note">reusable workflows</span></li>
-          <li>Actions Runner Controller <span class="group__note">self-hosted runners</span></li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-argo"></use></svg>ArgoCD <span class="group__note">ApplicationSets, sync waves</span></li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-helm"></use></svg>Helm</li>
-          <li>Kustomize</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-gitlab"></use></svg>GitLab CI/CD</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-bitbucket"></use></svg>Bitbucket</li>
-          <li>Jenkins</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-trivy"></use></svg>Trivy</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-sonarqubeserver"></use></svg>SonarQube</li>
-        </ul>
-      </div>
-      <div class="group" data-layer="obs">
-        <h3 class="group__name">Observability &amp; monitoring</h3>
-        <ul class="group__items">
-          <li>Groundcover <span class="group__note">eBPF, BYOC</span></li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-grafana"></use></svg>Grafana</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-prometheus"></use></svg>Prometheus</li>
-          <li>PromQL</li>
-          <li>Loki</li>
-          <li>Tempo</li>
-          <li>Mimir</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-opentelemetry"></use></svg>OpenTelemetry Collector</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-opensearch"></use></svg>OpenSearch</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-clickhouse"></use></svg>ClickHouse</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-fluentbit"></use></svg>FluentBit</li>
-          <li>Amazon CloudWatch</li>
-          <li>Splunk <span class="group__note">migrated from</span></li>
-        </ul>
-      </div>
-      <div class="group" data-layer="sec">
-        <h3 class="group__name">Edge &amp; networking</h3>
-        <ul class="group__items">
-          <li>CloudFront (CDN)</li>
-          <li>CloudFront VPC origins</li>
-          <li>AWS WAF <span class="group__note">managed rule groups, Bot Control</span></li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-traefikproxy"></use></svg>Traefik</li>
-          <li>AWS Load Balancer Controller</li>
-          <li>Route 53</li>
-        </ul>
-      </div>
-      <div class="group" data-layer="sec">
-        <h3 class="group__name">Security &amp; access</h3>
-        <ul class="group__items">
-          <li>AWS IAM</li>
-          <li>IRSA</li>
-          <li>AWS Secrets Manager</li>
-          <li>Secrets Store CSI Driver</li>
-          <li>AWS Systems Manager Session Manager</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-openid"></use></svg>OIDC</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-okta"></use></svg>Okta</li>
-          <li>AWS Security Hub</li>
-          <li>AWS Config</li>
-          <li>Sealed Secrets</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-falco"></use></svg>Falco</li>
-        </ul>
-      </div>
-      <div class="group">
-        <h3 class="group__name">Scripting &amp; tools</h3>
-        <ul class="group__items">
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-gnubash"></use></svg>Bash</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-python"></use></svg>Python</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-git"></use></svg>Git</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-claude"></use></svg>Claude Code</li>
-        </ul>
-      </div>
-      <div class="group">
-        <h3 class="group__name">Architecture &amp; documentation</h3>
-        <ul class="group__items">
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-lucid"></use></svg>Lucidchart</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-confluence"></use></svg>Confluence</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-mermaid"></use></svg>Mermaid</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience. The bar is to scale in months, Dec 2015 to Sep 2026. -->
-  <section class="section night" id="experience" aria-labelledby="experience-title">
-    <div class="section__head">
+  <!-- Experience. The bar is to scale in months, Dec 2015 to Dec 2026. -->
+  <section class="section" id="experience" aria-labelledby="experience-title">
+    <div class="section__head rise">
       <h2 class="section__title" id="experience-title">Experience</h2>
-      <p class="section__deck">Ten-plus years, most recent first.</p>
+      <p class="section__deck">11 years, most recent first.</p>
     </div>
 
-    <!-- ponytail: segment widths are months as of Sep 2026; the current role's
-         value (16) goes stale as time passes - bump it when the page is edited. -->
-    <div class="span" aria-hidden="true">
+    <!-- Segment widths are months as of Dec 2026. The current role's 19 and the
+         "11 years" on this page go stale; README, "Editing the content", says
+         what to change with them. -->
+    <div class="span rise" aria-hidden="true">
       <div class="span__bar">
         <span style="--m:49">CGI</span>
         <span style="--m:21">BNP Paribas</span>
         <span style="--m:31">Wipro</span>
         <span style="--m:11">TEK</span>
-        <span class="span__now" style="--m:16">Rfe</span>
+        <span class="span__now" style="--m:19">Rfe</span>
       </div>
       <div class="span__years"><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span></div>
     </div>
 
-    <ol class="roles">
-      <li class="role role--now">
+    <ol class="roles rise">
+      <li class="role role--now" id="role-rfe">
         <div class="role__meta">
           <p class="role__dates">May 2025 – Present</p>
           <p class="role__org">Rfe Technology<span>Remote</span></p>
@@ -1068,11 +1048,155 @@
     </ol>
   </section>
 
-  <section class="section paper" id="credentials" aria-labelledby="credentials-title">
-    <div class="section__head">
+  <!-- Toolset. Grouped by the layer each tool serves, in the drawing's colours.
+       Marks are aria-hidden and always sit beside a text label. -->
+  <section class="section" id="toolset" aria-labelledby="toolset-title">
+    <div class="section__head rise">
+      <h2 class="section__title" id="toolset-title">Toolset</h2>
+      <p class="section__deck">Grouped by capability, and coloured by the layer of the stack each group serves.</p>
+    </div>
+
+    <div class="tools rise">
+      <div class="group" data-layer="base">
+        <h3 class="group__name">Cloud &amp; Kubernetes</h3>
+        <ul class="group__items">
+          <li>AWS</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-kubernetes"></use></svg>Kubernetes</li>
+          <li>AWS EKS</li>
+          <li>EKS Auto Mode</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-docker"></use></svg>Docker</li>
+          <li>Amazon ECR</li>
+          <li>Linux administration</li>
+          <li>Kubespray</li>
+        </ul>
+      </div>
+      <div class="group" data-layer="base">
+        <h3 class="group__name">Data &amp; messaging</h3>
+        <ul class="group__items">
+          <li>Aurora PostgreSQL</li>
+          <li>Aurora Serverless v2</li>
+          <li>RDS Proxy</li>
+          <li>Performance Insights</li>
+          <li>Amazon RDS</li>
+          <li>ElastiCache / Valkey</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-apachekafka"></use></svg>Amazon MSK <span class="group__note">Kafka</span></li>
+          <li>Debezium on MSK Connect</li>
+          <li>Amazon S3</li>
+        </ul>
+      </div>
+      <div class="group" data-layer="base">
+        <h3 class="group__name">Backup &amp; recovery</h3>
+        <ul class="group__items">
+          <li>AWS Backup</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-velero"></use></svg>Velero</li>
+          <li>EBS CSI Driver</li>
+        </ul>
+      </div>
+      <div class="group" data-layer="cost">
+        <h3 class="group__name">Scaling &amp; capacity</h3>
+        <ul class="group__items">
+          <li>Karpenter</li>
+          <li>Horizontal Pod Autoscaler</li>
+          <li>KEDA</li>
+          <li>PodDisruptionBudgets</li>
+          <li>Spot and on-demand node pools</li>
+          <li>Graviton</li>
+          <li>Savings Plans</li>
+          <li>AWS Cost Explorer</li>
+          <li>AWS Compute Optimizer</li>
+        </ul>
+      </div>
+      <div class="group" data-layer="del">
+        <h3 class="group__name">Infrastructure as code</h3>
+        <ul class="group__items">
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-terraform"></use></svg>Terraform</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-crossplane"></use></svg>Crossplane</li>
+        </ul>
+      </div>
+      <div class="group" data-layer="del">
+        <h3 class="group__name">CI/CD &amp; release</h3>
+        <ul class="group__items">
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-githubactions"></use></svg>GitHub Actions <span class="group__note">reusable workflows</span></li>
+          <li>Actions Runner Controller <span class="group__note">self-hosted runners</span></li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-argo"></use></svg>ArgoCD <span class="group__note">ApplicationSets, sync waves</span></li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-helm"></use></svg>Helm</li>
+          <li>Kustomize</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-gitlab"></use></svg>GitLab CI/CD</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-bitbucket"></use></svg>Bitbucket</li>
+          <li>Jenkins</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-trivy"></use></svg>Trivy</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-sonarqubeserver"></use></svg>SonarQube</li>
+        </ul>
+      </div>
+      <div class="group" data-layer="obs">
+        <h3 class="group__name">Observability &amp; monitoring</h3>
+        <ul class="group__items">
+          <li>Groundcover <span class="group__note">eBPF, BYOC</span></li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-grafana"></use></svg>Grafana</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-prometheus"></use></svg>Prometheus</li>
+          <li>PromQL</li>
+          <li>Loki</li>
+          <li>Tempo</li>
+          <li>Mimir</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-opentelemetry"></use></svg>OpenTelemetry Collector</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-opensearch"></use></svg>OpenSearch</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-clickhouse"></use></svg>ClickHouse</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-fluentbit"></use></svg>FluentBit</li>
+          <li>Amazon CloudWatch</li>
+          <li>Splunk <span class="group__note">migrated from</span></li>
+        </ul>
+      </div>
+      <div class="group" data-layer="sec">
+        <h3 class="group__name">Edge &amp; networking</h3>
+        <ul class="group__items">
+          <li>CloudFront (CDN)</li>
+          <li>AWS WAF <span class="group__note">managed rule groups, Bot Control</span></li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-traefikproxy"></use></svg>Traefik</li>
+          <li>AWS Load Balancer Controller</li>
+          <li>Route 53</li>
+        </ul>
+      </div>
+      <div class="group" data-layer="sec">
+        <h3 class="group__name">Security &amp; access</h3>
+        <ul class="group__items">
+          <li>AWS IAM</li>
+          <li>IRSA</li>
+          <li>AWS Secrets Manager</li>
+          <li>Secrets Store CSI Driver</li>
+          <li>AWS Systems Manager Session Manager</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-openid"></use></svg>OIDC</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-okta"></use></svg>Okta</li>
+          <li>AWS Security Hub</li>
+          <li>AWS Config</li>
+          <li>Sealed Secrets</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-falco"></use></svg>Falco</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3 class="group__name">Scripting &amp; tools</h3>
+        <ul class="group__items">
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-gnubash"></use></svg>Bash</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-python"></use></svg>Python</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-git"></use></svg>Git</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-claude"></use></svg>Claude Code</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3 class="group__name">Architecture &amp; documentation</h3>
+        <ul class="group__items">
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-lucid"></use></svg>Lucidchart</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-confluence"></use></svg>Confluence</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-mermaid"></use></svg>Mermaid</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="credentials" aria-labelledby="credentials-title">
+    <div class="section__head rise">
       <h2 class="section__title" id="credentials-title">Credentials</h2>
     </div>
-    <ul class="creds">
+    <ul class="creds rise">
       <li class="cred">
         <p class="cred__mark">CKA</p>
         <h3 class="cred__name">Certified Kubernetes Administrator</h3>
@@ -1096,13 +1220,13 @@
     </ul>
   </section>
 
-  <section class="section night contact" id="contact" aria-labelledby="contact-title">
-    <div class="section__head">
-      <h2 class="section__title" id="contact-title">Contact</h2>
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="section__head rise">
+      <h2 class="section__title" id="contact-title">Tell me what must not fail.</h2>
       <p class="section__deck">Open to senior and principal platform and SRE roles, and to consulting or contract work. Bengaluru, India; reachable by email or phone.</p>
     </div>
-    <a class="contact__mail" href="mailto:narendra096@outlook.com">narendra096@outlook.com</a>
-    <ul class="contact__rows">
+    <p class="actions rise"><a class="btn btn--solid btn--large magnet" href="mailto:narendra096@outlook.com">narendra096@<wbr>outlook.com</a></p>
+    <ul class="contact__rows rise">
       <li><span>Phone</span><a href="tel:+919540567864">+91 95405 67864</a></li>
       <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/narendra096/" target="_blank" rel="noopener">linkedin.com/in/narendra096<span class="visually-hidden"> (opens in a new tab)</span></a></li>
       <li><span>Résumé</span><a href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Narender-Kumar-Resume.pdf</a></li>
@@ -1111,7 +1235,7 @@
 
 </main>
 
-<footer class="foot night">
+<footer class="foot">
   <p>© 2026 Narender Kumar. Principal Platform &amp; Reliability Engineer, Bengaluru, India.</p>
   <p>Static HTML and CSS, no framework and no build step. Set in Hubot Sans and Mona Sans, both self-hosted under the SIL Open Font License. No analytics, no trackers, no cookies. Product marks in the Toolset section come from Simple Icons (CC0) and the CNCF artwork repository; they remain the property of their owners and appear for identification only.</p>
 </footer>

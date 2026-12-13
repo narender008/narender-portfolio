@@ -65,7 +65,8 @@
   --space-8: 4.5rem;
   --space-9: 7rem;
 
-  --gutter:  clamp(1rem, 0.4rem + 3vw, 3rem);
+  /* A phone on its side has a notch at one end; the page keeps clear of it. */
+  --gutter:  max(clamp(1rem, 0.4rem + 3vw, 3rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --measure: 64ch;
   --wide:    80rem;
 

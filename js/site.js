@@ -142,8 +142,9 @@
     return box;
   }
 
-  /* Where the bar's links scroll to for one of them to be in clear view. */
-  function inNav(link) { return link.offsetLeft - nav.offsetLeft - nav.clientWidth / 3; }
+  /* Where the bar's links scroll to for one of them to be in clear view: past the
+   * fade on the left, and well before the pinned last link. */
+  function inNav(link) { return link ? link.offsetLeft - nav.offsetLeft - 48 : 0; }
 
   /* The section that has passed the upper third of the window; at the end of the
    * page the last one, which can be too short to get there. */
@@ -153,10 +154,8 @@
     if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) next = links[links.length - 1];
     if (next === current) return;
     if (current) current.removeAttribute("aria-current");
-    if (next) {
-      next.setAttribute("aria-current", "true");
-      nav.scrollTo({ left: inNav(next), behavior: still.matches ? "auto" : "smooth" });
-    }
+    if (next) next.setAttribute("aria-current", "true");
+    nav.scrollTo({ left: inNav(next), behavior: still.matches ? "auto" : "smooth" });
     current = next;
   }
 

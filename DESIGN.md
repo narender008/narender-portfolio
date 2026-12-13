@@ -121,7 +121,9 @@ and a panel's colour light on the slot around it.
   brings the current one into view. The right edge
   fades so a clipped link reads as more to scroll rather than as broken, the
   links run to the screen edge with room to scroll clear of the fade, and where
-  scroll timelines exist the left edge fades in once they have moved.
+  scroll timelines exist the left edge fades in once they have moved. Under 34 rem
+  Contact is pinned at the right end as a light pill, so the way to get in touch
+  is in sight on every screen of a long page.
 - Content column: `--wide` (80 rem) with `--gutter` side padding; the top bar,
   hero and every section share one padding formula, so edges align.
 - **Hero**: name, role, the promise, one line of scope, one main button (email),
@@ -132,6 +134,8 @@ and a panel's colour light on the slot around it.
 - **Legend**: one line per key (iso tile and layer name). Each key's detail is a
   caption; with script the captions share one slot and show for the key being
   pointed at, focused or pinned, and without script they read as a plain list.
+  Under 60 rem the slot stands above the keys, where it is never below the window
+  when a key is tapped.
 - **Expertise** replaces the About band; that band's facts moved into the hero and
   these cards. Seven areas, each one name, one promise, its proof as chips, and
   one link to the part of the page that carries it. Results come first in the

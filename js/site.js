@@ -1,7 +1,8 @@
 /* Everything here adds to a page that is complete without it: the legend that
- * isolates a layer, the top bar's pill, one arrival per section, the count of
- * the hero figures, and what answers the pointer. css/site.css owns how each
- * one looks; this file only sets the attributes and variables it reads. */
+ * isolates a layer, one arrival per block, the count of the hero figures, the
+ * top bar's pill and current section, and what answers the pointer.
+ * css/site.css owns how each one looks; this file only sets the attributes and
+ * variables it reads. */
 (function () {
   "use strict";
 
@@ -41,29 +42,31 @@
     });
   })();
 
-  /* ---- One arrival per section -------------------------------------------- */
-  /* Only a section that starts below the window waits, so nothing that is
-   * already on screen disappears first. */
+  /* ---- Each block arrives once --------------------------------------------- */
+  /* Only a block that starts below the window waits, so nothing that is already
+   * on screen disappears first. Blocks that come into view together, such as a
+   * row of cards, follow one another. */
   if (!still.matches && "IntersectionObserver" in window) {
     var arrivals = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
+      entries.filter(function (entry) { return entry.isIntersecting; }).forEach(function (entry, i) {
         arrivals.unobserve(entry.target);
+        entry.target.style.setProperty("--d", Math.min(i, 5));
         delete entry.target.dataset.await;
         entry.target.dataset.arrive = "";
       });
     }, { rootMargin: "0px 0px -12% 0px" });
-    all("main > .section").forEach(function (section) {
-      if (section.getBoundingClientRect().top < window.innerHeight) return;
-      all(".rise", section).forEach(function (el, i) { el.style.setProperty("--d", Math.min(i, 7)); });
-      section.dataset.await = "";
-      arrivals.observe(section);
+    all(".rise").filter(function (el) {
+      return el.getBoundingClientRect().top >= window.innerHeight;
+    }).forEach(function (el) {
+      el.dataset.await = "";
+      arrivals.observe(el);
     });
   }
 
   /* ---- The hero figures count up once ------------------------------------- */
   /* The final text stays in the page for a screen reader; what counts is a copy
-   * that is hidden from it. Each tile has a fixed width, so nothing moves. */
+   * that is hidden from it. Each tile has a fixed width, so nothing moves. The
+   * availability counts only its decimals: a low one would be read as a fact. */
   function count() {
     var runs = all(".tile dd").map(function (dd) {
       var text = dd.textContent;
@@ -74,8 +77,9 @@
       spoken.textContent = text;
       shown.setAttribute("aria-hidden", "true");
       dd.replaceChildren(spoken, shown);
-      return { dd: dd, text: text, shown: shown, before: parts[1], end: Number(parts[2]), after: parts[3],
-               places: (parts[2].split(".")[1] || "").length };
+      var end = Number(parts[2]), places = (parts[2].split(".")[1] || "").length;
+      return { dd: dd, text: text, shown: shown, before: parts[1], from: places ? Math.floor(end) : 0, end: end,
+               after: parts[3], places: places };
     });
     var began = null;
     function step(now) {
@@ -83,7 +87,7 @@
       var t = Math.min(1, (now - began) / 1100);
       var eased = 1 - Math.pow(1 - t, 4);
       runs.forEach(function (run) {
-        run.shown.textContent = run.before + (run.end * eased).toFixed(run.places) + run.after;
+        run.shown.textContent = run.before + (run.from + (run.end - run.from) * eased).toFixed(run.places) + run.after;
         if (t === 1) run.dd.textContent = run.text;
       });
       if (t < 1) requestAnimationFrame(step);
@@ -107,6 +111,10 @@
   var places = new Map();    /* panel or button -> its box in page pixels */
   var last = 0;
   var frame = 0;
+  var nav = document.querySelector(".top__nav");
+  var links = all("a", nav);
+  var sections = links.map(function (link) { return document.querySelector(link.hash); });
+  var current = null;        /* the link of the section being read */
 
   /* A box from offsets, not getBoundingClientRect: a panel that leans or is
    * still arriving would report where it is drawn, and chase itself. */
@@ -118,6 +126,22 @@
       places.set(el, box);
     }
     return box;
+  }
+
+  /* The section that has passed the upper third of the window; at the end of the
+   * page the last one, which can be too short to get there. */
+  function mark() {
+    var line = window.innerHeight * 0.35;
+    var next = links.filter(function (link, i) { return sections[i].getBoundingClientRect().top <= line; }).pop() || null;
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) next = links[links.length - 1];
+    if (next === current) return;
+    if (current) current.removeAttribute("aria-current");
+    if (next) {
+      next.setAttribute("aria-current", "true");
+      /* On a phone the links scroll sideways. */
+      nav.scrollTo({ left: next.offsetLeft - nav.offsetLeft - nav.clientWidth / 3, behavior: still.matches ? "auto" : "smooth" });
+    }
+    current = next;
   }
 
   function cool() {
@@ -142,9 +166,22 @@
     if (event.pointerType === "touch" || !mouse.matches || still.matches) return;
     pointer = { x: event.clientX, y: event.clientY };
     if (!at) at = { x: pointer.x, y: pointer.y };
-    var target = event.target instanceof Element ? event.target : null;
+    aim(event.target);
+    queue();
+  }
+
+  /* What is under the pointer. Asked again when the page scrolls, because the
+   * pointer then rests on something new without moving. */
+  function aim(under) {
+    var target = under instanceof Element ? under : null;
     var nextGroup = target && target.closest(".lit");
     var nextHot = target && target.closest(".panel");
+    /* A panel that leans away from the pointer at its edge is still the one
+     * pointed at; without this it would flicker. */
+    if (hot && !nextHot && !(target && target.closest(".top"))) {
+      var box = place(hot), x = pointer.x + window.scrollX - box.x, y = pointer.y + window.scrollY - box.y;
+      if (x >= 0 && y >= 0 && x <= box.w && y <= box.h) nextHot = hot;
+    }
     if (nextGroup !== group) {
       if (group) delete group.dataset.on;
       if (nextGroup) nextGroup.dataset.on = "";
@@ -155,13 +192,14 @@
       if (nextHot) nextHot.dataset.hot = "";
       hot = nextHot;
     }
-    light.dataset.on = target && target.closest(".glass") ? "panel" : "";
-    queue();
+    light.dataset.on = hot || (target && target.closest(".glass")) ? "panel" : "";
   }
 
   function lightPanels(x, y) {
     if (!group) return;
-    all(".panel", group).forEach(function (panel) {
+    var panels = all(".panel", group);
+    panels.forEach(place);
+    panels.forEach(function (panel) {
       var box = place(panel);
       var px = x - box.x, py = y - box.y;
       /* The edge light reaches 15rem; a panel beyond it has nothing to redraw. */
@@ -192,15 +230,18 @@
   function tick(now) {
     frame = 0;
     var scrolled = window.scrollY;
+    mark();
     top.classList.toggle("top--pill", scrolled > 30);
     if (still.matches) return;
 
+    if (pointer) {
+      magnets.forEach(place);   /* all reads before the first write */
+      lightPanels(pointer.x + window.scrollX, pointer.y + scrolled);
+      pullButtons(pointer.x + window.scrollX, pointer.y + scrolled);
+    }
     var drawn = scrolled < window.innerHeight * 1.5;
     if (drawn) drawing.style.setProperty("--apart", clamp(scrolled / 360, 0, 1));
     if (!pointer) return;
-
-    lightPanels(pointer.x + window.scrollX, pointer.y + scrolled);
-    pullButtons(pointer.x + window.scrollX, pointer.y + scrolled);
 
     var catchUp = 1 - Math.pow(0.84, Math.min(64, now - last) / 16.7);
     last = now;
@@ -218,9 +259,15 @@
   }
   function queue() { if (!frame) frame = requestAnimationFrame(tick); }
 
+  /* By keyboard on a phone's width, a link would take focus off the bar's edge. */
+  nav.addEventListener("focusin", function (event) { event.target.scrollIntoView({ block: "nearest", inline: "center" }); });
   document.addEventListener("pointermove", point, { passive: true });
   document.documentElement.addEventListener("pointerleave", rest);
-  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("scroll", function () {
+    places.clear();          /* the hero holds its place while the page moves */
+    if (pointer) aim(document.elementFromPoint(pointer.x, pointer.y));
+    queue();
+  }, { passive: true });
   window.addEventListener("resize", function () { places.clear(); queue(); });
   document.addEventListener("toggle", function () { places.clear(); }, true);
   still.addEventListener("change", function () {

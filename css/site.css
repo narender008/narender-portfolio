@@ -124,6 +124,7 @@ svg { display: block; }
   background-image:
     repeating-linear-gradient(30deg, var(--light-line) 0 1px, transparent 1px 44px),
     repeating-linear-gradient(150deg, var(--light-line) 0 1px, transparent 1px 44px);
+  opacity: var(--light-lines);
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .js .light { display: block; }
@@ -150,9 +151,10 @@ svg { display: block; }
 }
 /* Asked for as "reduce" and not as "no-preference": a browser that does not
    know the question answers no to both, and would lose its glass. */
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .glass, .top .top__bar.glass {
-    background: var(--glass-solid);
+@media screen and (prefers-reduced-transparency: reduce), screen and (prefers-contrast: more), screen and (forced-colors: active) {
+  /* A person's setting outranks every state of the bar and the panels. */
+  .glass {
+    background: var(--glass-solid) !important;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -160,8 +162,6 @@ svg { display: block; }
 
 /* Panels: the glass that answers the pointer. Script sets --px/--py (pointer
    position in the panel) and --rx/--ry (-1 to 1, the lean). */
-@property --px { syntax: "<length>"; inherits: true; initial-value: -20rem; }
-@property --py { syntax: "<length>"; inherits: true; initial-value: -20rem; }
 .panel {
   position: relative;
   isolation: isolate;
@@ -188,7 +188,8 @@ svg { display: block; }
 .lit[data-on] .panel::before, .panel[data-hot]::after { opacity: 1; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .panel { transition: transform 0.6s var(--ease); }
-  .panel[data-hot] {
+  /* A panel that is open is being read, so it stays flat. */
+  .panel[data-hot]:not(:has(.more[open])) {
     transform: perspective(var(--from, 56rem)) rotateX(calc(var(--rx, 0) * var(--tilt))) rotateY(calc(var(--ry, 0) * var(--tilt)));
     transition-duration: 0.09s;
   }
@@ -231,6 +232,14 @@ svg { display: block; }
 }
 .top__bar.glass { background: var(--glass-sheen), linear-gradient(var(--bar-veil) 0 0); }
 .js .top:not(.top--pill) .top__bar.glass { background: var(--glass-tint); box-shadow: none; }
+/* Night behind the pill, so a heading fades out as it goes under the links. */
+.top::before {
+  content: "";
+  position: absolute; inset: 0 0 -1.5rem;
+  background: linear-gradient(var(--night) 35%, transparent);
+  opacity: 0;
+}
+.top--pill::before { opacity: 0.85; }
 .top--pill .top__bar {
   max-width: min(47rem, 100% - 2 * var(--space-3));
   height: 3rem;
@@ -250,13 +259,14 @@ svg { display: block; }
 /* How far down the page is read. Where scroll timelines are missing it is not
    drawn at all: a line that cannot move would say something untrue. */
 .top__progress {
-  position: absolute; left: var(--space-5); right: var(--space-5); bottom: -1px;
+  position: absolute; inset-inline: max(var(--gutter), (100% - var(--wide)) / 2); bottom: -1px;
   height: 2px;
   border-radius: 1px;
   background: var(--cost);
   transform-origin: 0 50%;
   scale: 0 1;
 }
+.top--pill .top__progress { inset-inline: var(--space-5); }
 .top__nav {
   margin-left: auto;
   display: flex; align-items: center; gap: var(--space-1);
@@ -290,6 +300,7 @@ svg { display: block; }
   border-radius: var(--radius);
 }
 .top__nav a:hover { color: var(--on-night); background: var(--night-2); }
+.top__nav a[aria-current] { color: var(--on-night); background: var(--night-line); }
 .top__nav a:active { background: var(--night-line); opacity: 1; }
 /* The nav clips what overflows it, so its links wear the ring inside. */
 .top__nav a:focus-visible { outline-offset: -3px; }
@@ -298,7 +309,9 @@ svg { display: block; }
 .hero, .section, .foot {
   padding-inline: max(var(--gutter), (100% - var(--wide)) / 2);
 }
-.section { padding-block: var(--space-9); }
+/* The negative margin takes most of the top padding away when a link lands on
+   a section, so its title comes to rest just under the bar. */
+.section { padding-block: var(--space-9); scroll-margin-top: calc(var(--space-7) - var(--space-9)); }
 
 .section__head {
   display: grid; gap: var(--space-4);
@@ -312,6 +325,7 @@ svg { display: block; }
   line-height: var(--leading-tight);
   letter-spacing: -0.02em;
   overflow-wrap: anywhere; min-width: 0;
+  text-wrap: balance;
 }
 .section__deck {
   font-size: var(--text-md);
@@ -326,13 +340,18 @@ svg { display: block; }
 }
 
 /* ---- Hero ---------------------------------------------------------------- */
-.hero {
-  position: relative;
+.hero { padding-block: var(--space-5) var(--space-7); }
+.hero__stage {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
   gap: var(--space-5) var(--space-7);
   align-items: center;
-  padding-block: var(--space-5) var(--space-7);
+}
+/* The stage stays in place for the 360 px of scroll in which the layers part.
+   Without this the drawing would leave the window while it opens. */
+@media screen and (min-width: 60.01rem) and (min-height: 46rem) and (prefers-reduced-motion: no-preference) {
+  .js .hero__stage { position: sticky; top: calc(3.5rem + var(--space-5)); }
+  .js .hero::after { content: ""; display: block; height: 360px; }
 }
 .hero h1 { display: grid; gap: var(--space-4); }
 .hero__name {
@@ -363,9 +382,14 @@ svg { display: block; }
   line-height: 1.5;
   max-width: 34rem;
 }
+.hero__where strong { color: var(--fg); font-weight: 700; }
 .hero__art { position: relative; min-width: 0; }
 .hero__art::before { --hue: var(--l-base); --gx: 50%; --gy: 50%; inset: 22% -2% -2%; }
 .hero__art::after  { --hue: var(--l-obs);  --gx: 50%; --gy: 50%; inset: -16% -6% 46% 18%; }
+.hero__art::before, .hero__art::after { transition: opacity 0.3s var(--ease); }
+/* A layer's light goes out with the layer. */
+.hero__art:has([data-active]:not([data-active="base"]))::before,
+.hero__art:has([data-active]:not([data-active="obs"]))::after { opacity: 0; }
 .actions {
   margin-top: var(--space-5);
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3);
@@ -404,7 +428,7 @@ svg { display: block; }
 .tile dt { font-size: var(--text-sm); line-height: 1.35; color: var(--fg-2); }
 
 .btn {
-  display: inline-flex; align-items: center;
+  display: inline-flex; align-items: center; justify-content: center;
   min-height: 2.75rem;
   padding: var(--space-2) var(--space-4);
   border: 1px solid transparent;
@@ -420,9 +444,10 @@ svg { display: block; }
 .btn--quiet { color: var(--fg); border-color: var(--glass-edge); }
 .btn--quiet:hover { border-color: var(--on-night-2); }
 .btn--quiet:active { background: var(--night-line); opacity: 1; }
-/* The main button leans toward the pointer; script sets --ox/--oy in px. */
+/* The main button leans toward the pointer; script sets --ox/--oy in px. It
+   stops short of the gap to the next button, which is clear glass. */
 .magnet {
-  translate: calc(var(--ox, 0px) * var(--motion)) calc(var(--oy, 0px) * var(--motion));
+  translate: clamp(-0.625rem, var(--ox, 0px) * var(--motion), 0.625rem) calc(var(--oy, 0px) * var(--motion));
   transition: translate 0.35s var(--ease);
 }
 
@@ -471,11 +496,11 @@ svg { display: block; }
   font-size: 17px; font-weight: 650; font-stretch: 100%;
   paint-order: stroke; stroke: var(--night); stroke-width: 5px; stroke-linejoin: round;
 }
-.lb-base { fill: var(--base); }
-.lb-obs  { fill: var(--obs); }
-.lb-del  { fill: var(--del); }
+.lb-base { fill: var(--l-base); }
+.lb-obs  { fill: var(--l-obs); }
+.lb-del  { fill: var(--l-del); }
 .lb-sec  { fill: var(--sec); }
-.lb-cost { fill: var(--cost); }
+.lb-cost { fill: var(--l-cost); }
 
 /* The parts move with the page: script sets --apart (0 to 1 over the first
    360 px of scroll) and --ex/--ey (-0.5 to 0.5, where the pointer is). Each
@@ -507,7 +532,7 @@ svg { display: block; }
 
 /* The legend: one line per key. Its captions read as a list without script;
    with script they share one slot and show for the key in use. */
-.legend { display: grid; gap: var(--space-3); margin-top: var(--space-2); }
+.legend { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
 .legend__list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2); }
 .key {
   display: inline-flex; align-items: center;
@@ -550,8 +575,7 @@ svg { display: block; }
 }
 .area__name {
   display: flex; align-items: center;
-  font-size: var(--text-sm); font-weight: 600; line-height: 1.4;
-  color: var(--fg-2);
+  font-size: var(--text-md); font-weight: 650; line-height: 1.3;
 }
 .area__say {
   font-family: var(--font-display);
@@ -591,6 +615,8 @@ svg { display: block; }
 .slot--case, .slot--ship { --gx: 50%; --gy: 8.5rem; }
 /* Tall panels are seen from further back, or the lean would bend their text. */
 .case, .ship { --from: 110rem; }
+/* While one panel of the pair is open, the other keeps its own height. */
+.cases:has(.more[open]) { align-items: start; }
 .cases {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
@@ -726,7 +752,7 @@ svg { display: block; }
     gap: var(--space-2) var(--space-6);
     padding-block: var(--pad);
   }
-  .ship--wide > .vg         { grid-area: fig; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0; display: grid; align-content: center; border-radius: 0 calc(var(--radius-panel) - 1px) calc(var(--radius-panel) - 1px) 0; }
+  .ship--wide > .vg         { grid-area: fig; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0; padding-block: var(--space-4); display: grid; align-content: center; border-radius: 0 calc(var(--radius-panel) - 1px) calc(var(--radius-panel) - 1px) 0; }
   .ship--wide .tag           { grid-area: tag; }
   .ship--wide .ship__title   { grid-area: title; }
   .ship--wide .ship__outcome { grid-area: outcome; }
@@ -948,21 +974,22 @@ svg { display: block; }
 .foot {
   display: grid; gap: var(--space-3);
   padding-block: var(--space-6) var(--space-7);
-  border-top: 1px solid var(--night-line);
+  border-top: 1px solid var(--line);
   font-size: var(--text-xs);
-  color: var(--on-night-2);
+  color: var(--fg-2);
 }
 .foot p { max-width: 72ch; }
 
 /* ---- Motion -------------------------------------------------------------- */
 /* On load the stack assembles bottom-up and traffic runs through it for a few
    seconds, then stops. After that, motion follows the person: the page's own
-   scroll drives the progress line and the rail, each section arrives once, and
+   scroll drives the progress line and the rail, each block arrives once, and
    isolating the delivery or observability layer runs its traffic for as long
    as it is shown. With reduced motion none of this block applies, and every
    rule above it describes the finished page. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .top::before { transition: opacity 0.3s var(--ease); }
   .top__bar {
     transition: max-width 0.5s var(--ease), height 0.5s var(--ease), padding 0.5s var(--ease), translate 0.5s var(--ease), border-radius 0.5s var(--ease);
   }
@@ -977,14 +1004,16 @@ svg { display: block; }
   @keyframes settle { from { opacity: 0; transform: translateY(-18px); } }
   @keyframes flow { to { stroke-dashoffset: -28; } }
 
-  /* One arrival per section. Script marks a section that is still below the
-     window with data-await and swaps it for data-arrive when it comes into
-     view; --d is the place in the order. */
-  [data-await] .rise { opacity: 0; }
-  [data-arrive] .rise {
+  /* Each block arrives once. Script marks a block that is still below the window
+     with data-await and swaps it for data-arrive when it comes into view; --d
+     is its place among the blocks that came into view with it. */
+  [data-await] { opacity: 0; }
+  [data-arrive] {
     animation: rise 0.7s var(--ease) backwards;
     animation-delay: calc(var(--d, 0) * 80ms);
   }
+  .slot[data-layer]::before { transition: opacity 0.7s var(--ease); }
+  .slot:has(> [data-await])::before { opacity: 0; }
   @keyframes rise { from { opacity: 0; translate: 0 calc(1.625rem * var(--motion)); } }
 
   @supports (animation-timeline: scroll()) {
@@ -994,8 +1023,8 @@ svg { display: block; }
 
     /* The rail fills as the five stages cross the window, and lights each one. */
     .flow { view-timeline: --flow block; }
-    .flow__step::after  { transform-origin: 0 0; animation: fill-y linear both; animation-timeline: --flow; animation-range: cover calc(18% + var(--n) * 9%) cover calc(27% + var(--n) * 9%); }
-    .flow__step::before { animation: light-up linear both; animation-timeline: --flow; animation-range: cover calc(15% + var(--n) * 9%) cover calc(19% + var(--n) * 9%); }
+    .flow__step::after  { transform-origin: 0 0; animation: fill-y linear both; animation-timeline: --flow; animation-range: cover calc(8% + var(--n) * 7.5%) cover calc(15.5% + var(--n) * 7.5%); }
+    .flow__step::before { animation: light-up linear both; animation-timeline: --flow; animation-range: cover calc(5% + var(--n) * 7.5%) cover calc(9% + var(--n) * 7.5%); }
     @keyframes light-up { from { border-color: var(--night-line); color: var(--on-night-2); } }
   }
 }
@@ -1007,7 +1036,7 @@ svg { display: block; }
 
 /* ---- Responsive ---------------------------------------------------------- */
 @media (max-width: 68rem) {
-  .section { padding-block: var(--space-8); }
+  .section { padding-block: var(--space-8); scroll-margin-top: calc(var(--space-7) - var(--space-8)); }
   .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slot--4, .slot--5, .slot--7 { grid-column: auto; }
   .areas .slot:last-child { grid-column: 1 / -1; }
@@ -1018,12 +1047,14 @@ svg { display: block; }
   .flow__step::before { transform: none; }
   .flow__step::after { top: 1.75rem; bottom: 0; left: calc(0.875rem - 1px); right: auto; width: 2px; height: auto; }
 }
+/* Two columns in a small window draw the stack small; its labels stay readable. */
+@media (min-width: 60.01rem) and (max-width: 76rem) { .dg-label { font-size: 20px; } }
 @media (max-width: 60rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero__stage { grid-template-columns: minmax(0, 1fr); }
   .hero__art { width: 100%; max-width: 44rem; justify-self: center; }
 }
 @media (max-width: 48rem) {
-  .section { padding-block: var(--space-7) var(--space-6); }
+  .section { padding-block: var(--space-7) var(--space-6); scroll-margin-top: calc(var(--space-5) - var(--space-7)); }
   .sub { margin-bottom: var(--space-4); }
   .section__head { margin-bottom: var(--space-6); }
   .area { padding: var(--space-4); }
@@ -1061,7 +1092,8 @@ svg { display: block; }
   .dg-label { display: none; }
   /* Labels gone, the drawing's side margins are empty: crop them so the
      stack itself gets the width. */
-  .stack__art { overflow: hidden; }
+  .stack__art { overflow: hidden; overflow: clip visible; padding-bottom: var(--space-5); }
+  .part--git { --dx: 0; }
   .stack__svg { width: 120%; margin-left: -13%; }
   .top__home { display: none; }
   .top__nav { margin-left: calc(var(--space-3) * -1); }
@@ -1073,7 +1105,7 @@ svg { display: block; }
 
 /* Paper: the deep hues on white, no plane, no light, no glass. */
 @media print {
-  .top, .skip-link, .legend__hint, .plane, .slot[data-layer]::before, .hero__art::before, .hero__art::after, .tiles::before { display: none; }
+  .top, .skip-link, .js .legend__caps > .legend__hint, .plane, .slot[data-layer]::before, .hero__art::before, .hero__art::after, .tiles::before { display: none; }
   body {
     --fg: var(--ink); --fg-2: var(--ink-2); --line: var(--paper-line); --focus: var(--base-d); --bg: var(--paper);
     --l-base: var(--base-d); --l-del: var(--del-d); --l-obs: var(--obs-d); --l-sec: var(--sec-d); --l-cost: var(--cost-d);
@@ -1081,12 +1113,15 @@ svg { display: block; }
   .glass { background: none; border-color: var(--line); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .btn--solid { border-color: var(--line); color: var(--ink); background: none; }
   .group__items li { background: none; border: 1px solid var(--line); }
+  .dg-label:not(.lb-sec) { stroke: none; }
   .vg {
     --fg: var(--on-night); --fg-2: var(--on-night-2);
     --l-base: var(--base); --l-del: var(--del); --l-obs: var(--obs); --l-sec: var(--sec); --l-cost: var(--cost);
     background: var(--night);
     print-color-adjust: exact;
   }
-  [data-await] .rise { opacity: 1; }
+  [data-await] { opacity: 1; }
+  .slot, .role { break-inside: avoid; }
+  .flow__step::before, .flow__step::after { animation: none; }
   .js .legend__caps > .cap { grid-area: auto; visibility: visible; text-align: left; }
 }

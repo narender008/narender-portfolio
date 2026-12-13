@@ -14,7 +14,7 @@
   --on-night:     #eef2fc;   /* text on night                              */
   --on-night-2:   #c6cfea;   /* secondary text on night and on glass       */
 
-  /* Paper is the printed page only. */
+  /* Paper is for print only: this page on paper, and resume.html. */
   --paper:        #f3f6fc;
   --paper-line:   #c9d3e8;   /* rules on paper                             */
   --ink:          #121d45;   /* text on paper (the same cobalt as night)   */
@@ -94,7 +94,9 @@
 
   --glow-peak:    0.62;
   --spot:         14%;        /* pointer light on a panel's surface, in its hue */
-  --light-line:   rgb(107 149 255 / 0.35);   /* drafting grid under the pointer */
+  --light-line:   #6b95ff;                         /* the grid lines in the pointer's light, */
+  --light-lines:  0.35;                            /* and the strength of all of them together: */
+                                                   /* lines that cross must not add up */
   --light-fill:   rgb(107 149 255 / 0.05);
   --light-over:   0.3;        /* what is left of it while the pointer is on a panel */
 

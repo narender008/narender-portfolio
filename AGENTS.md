@@ -13,22 +13,28 @@ scenario, not just a convenience.
 ## Before changing anything visual
 
 The page was redesigned in September 2026 ("systems-visual": an isometric
-platform drawing in the hero, five layer hues as the colour key throughout).
-`DESIGN.md` records the system and its reasoning; read it first and build new
-content from its vocabulary (surfaces, layer hues, iso tile, section-head
-pattern, `--space-*` scale) rather than inventing new devices. A hue always
-means its layer. When the captain reopens a design decision, record the change
-and its reasoning in `DESIGN.md` instead of quietly editing the rule it replaces.
+platform drawing in the hero, five layer hues as the colour key throughout) and
+rebuilt on that system in December 2026 with glass, motion and an Expertise
+section. `DESIGN.md` records the system, its reasoning and which rules December
+reopened; read it first and build new content from its vocabulary (layer hues, iso
+tile, glass panels, section-head pattern, `--space-*` scale) rather than inventing
+new devices. A hue always means its layer. When the owner reopens a design
+decision, record the change and its reasoning in `DESIGN.md` instead of quietly
+editing the rule it replaces.
 
 ## Sharp edges
 
 - **Tokens only.** `css/site.css` and `css/resume.css` must never contain a hex,
   `oklch()`, `rgb()`, or a literal font name. Colour and type live in
-  `css/tokens.css` and are consumed as `var(--…)`. Contrast was verified numerically across every token pair, so an
-  inline colour is an unverified colour.
-- **Hues follow the surface.** `.night` and `.paper` set `--fg`, `--fg-2`,
-  `--focus` and the `--l-*` layer hues; `data-layer` picks one as `--hue`. Use
-  those variables, not the raw bright/deep tokens, so text keeps its contrast.
+  `css/tokens.css` and are consumed as `var(--…)`. Contrast was verified
+  numerically across every token pair, so an inline colour is an unverified colour.
+- **Hues follow the surface.** `body` sets `--fg`, `--fg-2`, `--focus` and the
+  `--l-*` layer hues, and the print rules swap them; `data-layer` picks one as
+  `--hue`. Use those variables, not the raw bright/deep tokens. On glass, text is
+  `--fg` or `--fg-2` only: a hue fails there.
+- **Glass breaks from above.** `opacity`, `filter`, `mask` or `will-change` on any
+  ancestor of a `.glass` element cuts it off from the page behind it, and it goes
+  flat without an error.
 - **Fonts are `data:` URIs in `css/fonts.css`, not linked files.** Chrome blocks
   cross-origin font fetches from `file://`; linking would break the double-click
   case and print CORS errors. `assets/fonts/*.woff2` are the sources — regenerate
@@ -74,7 +80,9 @@ slices if the phone page grows past it. Probe traps that make gates pass
 vacuously: `html` and `body` clip horizontal overflow, so compare each element's
 box to the viewport rather than reading `scrollWidth`; and detect wrapped link
 labels with `Range.getClientRects()` over visible text nodes, because box height
-counts a 44 px touch target as two lines. Scope any font-family probe to rendered body
+counts a 44 px touch target as two lines. Headless Firefox and WebKit captures
+leave `backdrop-filter` out, so judge the glass there from a real window (a
+virtual display will do). Scope any font-family probe to rendered body
 text — `<html>` has no `font-family` and computes to Times.
 
 ## Maintaining this file

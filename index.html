@@ -29,8 +29,9 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
-<!-- Set before first paint, so the legend's captions do not collapse on screen. -->
-<script>document.documentElement.classList.add("js");</script>
+<!-- Set before first paint, so the legend's captions do not collapse on screen. Taken
+     away if js/site.js does not load or stops, so nothing waits for a script that is gone. -->
+<script>document.documentElement.classList.add("js");addEventListener("error",function(){document.documentElement.classList.remove("js")},true);</script>
 </head>
 
 <body>
@@ -61,13 +62,14 @@
        cluster on it, delivery arriving from Git, telemetry rising off the nodes,
        a perimeter around it, and the node pools that carry the cost story. -->
   <section class="hero" aria-labelledby="hero-name">
+    <div class="hero__stage">
     <div class="hero__text">
       <h1 id="hero-name">
         <span class="hero__name">Narender Kumar</span>
         <span class="hero__role">Principal Platform &amp; Reliability Engineer</span>
       </h1>
       <p class="hero__lede">I build cloud platforms that <strong>stay up</strong>, <strong>stay secure</strong> and <strong>cost less</strong>.</p>
-      <p class="hero__where">11 years across SRE, DevOps, cloud infrastructure and observability. AWS and Kubernetes. Bengaluru, India.</p>
+      <p class="hero__where"><strong>11 years</strong> across SRE, DevOps, cloud infrastructure and observability. AWS and Kubernetes. Bengaluru, India.</p>
       <div class="actions">
         <a class="btn btn--solid magnet" href="mailto:narendra096@outlook.com">Start a conversation</a>
         <a class="btn btn--quiet glass" href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Résumé</a>
@@ -230,6 +232,7 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
   <!-- What I do. Seven areas of expertise: the promise, the proof, and a link to
@@ -259,7 +262,7 @@
           <h3 class="area__name">Security and DevSecOps</h3>
           <p class="area__say">Protection that is tuned on real traffic, from the edge to the runtime.</p>
           <ul class="chips">
-            <li>Every managed WAF rule reviewed on a week of real traffic</li>
+            <li>Every vetted managed WAF rule reviewed on a week of real traffic</li>
             <li>WAF implementation</li>
             <li>Rate limit rules</li>
             <li>mTLS setup</li>
@@ -278,7 +281,7 @@
           <p class="area__say">The platform that every application runs on.</p>
           <ul class="chips">
             <li>AWS EKS at ~200 nodes</li>
-            <li>12+ internal clients onboarded</li>
+            <li>12+ internal clients on shared platform tooling</li>
             <li>Capacity set from a 30-day study</li>
             <li>Terraform and Crossplane</li>
           </ul>
@@ -326,7 +329,7 @@
           <h3 class="area__name">Technical leadership</h3>
           <p class="area__say">Lead the team, and teach the system.</p>
           <ul class="chips">
-            <li>~20 engineers</li>
+            <li>~20 engineers across SRE, DevOps and cloud architecture</li>
             <li>Decision reviews</li>
             <li>Architecture pages the team learns from</li>
           </ul>
@@ -861,7 +864,7 @@
       <p class="section__deck">The path a change takes to production, and the standing work around it.</p>
     </div>
 
-    <h3 class="sub">The path of a change</h3>
+    <h3 class="sub rise">The path of a change</h3>
     <ol class="flow rise">
       <li class="flow__step">
         <h4>Evidence before change</h4>
@@ -885,7 +888,7 @@
       </li>
     </ol>
 
-    <h3 class="sub">Standing work</h3>
+    <h3 class="sub rise">Standing work</h3>
     <dl class="standing rise">
       <div>
         <dt>Incident response</dt>
@@ -1145,7 +1148,6 @@
         <h3 class="group__name">Edge &amp; networking</h3>
         <ul class="group__items">
           <li>CloudFront (CDN)</li>
-          <li>CloudFront VPC origins</li>
           <li>AWS WAF <span class="group__note">managed rule groups, Bot Control</span></li>
           <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-traefikproxy"></use></svg>Traefik</li>
           <li>AWS Load Balancer Controller</li>

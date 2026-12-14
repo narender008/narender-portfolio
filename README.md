@@ -89,6 +89,9 @@ Three things go stale with time:
   `index.html`, in the top bar and above the name; a wide window shows the
   first and a narrow one the second. Change both, or take both out.
 
+Counts are digits in figures, chips, headlines and drawings, and words in
+sentences; percentages, sizes and "+" counts are digits everywhere.
+
 Six things to keep in mind:
 
 - **Colours and fonts go through tokens.** Set them in `css/tokens.css`; never

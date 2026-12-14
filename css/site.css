@@ -270,7 +270,9 @@ svg { display: block; }
 /* What the owner is open to, beside the mark while the bar is a bar. It hangs
    from the mark, out of the bar's row, so it never takes room from the links
    and can fade while the bar changes shape. The pill has no room for it, and
-   below 70rem neither has the bar: there the hero says it instead. */
+   below 80rem neither has the bar: there the hero says it instead. A reader's
+   wider letter and word spacing makes the line about a fifth longer, and from
+   80rem it still ends before the first link. */
 .top__brand { position: relative; display: flex; align-items: center; }
 .top__status {
   display: none;
@@ -278,7 +280,7 @@ svg { display: block; }
   margin-left: var(--space-5); padding-left: var(--space-5); border-left: 1px solid var(--line);
   font-size: var(--text-sm); line-height: 1.6; color: var(--fg-2); white-space: nowrap;
 }
-@media (min-width: 70rem) {
+@media (min-width: 80rem) {
   .top__status { display: block; }
   .top--pill .top__status { opacity: 0; visibility: hidden; }
 }
@@ -318,7 +320,9 @@ svg { display: block; }
     mask-image: linear-gradient(to right, transparent, var(--night) var(--nav-fade), var(--night) calc(100% - var(--space-5)), transparent);
   }
   @supports (animation-timeline: scroll()) {
-    .top__links { animation: nav-fade linear both; animation-timeline: scroll(self inline); }
+    /* The fade grows with the distance scrolled: a strip that has moved 2 px
+       must not dim its first link under a full fade. */
+    .top__links { animation: nav-fade linear both; animation-timeline: scroll(self inline); animation-range: 0 var(--space-6); }
     /* As long as the place the script gives the current link (inNav). Longer, and
        at 320 px the pill has no room left for "Credentials" between the fades. */
     @keyframes nav-fade { to { --nav-fade: var(--space-6); } }
@@ -405,7 +409,7 @@ svg { display: block; }
 }
 .hero h1 { display: grid; gap: var(--space-4); }
 .hero__open { display: none; margin-bottom: var(--space-3); font-size: var(--text-sm); line-height: 1.5; color: var(--fg-2); }
-@media (max-width: 69.99rem) { .hero__open { display: block; } }
+@media (max-width: 79.99rem) { .hero__open { display: block; } }
 .hero__name {
   font-family: var(--font-display);
   font-size: var(--text-name);
@@ -617,10 +621,13 @@ svg { display: block; }
   cursor: pointer;
 }
 @media (pointer: coarse) { .key { min-height: 2.75rem; } }
-@media (hover: hover) { .key:hover { border-color: var(--hue); } }
+/* The page ships each key disabled and the script enables it: without the
+   script a key is the drawing's colour key and not a control that does nothing. */
+.key:disabled { cursor: default; }
+@media (hover: hover) { .key:enabled:hover { border-color: var(--hue); } }
 /* A second line inside the edge, so the key in use is not mistaken for a hover. */
 .key[aria-pressed="true"] { background: var(--night-line); border-color: var(--hue); box-shadow: inset 0 0 0 1px var(--hue); }
-.key:active { background: var(--night-line); }
+.key:enabled:active { background: var(--night-line); }
 .legend__caps { display: grid; gap: var(--space-2); }
 .cap, .legend__hint { font-size: var(--text-xs); line-height: 1.5; color: var(--fg-2); }
 .cap strong { color: var(--fg); font-weight: 600; }
@@ -923,8 +930,8 @@ svg { display: block; }
   .flow__step p { font-size: var(--text-sm); line-height: 1.55; }
 }
 
-/* Standing work: six principles, lead phrase over its line, in an even grid;
-   in a wide window, ruled rows with each line beside its lead phrase. */
+/* Standing work: five principles, lead phrase over its line, in a grid; in a
+   wide window, ruled rows with each line beside its lead phrase. */
 .standing {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -965,6 +972,10 @@ svg { display: block; }
 }
 .group__note { color: var(--fg-2); font-weight: 400; }
 .mark { width: 1rem; height: 1rem; fill: currentColor; flex: none; }
+/* The mark stands in the chip's padding, out of the flow, so a note that has
+   dropped starts under the name and not under the mark. */
+.group__items li:has(> .mark) { position: relative; padding-left: calc(var(--space-3) + 1rem + var(--space-2)); }
+.group__items li > .mark { position: absolute; left: var(--space-3); top: 50%; translate: 0 -50%; }
 
 /* ---- Experience ---------------------------------------------------------- */
 .span { margin-bottom: var(--space-7); }
@@ -1047,7 +1058,8 @@ svg { display: block; }
   gap: var(--space-5);
 }
 /* The two certificates carry the hue of their layer; the record beside them
-   is set back, on the same baseline. */
+   is set back, on the same baseline. The name comes first in the source, so a
+   reader who moves by heading hears the mark after it; the mark is drawn above. */
 .cred { display: grid; gap: var(--space-2); align-content: start; padding-top: var(--space-4); border-top: 1px solid var(--line); }
 .cred[data-layer] { padding-top: calc(var(--space-4) - 1px); border-top: 2px solid var(--hue); }
 .cred__mark {
@@ -1058,6 +1070,7 @@ svg { display: block; }
   font-weight: 800; font-stretch: 125%;
   line-height: 1;
   margin-bottom: var(--space-2);
+  order: -1;
 }
 .cred:not([data-layer]) .cred__mark { font-size: var(--text-lg); font-weight: 700; color: var(--fg-2); }
 .cred__name { font-size: var(--text-base); font-weight: 600; line-height: 1.35; text-wrap: balance; }
@@ -1071,9 +1084,11 @@ svg { display: block; }
 .contact .section__title { font-size: var(--text-name); line-height: 0.95; letter-spacing: -0.03em; }
 .contact .actions { margin-top: 0; }
 .contact__ways li { display: flex; min-width: 0; }
-/* Four buttons that cannot share one row stand two by two at equal widths. */
+/* Four buttons that cannot share one row stand two by two at equal widths.
+   A column may shrink below its longest label, so wider spacing wraps a label
+   and does not push a button past the page's edge. */
 @media (min-width: 34.01rem) and (max-width: 63.99rem) {
-  .contact__ways { display: grid; grid-template-columns: repeat(2, max-content); }
+  .contact__ways { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); }
   .contact__ways .btn { flex: 1; }
 }
 
@@ -1124,8 +1139,10 @@ svg { display: block; }
   .hero__art::after  { animation: glow-in 0.8s var(--ease) 0.7s backwards; }
   /* A figure that does not count lands with its layer of the drawing. One that
      counts is out of sight until script starts its count; if script never does,
-     it lands the same way. */
-  .js .tile:not([data-count]) dt, .js .tile[data-count] .n { animation: land 0.5s var(--ease) 0.9s backwards; }
+     it lands the same way. Fill is "both": a finished animation that fills
+     forwards stays in getAnimations(), which is how a late script knows the
+     figure has landed and leaves it. */
+  .js .tile:not([data-count]) dt, .js .tile[data-count] .n { animation: land 0.5s var(--ease) 0.9s both; }
   /* Where the drawing starts below the window, as on a phone, script makes the
      assembly wait until the drawing is in view. */
   .stack[data-wait] :is(.layer, .node, .packet, .pulse, .trace-line) { animation-play-state: paused; }
@@ -1196,6 +1213,8 @@ svg { display: block; }
   .areas .slot:nth-child(-n+2), .areas .slot:last-child { grid-column: 1 / -1; }
   .shipped { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .standing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last principle takes its row; alone in a column it leaves half the row empty. */
+  .standing > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .flow { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .flow__step { padding: 0 0 var(--space-5) var(--space-7); }
   .flow__step::before { transform: none; }

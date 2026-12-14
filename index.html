@@ -231,11 +231,11 @@
            they read as a plain list. -->
       <div class="legend">
         <ul class="legend__list">
-          <li><button class="key glass" type="button" data-layer="base" aria-controls="stack" aria-pressed="false" aria-describedby="cap-base">Cloud &amp; Kubernetes</button></li>
-          <li><button class="key glass" type="button" data-layer="del" aria-controls="stack" aria-pressed="false" aria-describedby="cap-del">Delivery</button></li>
-          <li><button class="key glass" type="button" data-layer="obs" aria-controls="stack" aria-pressed="false" aria-describedby="cap-obs">Observability</button></li>
-          <li><button class="key glass" type="button" data-layer="sec" aria-controls="stack" aria-pressed="false" aria-describedby="cap-sec">Security</button></li>
-          <li><button class="key glass" type="button" data-layer="cost" aria-controls="stack" aria-pressed="false" aria-describedby="cap-cost">Cost</button></li>
+          <li><button class="key glass" type="button" data-layer="base" aria-controls="stack" aria-pressed="false" disabled aria-describedby="cap-base">Cloud &amp; Kubernetes</button></li>
+          <li><button class="key glass" type="button" data-layer="del" aria-controls="stack" aria-pressed="false" disabled aria-describedby="cap-del">Delivery</button></li>
+          <li><button class="key glass" type="button" data-layer="obs" aria-controls="stack" aria-pressed="false" disabled aria-describedby="cap-obs">Observability</button></li>
+          <li><button class="key glass" type="button" data-layer="sec" aria-controls="stack" aria-pressed="false" disabled aria-describedby="cap-sec">Security</button></li>
+          <li><button class="key glass" type="button" data-layer="cost" aria-controls="stack" aria-pressed="false" disabled aria-describedby="cap-cost">Cost</button></li>
         </ul>
         <div class="legend__caps">
           <p class="legend__hint">Choose a layer to see it alone in the drawing.</p>
@@ -323,7 +323,7 @@
           <p class="area__say">Full visibility with no change to application code.</p>
           <ul class="chips">
             <li class="chip--result">~2 TB of telemetry per day</li>
-            <li>Logs, metrics and traces correlated (eBPF)</li>
+            <li>Logs, metrics and traces correlated&nbsp;(eBPF)</li>
             <li>Splunk to LGTM migration</li>
           </ul>
           <a class="area__link" href="#telemetry">Work: correlated telemetry</a>
@@ -468,9 +468,9 @@
             <div class="more__body">
               <dl class="steps">
                 <div><dt>Before</dt><dd>A Grafana-based stack. The telemetry it produced was not rich enough to work from.</dd></div>
-                <div><dt>Problem</dt><dd>Context was lost between logs, metrics and traces. The three signals did not correlate.</dd></div>
+                <div><dt>Problem</dt><dd>Logs, metrics and traces did not correlate, so context was lost between them.</dd></div>
                 <div><dt>Approach</dt><dd>Evaluated eBPF-based tooling, then implemented Groundcover in a BYOC (bring-your-own-cloud) deployment across the organisation.</dd></div>
-                <div><dt>Result</dt><dd>Full visibility with no manual instrumentation: deep, low-overhead, code-free monitoring.</dd></div>
+                <div><dt>Result</dt><dd>Full visibility at low overhead, with no manual instrumentation.</dd></div>
               </dl>
             </div>
           </details>
@@ -529,11 +529,12 @@
           </figure>
           <p class="tag">GitOps delivery</p>
           <h3 class="ship__title">A release pipeline that ships exactly what was tested</h3>
-          <p class="ship__outcome">Merged into all 16 production service repositories</p>
+          <p class="ship__outcome">One release workflow for all 16 production services</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about the release pipeline</span></summary>
             <div class="more__body">
-              <p>I built one reusable GitHub Actions release workflow. A release is frozen at exact commit SHAs, shared libraries included, and later promoted from that tag, never from the tip of main. Re-running a promotion reuses builds already made from the same commit. Patches take an explicit list of commits or a hotfix branch. Rollback is a GitOps revert that ArgoCD follows. Guards refuse a redeploy that would move production backwards, and check library tags before any tag is created.</p>
+              <p>I built one reusable GitHub Actions release workflow. A release is frozen as a tag at exact commit SHAs, shared libraries included, and later promoted from that tag, never from the tip of main.</p>
+              <p>Re-running a promotion reuses builds already made from the same commit. Patches take an explicit list of commits or a hotfix branch. Rollback is a GitOps revert that ArgoCD follows. Guards refuse a redeploy that would move production backwards, and check library tags before any tag is created.</p>
               <p><strong>Outcome:</strong> the full path (develop, freeze, promote, patch, rollback) was validated end to end, and the team has a step-by-step release guide and a cutover checklist.</p>
               <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> GitHub Actions (reusable workflows), Amazon ECR, ArgoCD, Helm, Git</p>
             </div>
@@ -581,8 +582,7 @@
             <summary>Read more<span class="visually-hidden"> about database sizing</span></summary>
             <div class="more__body">
               <p>I measured real I/O on the Aurora PostgreSQL fleet against the I/O-Optimized break-even point before moving anything. The development databases moved to Aurora Serverless v2.</p>
-              <p>Terraform and live state were left in agreement. I also hardened the workflow that scales the development data plane: a long run now keeps valid credentials, and treats a failed API call as an error rather than as a finished step.</p>
-              <p><strong>Outcome:</strong> the repaired scale-down ran clean end to end.</p>
+              <p>I left Terraform and live state in agreement. I also hardened the workflow that scales the development data plane: a long run now keeps valid credentials, and treats a failed API call as an error rather than as a finished step. The repaired scale-down ran clean end to end.</p>
               <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> Aurora PostgreSQL, Aurora Serverless v2, Terraform, GitHub Actions, CloudWatch</p>
             </div>
           </details>
@@ -706,7 +706,7 @@
           </figure>
           <p class="tag">Observability</p>
           <h3 class="ship__title">Dashboards that answer the question</h3>
-          <p class="ship__outcome">Three shared dashboards rebuilt, overview above and detail below</p>
+          <p class="ship__outcome">3 shared dashboards rebuilt for stakeholders and engineers</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about the dashboards</span></summary>
             <div class="more__body">
@@ -752,7 +752,7 @@
             </svg>
           </figure>
           <p class="tag">GitOps delivery</p>
-          <h3 class="ship__title">GitOps delivery that stays out of the workload’s way</h3>
+          <h3 class="ship__title">ArgoCD syncs that stay out of the workload’s way</h3>
           <p class="ship__outcome">A sync never recreates what a workload depends on</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about ArgoCD sync waves</span></summary>
@@ -792,7 +792,7 @@
             </svg>
           </figure>
           <p class="tag">Cloud &amp; Kubernetes</p>
-          <h3 class="ship__title">Capacity and disruption set from measurement</h3>
+          <h3 class="ship__title">Capacity and disruption set from a 30-day study</h3>
           <p class="ship__outcome">A drain evicts one or two pods of a service at a time</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about capacity and disruption</span></summary>
@@ -801,7 +801,7 @@
               <p>Three changes that landed:</p>
               <ul class="bullets">
                 <li>A data-processing service moved from a fixed replica count to metrics-driven autoscaling in development and production, with its CPU request set from measured load.</li>
-                <li>The self-hosted CI runner fleet was right-sized from fourteen days of peaks across more than a thousand runner pods. Every limit is at least twice the observed peak, and every container, including the Docker-in-Docker build container, carries explicit requests and limits.</li>
+                <li>The self-hosted CI runner fleet was rightsized from fourteen days of peaks across more than a thousand runner pods. Every limit is at least twice the observed peak, and every container, including the Docker-in-Docker build container, carries explicit requests and limits.</li>
                 <li>Production PodDisruptionBudgets moved from minAvailable to per-service maxUnavailable integers, because percentages round down to zero on small replica counts.</li>
               </ul>
               <p><strong>Outcome:</strong> the service autoscales in both environments, the runner fleet runs at its new sizes, and each production service’s disruption budget is sized to its replica count.</p>
@@ -847,11 +847,11 @@
           </figure>
           <p class="tag">Whole platform</p>
           <h3 class="ship__title">Architecture the team can learn from</h3>
-          <p class="ship__outcome">Architecture diagrams and delivery pages published</p>
+          <p class="ship__outcome">The platform documented as it actually runs</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about the architecture documentation</span></summary>
             <div class="more__body">
-              <p>I documented the platform as it actually runs, for the team to work from.</p>
+              <p>I wrote it for the team to work from.</p>
               <p>What it covers:</p>
               <ul class="bullets">
                 <li>the AWS infrastructure</li>
@@ -912,7 +912,7 @@
         <dd>Multi-AZ high availability and disaster recovery, with automated failover and tested restore runbooks. No single point of failure.</dd>
       </div>
       <div>
-        <dt>Cost and performance</dt>
+        <dt>Cost governance</dt>
         <dd>Savings Plans and reservations are sized against the optimised floor, never against usage from before the optimisation.</dd>
       </div>
       <div>
@@ -964,7 +964,7 @@
             <ul class="role__points more__body">
               <li data-layer="base">Architected and operate the AWS EKS clusters that run all company applications, at 99.99% availability across production environments.</li>
               <li data-layer="base">Designed and implemented a multi-AZ HA and disaster-recovery setup with automated failover and tested restore runbooks, eliminating single points of failure.</li>
-              <li data-layer="sec">Secured the platform from the edge to the runtime: WAF implementation, rate-limit rules and mTLS setup, with CloudFront and AWS WAF at the edge, OIDC federation for AWS access and Falco at runtime.</li>
+              <li data-layer="sec">Secured the platform: WAF implementation, rate-limit rules and mTLS setup, with CloudFront and AWS WAF at the edge, OIDC federation for AWS access and Falco at runtime.</li>
               <li data-layer="cost">Reduced AWS cloud spend by roughly 80% through rightsizing, Spot, Graviton, Savings Plans, storage tiering and ongoing cost governance.</li>
               <li data-layer="obs">Built an in-house, full-stack observability solution and layered a BYOC, eBPF-based Groundcover deployment over it: full visibility with no application instrumentation.</li>
               <li data-layer="del">Built one reusable GitHub Actions release workflow, merged into all sixteen production service repositories.</li>
@@ -1213,23 +1213,23 @@
     </div>
     <ul class="creds">
       <li class="cred" data-layer="base">
-        <p class="cred__mark">CKA</p>
         <h3 class="cred__name">Certified Kubernetes Administrator</h3>
+        <p class="cred__mark">CKA</p>
         <p class="cred__by">CNCF / Linux Foundation</p>
       </li>
       <li class="cred" data-layer="sec">
-        <p class="cred__mark">CKS</p>
         <h3 class="cred__name">Certified Kubernetes Security Specialist</h3>
+        <p class="cred__mark">CKS</p>
         <p class="cred__by">CNCF / Linux Foundation</p>
       </li>
       <li class="cred">
-        <p class="cred__mark">2015</p>
         <h3 class="cred__name">B.Tech, Information Technology</h3>
+        <p class="cred__mark">2015</p>
         <p class="cred__by">Galgotias College of Engineering &amp; Technology, Greater Noida</p>
       </li>
       <li class="cred">
-        <p class="cred__mark">EN / HI</p>
         <h3 class="cred__name">English and Hindi</h3>
+        <p class="cred__mark">EN / HI</p>
         <p class="cred__by">Fluent in both.</p>
       </li>
     </ul>

@@ -30,6 +30,7 @@
 
     keys.forEach(function (key) {
       var layer = key.dataset.layer;
+      key.disabled = false;
       key.addEventListener("pointerenter", function () { hovered = layer; show(layer); });
       key.addEventListener("focus", function () { show(layer); });
       key.addEventListener("blur", function () { show(pinned); });
@@ -51,10 +52,11 @@
     /* A headline figure belongs to a layer too: a mouse on its tile lights that
      * layer in the drawing. The caption stays as it is: a pointer cannot go from
      * the tile to a caption without leaving the tile, and Escape could not put
-     * it away. Keyboard and touch have the keys for this. */
+     * it away. Keyboard and touch have the keys for this. A pinned key wins:
+     * the drawing and the caption must not name two layers. */
     all(".tile[data-layer]").forEach(function (tile) {
       tile.addEventListener("pointerenter", function (event) {
-        if (event.pointerType === "mouse") figure.dataset.active = tile.dataset.layer;
+        if (event.pointerType === "mouse" && !pinned) figure.dataset.active = tile.dataset.layer;
       });
       tile.addEventListener("pointerleave", function () { show(hovered || pinned); });
     });
@@ -304,18 +306,22 @@
     magnets.forEach(function (el) { el.style.removeProperty("--ox"); el.style.removeProperty("--oy"); });
   }
 
+  /* A pointer that stops is a person reading: the panel lies flat again, and
+   * its text is sharp. A page that stops under a still pointer is the same
+   * person, so a scroll starts the wait too: Chromium and Firefox send no move
+   * after one. */
+  function settleSoon() {
+    clearTimeout(settling);
+    if (hot) settling = setTimeout(function () { if (hot) hot.dataset.rest = ""; }, 600);
+  }
+
   function point(event) {
     if (event.pointerType === "touch" || !mouse.matches || still.matches) return;
     pointer = { x: event.clientX, y: event.clientY };
     if (!at) at = { x: pointer.x, y: pointer.y };
     aim(event.target);
-    /* A pointer that stops is a person reading: the panel lies flat again, and
-     * its text is sharp. */
-    clearTimeout(settling);
-    if (hot) {
-      if ("rest" in hot.dataset) { delete hot.dataset.rest; warm(hot); }
-      settling = setTimeout(function () { if (hot) hot.dataset.rest = ""; }, 600);
-    }
+    if (hot && "rest" in hot.dataset) { delete hot.dataset.rest; warm(hot); }
+    settleSoon();
     queue();
   }
 
@@ -387,7 +393,7 @@
     /* The page moved under a pointer that did not: ask once per frame what it
      * rests on now, before anything is written. In the scroll event itself the
      * question would force a layout for every event. */
-    if (pointer && scrolled !== under) aim(document.elementFromPoint(pointer.x, pointer.y));
+    if (pointer && scrolled !== under) { aim(document.elementFromPoint(pointer.x, pointer.y)); settleSoon(); }
     under = scrolled;
     mark();
     /* Two lines, not one: a page that rests near a single line would flip the
@@ -465,9 +471,14 @@
    * stays where it is. */
   var ships = all(".slot--ship:not(.slot--wide) > .ship");
   var isOpen = function (ship) { return ship.querySelector(".more").open; };
+  /* The label's place is kept in page pixels. Its place on the screen would be
+   * stale by the toggle if the browser was still scrolling the label into view,
+   * and the correction would then throw the label off the screen. */
   var clicked = null;        /* where the label was before the card changed */
+  var pageTop = function (el) { return el.getBoundingClientRect().top + window.scrollY; };
   document.addEventListener("click", function (event) {
-    if (event.target.closest(".more summary")) clicked = event.target.closest(".more").getBoundingClientRect().top;
+    var label = event.target.closest(".more summary");
+    if (label) clicked = pageTop(label);
   });
   function markBeside() {
     var rows = ships.map(function (ship) { return ship.parentElement.offsetTop; });
@@ -478,7 +489,15 @@
   }
   document.addEventListener("toggle", function (event) {
     markBeside();
-    if (clicked !== null) window.scrollBy({ top: event.target.getBoundingClientRect().top - clicked, behavior: "instant" });
+    var label = event.target.querySelector("summary");
+    if (clicked !== null && label) {
+      var moved = pageTop(label) - clicked;
+      if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: "instant" });
+      var box = label.getBoundingClientRect();
+      if (document.activeElement === label && (box.top < 0 || box.bottom > window.innerHeight)) {
+        label.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+    }
     clicked = null;
     places.clear();
   }, true);

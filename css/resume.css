@@ -61,13 +61,13 @@ b { font-weight: 650; }
   line-height: var(--leading-snug);
 }
 .head__contact {
-  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2);
+  display: flex; flex-wrap: wrap; gap: var(--space-1) 0.25em;   /* a word space: each dot sits midway */
   margin-top: var(--space-3);
   color: var(--ink-2);
 }
-/* A real separator: in the PDF's text order the items otherwise run together,
-   and an address pattern then starts at "India". */
-.head__contact li + li::before { content: "·\a0\a0"; }
+/* The dots between the items are text in the page. Without them the items run
+   together in the PDF's text order and an address pattern starts at "India";
+   as generated content they print outside the PDF's tags. */
 
 .summary {
   margin-top: var(--space-5);
@@ -76,7 +76,7 @@ b { font-weight: 650; }
   text-wrap: pretty;
 }
 .areas { margin-top: var(--space-2); color: var(--ink-2); text-wrap: balance; }
-.areas span { white-space: nowrap; }
+.areas span, .nobr { white-space: nowrap; }
 
 /* ---- Main results -------------------------------------------------------- */
 .figures {

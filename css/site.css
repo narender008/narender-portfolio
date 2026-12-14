@@ -196,15 +196,14 @@ svg { display: block; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .panel { transition: transform 0.6s var(--ease); }
   /* A panel that is open is being read, so it stays flat. */
-  .panel[data-hot]:not(:has(.more[open])) {
+  /* So does one under a pointer that has stopped, which script marks: a person
+     who stops is reading, and text on a leaning panel is soft. */
+  .panel[data-hot]:not([data-rest], :has(.more[open])) {
     transform: perspective(var(--from, 56rem)) rotateX(calc(var(--rx, 0) * var(--tilt))) rotateY(calc(var(--ry, 0) * var(--tilt)));
     transition-duration: 0.09s;
   }
-  /* Script marks the first moments on a panel "new": it eases into its lean. And
-     it marks a pointer that has stopped: the panel lies flat again, because a
-     person who stops is reading, and text on a leaning panel is soft. */
-  .panel[data-hot="new"]:not(:has(.more[open])) { transition-duration: 0.35s; }
-  .panel[data-hot][data-rest] { transform: none; transition-duration: 0.6s; }
+  /* Script marks the first moments on a panel "new": it eases into its lean. */
+  .panel[data-hot="new"]:not([data-rest], :has(.more[open])) { transition-duration: 0.35s; }
 }
 /* A link to a panel lights its edge, so it is clear which one was meant. */
 .panel:target { border-color: var(--hue, var(--on-night-2)); }
@@ -268,12 +267,20 @@ svg { display: block; }
   text-decoration: none;
   padding: var(--space-3) 0;
 }
-/* What the owner is open to, beside the mark while the bar is a bar: the pill and a
-   narrow bar have no room for it, and below 64rem the hero says it instead. */
-.top__status { display: none; padding-left: var(--space-5); border-left: 1px solid var(--line); font-size: var(--text-sm); line-height: 1.6; color: var(--fg-2); white-space: nowrap; }
-@media (min-width: 64rem) {
+/* What the owner is open to, beside the mark while the bar is a bar. It hangs
+   from the mark, out of the bar's row, so it never takes room from the links
+   and can fade while the bar changes shape. The pill has no room for it, and
+   below 70rem neither has the bar: there the hero says it instead. */
+.top__brand { position: relative; display: flex; align-items: center; }
+.top__status {
+  display: none;
+  position: absolute; left: 100%; top: 50%; translate: 0 -50%;
+  margin-left: var(--space-5); padding-left: var(--space-5); border-left: 1px solid var(--line);
+  font-size: var(--text-sm); line-height: 1.6; color: var(--fg-2); white-space: nowrap;
+}
+@media (min-width: 70rem) {
   .top__status { display: block; }
-  .top--pill .top__status { display: none; }
+  .top--pill .top__status { opacity: 0; visibility: hidden; }
 }
 /* How far down the page is read. Where scroll timelines are missing it is not
    drawn at all: a line that cannot move would say something untrue. */
@@ -288,6 +295,10 @@ svg { display: block; }
 .top--pill .top__progress { inset-inline: var(--space-5); }
 .top__nav, .top__links { display: flex; align-items: center; gap: var(--space-1); min-width: 0; }
 .top__nav { margin-left: auto; }
+/* Chromium brings a focused link clear of the root's scroll padding, even in a
+   bar that never leaves the window, and so moves the page up at every Tab.
+   The same length, negative, cancels it. */
+.top a { scroll-margin-top: -5.5rem; }
 .top__links { overflow-x: auto; scrollbar-width: none; }
 .top__links::-webkit-scrollbar { display: none; }
 /* Narrow screens: six links scroll sideways in a strip of their own, and the way
@@ -298,7 +309,9 @@ svg { display: block; }
    scroll timelines exist the left edge fades in once the links have moved. */
 @property --nav-fade { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @media (max-width: 48rem) {
-  .top__nav { --inset: 0.375rem; }
+  /* The gap keeps a link cut by the strip's faded end out of reach of a thumb
+     that aims at the pill beside it. */
+  .top__nav { --inset: 0.375rem; gap: var(--space-4); }
   .top--pill .top__nav { margin-right: calc(var(--inset) - var(--space-4)); }
   .top__links {
     padding-right: var(--space-5);
@@ -306,7 +319,9 @@ svg { display: block; }
   }
   @supports (animation-timeline: scroll()) {
     .top__links { animation: nav-fade linear both; animation-timeline: scroll(self inline); }
-    @keyframes nav-fade { to { --nav-fade: var(--space-7); } }
+    /* As long as the place the script gives the current link (inNav). Longer, and
+       at 320 px the pill has no room left for "Credentials" between the fades. */
+    @keyframes nav-fade { to { --nav-fade: var(--space-6); } }
   }
 }
 .top__nav a {
@@ -333,6 +348,9 @@ svg { display: block; }
   }
   .top__nav > a:last-child:focus-visible { outline-offset: var(--ring, -5px); }
 }
+/* A tablet held upright is a few pixels short of six whole links. Tighter
+   links fit, so the strip does not scroll and no link sits dimmed in a fade. */
+@media (min-width: 34.01rem) and (max-width: 48rem) { .top__links a { padding-inline: var(--space-2); } }
 
 /* ---- Layout -------------------------------------------------------------- */
 .hero, .section, .foot {
@@ -387,7 +405,7 @@ svg { display: block; }
 }
 .hero h1 { display: grid; gap: var(--space-4); }
 .hero__open { display: none; margin-bottom: var(--space-3); font-size: var(--text-sm); line-height: 1.5; color: var(--fg-2); }
-@media (max-width: 63.99rem) { .hero__open { display: block; } }
+@media (max-width: 69.99rem) { .hero__open { display: block; } }
 .hero__name {
   font-family: var(--font-display);
   font-size: var(--text-name);
@@ -730,15 +748,15 @@ svg { display: block; }
 }
 
 /* The other seven: a compact index. Subgrid rows line up tag, title,
-   outcome, story and Read more across each row of cards; the slot that
-   holds a panel's light passes the rows through. */
+   outcome and Read more across each row of cards; the slot that holds a
+   panel's light passes the rows through. */
 .shipped {
   margin-top: var(--space-4);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
 }
-.slot--ship { grid-row: span 6; display: grid; grid-template-rows: subgrid; row-gap: var(--space-2); }
+.slot--ship { grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: var(--space-2); }
 .ship {
   --pad: var(--space-5);
   grid-row: 1 / -1;
@@ -807,7 +825,6 @@ svg { display: block; }
   text-wrap: balance;
 }
 .ship__outcome { font-size: var(--text-lg); line-height: 1.2; text-wrap: balance; }
-.ship__story { color: var(--fg-2); text-wrap: pretty; }
 .ship__tools { font-size: var(--text-sm); }
 .ship__tools > span { font-weight: 600; color: var(--fg); margin-right: var(--space-1); }
 .slot--wide { grid-column: 1 / -1; }
@@ -815,9 +832,9 @@ svg { display: block; }
   .slot--wide { grid-row: auto; display: block; }
   /* The same reading order as the cards above it, with the drawing beside. */
   .ship--wide {
-    grid-template-rows: repeat(4, auto) 1fr;
+    grid-template-rows: repeat(3, auto) 1fr;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-    grid-template-areas: "tag fig" "title fig" "outcome fig" "story fig" "more fig";
+    grid-template-areas: "tag fig" "title fig" "outcome fig" "more fig";
     gap: var(--space-2) var(--space-7);
     padding-block: var(--pad);
   }
@@ -827,7 +844,6 @@ svg { display: block; }
   .ship--wide .tag           { grid-area: tag; }
   .ship--wide .ship__title   { grid-area: title; }
   .ship--wide .ship__outcome { grid-area: outcome; }
-  .ship--wide .ship__story   { grid-area: story; }
   .ship--wide .more          { grid-area: more; }
 }
 
@@ -937,8 +953,10 @@ svg { display: block; }
   margin-bottom: var(--space-3);
 }
 .group__items { display: flex; flex-wrap: wrap; gap: var(--space-2); overflow-wrap: anywhere; }
+/* A chip may wrap: a long note then drops under the name, whole, where it
+   would otherwise squeeze the name onto two lines. */
 .group__items li {
-  display: inline-flex; align-items: center; gap: var(--space-2);
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2);
   padding: var(--space-1) var(--space-3);
   min-height: 2rem;
   background: var(--night-2);
@@ -990,7 +1008,7 @@ svg { display: block; }
   border-top: 1px solid var(--line);
 }
 /* A link to a role marks it, as a link to a panel lights its edge. */
-.role:target { border-top-color: var(--focus); }
+.role:target, .standing > div:target { border-top-color: var(--focus); }
 .role__meta { grid-area: meta; }
 .role__body { grid-area: body; }
 .role__dates { font-weight: 600; }
@@ -1053,6 +1071,11 @@ svg { display: block; }
 .contact .section__title { font-size: var(--text-name); line-height: 0.95; letter-spacing: -0.03em; }
 .contact .actions { margin-top: 0; }
 .contact__ways li { display: flex; min-width: 0; }
+/* Four buttons that cannot share one row stand two by two at equal widths. */
+@media (min-width: 34.01rem) and (max-width: 63.99rem) {
+  .contact__ways { display: grid; grid-template-columns: repeat(2, max-content); }
+  .contact__ways .btn { flex: 1; }
+}
 
 .foot {
   display: grid; gap: var(--space-3);
@@ -1077,6 +1100,10 @@ svg { display: block; }
   .top__bar {
     transition: max-width 0.5s var(--ease), height 0.5s var(--ease), padding 0.5s var(--ease), translate 0.5s var(--ease), border-radius 0.5s var(--ease);
   }
+  /* The status line is gone before the bar has shrunk, and comes back when the
+     bar is wide again. */
+  .top__status { transition: opacity 0.25s var(--ease) 0.25s, visibility 0s 0.25s; }
+  .top--pill .top__status { transition: opacity 0.12s var(--ease), visibility 0s 0.12s; }
   .stack__svg > .layer, .stack__svg .nodes > .node {
     animation: settle 0.7s var(--ease) backwards;
     animation-delay: calc(var(--i, 0) * 70ms);
@@ -1095,8 +1122,10 @@ svg { display: block; }
   /* The lights behind the drawing come up with the layers they belong to. */
   .hero__art::before { animation: glow-in 0.8s var(--ease) 0.15s backwards; }
   .hero__art::after  { animation: glow-in 0.8s var(--ease) 0.7s backwards; }
-  /* A figure that does not count lands with its layer of the drawing. */
-  .js .tile:not([data-count]) dt { animation: land 0.5s var(--ease) 0.9s backwards; }
+  /* A figure that does not count lands with its layer of the drawing. One that
+     counts is out of sight until script starts its count; if script never does,
+     it lands the same way. */
+  .js .tile:not([data-count]) dt, .js .tile[data-count] .n { animation: land 0.5s var(--ease) 0.9s backwards; }
   /* Where the drawing starts below the window, as on a phone, script makes the
      assembly wait until the drawing is in view. */
   .stack[data-wait] :is(.layer, .node, .packet, .pulse, .trace-line) { animation-play-state: paused; }
@@ -1162,9 +1191,9 @@ svg { display: block; }
 @media (max-width: 68rem) {
   .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slot--4, .slot--5, .slot--6, .slot--7 { grid-column: auto; }
-  /* The card with the most to list takes a row, and so does the one before it,
-     which would otherwise stand beside it half empty. */
-  .areas .slot:nth-child(-n+2) { grid-column: 1 / -1; }
+  /* The card with the most to list takes a row. So do the one before it and the
+     last one, each of which would otherwise stand in a half-empty row. */
+  .areas .slot:nth-child(-n+2), .areas .slot:last-child { grid-column: 1 / -1; }
   .shipped { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .standing { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flow { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -1183,6 +1212,9 @@ svg { display: block; }
   .js .legend__caps > * { align-self: end; }
   /* The colour light is brightest here; the quieter text would fall to 4.06:1. */
   .cap, .legend__hint { color: var(--fg); }
+  /* Four columns here squeeze a credential's name onto three lines; two leave
+     each name on one, with the certificates as the first row. */
+  .creds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 40rem) and (max-width: 60rem) {
   .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
@@ -1210,8 +1242,9 @@ svg { display: block; }
   .case { gap: var(--space-3); }
   .flow, .span { margin-bottom: var(--space-6); }
   .foot { padding-block: var(--space-5) var(--space-6); }
-  /* Two in a row, or one where two would squeeze a name onto four lines. */
-  .creds { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: var(--space-5) var(--space-4); }
+  /* Two in a row, or one where two would squeeze a name onto four lines;
+     never three. */
+  .creds { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, 34%)), 1fr)); gap: var(--space-5) var(--space-4); }
   .case__title { font-size: min(var(--text-lg), 7vw); line-height: 1.15; }
   .span__years { font-size: min(var(--text-xs), 3.4vw); }
   .group { padding-block: var(--space-3) var(--space-4); }
@@ -1247,7 +1280,7 @@ svg { display: block; }
   .stack__art { overflow: hidden; overflow: clip visible; padding-bottom: var(--space-5); }
   .part--git { --dx: 0; }
   .stack__svg { width: 118%; margin-left: -10.8%; }
-  .top__home { display: none; }
+  .top__brand { display: none; }
   .top__nav { margin-left: calc(var(--space-3) * -1); margin-right: calc(var(--inset) - var(--gutter)); }
   .steps div { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   /* Two in a row, or one when large text needs the width; never three. */
@@ -1295,6 +1328,10 @@ svg { display: block; }
   .top__progress { background: Highlight; }
   /* The plus and minus are backgrounds, which forced colours would remove. */
   .more summary::before { forced-color-adjust: none; background-image: linear-gradient(CanvasText, CanvasText), linear-gradient(CanvasText, CanvasText); }
+  /* The pinned key's fill and hue are removed too; it takes the system's
+     selected colours so the pin still shows. The glass fallback sets its
+     background with !important, so this one must as well. */
+  .key[aria-pressed="true"] { forced-color-adjust: none; background: Highlight !important; color: HighlightText; border-color: Highlight; }
 }
 
 /* Paper: the deep hues on white, no plane, no light, no glass. */
@@ -1319,6 +1356,9 @@ svg { display: block; }
   /* Paper cannot follow a link: the address is printed after its name. */
   .contact__ways a[target]::after { content: "\a0" attr(href); font-weight: 400; }
   .slot, .role { break-inside: avoid; }
+  /* Paper has no click: a closed Read more prints its text, without its label. */
+  .more::details-content { content-visibility: visible; display: block; }
+  .more > summary { display: none; }
   .stack__svg .layer, .stack__svg .nodes > .node, .flow__step::before, .flow__step::after { animation: none; }
   .js .legend__caps > .cap { grid-area: auto; visibility: visible; text-align: left; }
 }

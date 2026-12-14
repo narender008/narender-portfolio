@@ -82,7 +82,11 @@ box to the viewport rather than reading `scrollWidth`; and detect wrapped link
 labels with `Range.getClientRects()` over visible text nodes, because box height
 counts a 44 px touch target as two lines. Group those boxes by vertical centre:
 a smaller note inside a label ("PDF" beside "Résumé") sits a few pixels lower on
-the same line. A Lighthouse run sees one phone width and the top of the page:
+the same line. The top bar's link strip scrolls sideways and clips its own
+overflow, so a box check passes while its last link is cut: from 769 px up its
+`scrollWidth - clientWidth` must be 0 (it broke at 1024 to 1079 px). A panel's
+lean is zero under a pointer at its centre, so probe a corner. A Lighthouse run
+sees one phone width and the top of the page:
 run axe-core's `target-size` rule at several widths with different sections
 current, since where a scrolling row is cut depends on both. Headless Firefox
 and WebKit captures leave `backdrop-filter` out, so judge the glass there from a

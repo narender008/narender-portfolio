@@ -119,7 +119,9 @@ again and commit both. `resume.html` may only state what `index.html` states, so
 a change to a role, number, tool or credential there belongs in both files.
 
 Run this from the repo root with Chrome or Chromium (on macOS the program is
-`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`):
+`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`). Use the full
+browser, not the headless shell a test tool installs: the shell breaks lines in
+other places and needs more room.
 
 ```sh
 google-chrome --headless --no-pdf-header-footer \
@@ -128,12 +130,14 @@ google-chrome --headless --no-pdf-header-footer \
 
 Then open the PDF and check three things:
 
-1. It has exactly two pages. The page break is fixed before the second role
-   (`role--page` in `resume.html`), so text that outgrows a page shows up as a
-   third one. Shorten the text, or lower the root `font-size` in
-   `css/resume.css` a little.
+1. It has exactly two pages, with at least two lines of room left at the foot
+   of the second. The page break is fixed before the second role (`role--page`
+   in `resume.html`), so text that outgrows a page shows up as a third one.
+   Shorten the text, or lower the root `font-size` in `css/resume.css` a little.
 2. Select all and paste into a text editor: each job is followed by its own
-   lines. Résumé parsers read the file in that order.
+   lines. Résumé parsers read the file in that order. Look for a word cut at a
+   hyphen at the end of a line ("do-not-enable" read as "donot-enable"); wrap
+   such a word in `<span class="nobr">`.
 3. It is under 500 KB (about 280 KB as committed).
 
 ## Logos

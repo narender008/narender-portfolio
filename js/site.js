@@ -48,13 +48,15 @@
       if (event.key === "Escape" && (hovered || legend.contains(document.activeElement))) leave();
     });
 
-    /* A headline figure belongs to a layer too: a mouse on its tile shows that
-     * layer in the drawing. Keyboard and touch have the keys for this. */
+    /* A headline figure belongs to a layer too: a mouse on its tile lights that
+     * layer in the drawing. The caption stays as it is: a pointer cannot go from
+     * the tile to a caption without leaving the tile, and Escape could not put
+     * it away. Keyboard and touch have the keys for this. */
     all(".tile[data-layer]").forEach(function (tile) {
       tile.addEventListener("pointerenter", function (event) {
-        if (event.pointerType === "mouse") show(tile.dataset.layer);
+        if (event.pointerType === "mouse") figure.dataset.active = tile.dataset.layer;
       });
-      tile.addEventListener("pointerleave", function () { show(pinned); });
+      tile.addEventListener("pointerleave", function () { show(hovered || pinned); });
     });
   })();
 
@@ -120,8 +122,11 @@
    * that is hidden from it. Each tile has a fixed width, so nothing moves. The
    * availability counts only its decimals: a low one would be read as a fact.
    * data-count on a tile is when its count starts and how long it runs, in ms,
-   * so that it ends as its layer of the drawing lands. A tile without it does
-   * not count: "~1 TB" on the way to "~2 TB" would be a false figure. */
+   * so that it ends as its layer of the drawing lands. Before its start a figure
+   * is out of sight, not at zero: a "~0%" that stands still is read as a fact.
+   * The stylesheet hides it from the first paint and lets it land by itself, in
+   * case this script never runs. A tile without data-count does not count:
+   * "~1 TB" on the way to "~2 TB" would be a false figure. */
   function count() {
     var runs = [];
     all(".tile[data-count] .n").forEach(function (fig) {
@@ -129,6 +134,9 @@
       var parts = /^(\D*)(\d+(?:\.\d+)?)(.*)$/.exec(text);
       var times = fig.closest(".tile").dataset.count.split(" ").map(Number);
       if (!parts || !(times[1] > 0)) return;
+      /* A figure that has landed by itself stays: counting now would take it away again. */
+      if (fig.getAnimations && fig.getAnimations().some(function (landing) { return landing.currentTime >= 900; })) return;
+      fig.style.animation = "none";
       /* A reader hears the final figure once, not the count. The sign before it
        * is left out: the hidden word beside the figure already says "about". */
       var spoken = document.createElement("span");
@@ -147,8 +155,10 @@
     function step(now) {
       if (began === null) began = now;
       runs = runs.filter(function (run) {
-        var t = printing ? 1 : clamp((now - began - run.at) / run.lasts, 0, 1);
-        if (t === 1) { run.fig.replaceChildren.apply(run.fig, run.kept); return false; }
+        var t = printing ? 1 : (now - began - run.at) / run.lasts;
+        if (t >= 1) { run.fig.replaceChildren.apply(run.fig, run.kept); return false; }
+        run.shown.style.visibility = t < 0 ? "hidden" : "";   /* hidden, it still holds its place */
+        t = Math.max(t, 0);
         run.shown.textContent = run.before + (run.from + (run.end - run.from) * (1 - Math.pow(1 - t, 4))).toFixed(run.places) + run.after;
         return true;
       });
@@ -202,10 +212,11 @@
   }
 
   /* Where the bar's links scroll to for one of them to be in clear view: past the
-   * fade on the left. The last link is beside them, so for it they go to their end. */
+   * fade on the left, which is 32 px long (nav-fade in the stylesheet). The last
+   * link is beside them, so for it they go to their end. */
   function inNav(link) {
     if (!link) return 0;
-    return rail.contains(link) ? link.offsetLeft - rail.offsetLeft - 48 : rail.scrollWidth;
+    return rail.contains(link) ? link.offsetLeft - rail.offsetLeft - 32 : rail.scrollWidth;
   }
 
   /* The section that has passed the upper third of the window; at the end of the
@@ -243,11 +254,13 @@
   var stage = document.querySelector(".hero__stage");
   var start = 0;             /* page scroll at which the layers start to part */
   var held = false;          /* the hero holds its place while they part */
+  var gone = 0;              /* page scroll at which the drawing has left the window */
   function readParts() {
     var motion = Number(getComputedStyle(figure).getPropertyValue("--motion"));
+    var box = figure.getBoundingClientRect();
     held = getComputedStyle(stage).position === "sticky";
-    start = held ? 0 :
-      Math.max(0, figure.getBoundingClientRect().top + window.scrollY - document.documentElement.clientHeight * 0.6);
+    start = held ? 0 : Math.max(0, box.top + window.scrollY - document.documentElement.clientHeight * 0.6);
+    gone = box.bottom + window.scrollY + (held ? 200 : 0) + 100;   /* the hold, and room for a part that has moved down */
     parts.forEach(function (part) {
       var css = getComputedStyle(part.el);
       ["dx", "dy", "near", "grow"].forEach(function (name) { part[name] = css.getPropertyValue("--" + name) * motion; });
@@ -393,7 +406,7 @@
      * first turn of the wheel: a page that holds still and shows little looks
      * stuck. Where the drawing scrolls past, as on a phone, they part evenly. */
     var span = held ? 200 : 360;
-    var drawn = scrolled < start + span + window.innerHeight * 1.5;
+    var drawn = scrolled < gone;
     var apart = clamp((scrolled - start) / span, 0, 1);
     if (held) apart = 1 - Math.pow(1 - apart, 3);
     if (!pointer) {

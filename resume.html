@@ -19,9 +19,9 @@
   <h1 class="head__name">Narender Kumar</h1>
   <p class="head__role">Principal Platform &amp; Reliability Engineer</p>
   <ul class="head__contact">
-    <li>Bengaluru, India</li>
-    <li><a href="mailto:narendra096@outlook.com">narendra096@outlook.com</a></li>
-    <li><a href="tel:+919540567864">+91 95405 67864</a></li>
+    <li>Bengaluru, India ·</li>
+    <li><a href="mailto:narendra096@outlook.com">narendra096@outlook.com</a> ·</li>
+    <li><a href="tel:+919540567864">+91 95405 67864</a> ·</li>
     <li><a href="https://www.linkedin.com/in/narendra096/">linkedin.com/in/narendra096</a></li>
   </ul>
 </header>
@@ -51,11 +51,11 @@
     <ul class="points">
       <li><b>Leadership.</b> Lead around twenty engineers across SRE, DevOps and cloud architecture, with decision reviews and architecture pages the team learns from. 12+ internal clients onboarded to shared platform tooling.</li>
       <li data-layer="base"><b>Availability.</b> 99.99% across production on the AWS EKS clusters I architected and operate, which run every company application. Multi-AZ high availability and disaster recovery with automated failover and tested restore runbooks. I own incident management and on-call.</li>
-      <li data-layer="sec"><b>Security.</b> WAF implementation, rate-limit rules and mTLS setup. CloudFront and AWS WAF at the edge, OIDC federation for AWS access, Falco at runtime. Managed WAF rules vetted on a week of real production traffic, with a standing do-not-enable list for the rules that would block real customers.</li>
+      <li data-layer="sec"><b>Security.</b> Managed WAF rules vetted on a week of real production traffic, with a standing <span class="nobr">do-not-enable</span> list for the rules that would block real customers. WAF implementation, rate-limit rules and mTLS setup, with CloudFront and AWS WAF at the edge, OIDC federation for AWS access and Falco at runtime.</li>
       <li data-layer="cost"><b>Cost.</b> Cut AWS spend by roughly 80%: rightsizing, Spot for tolerant workloads with an on-demand pool for stateful ones, Graviton, storage tiering, and Savings Plans sized against the optimised floor.</li>
       <li data-layer="cost"><b>Databases.</b> Moved all four Aurora PostgreSQL clusters to Standard storage after measuring fifteen days of real I/O against the I/O-Optimized break-even point.</li>
       <li data-layer="del"><b>Delivery.</b> Built one reusable GitHub Actions release workflow, merged into all sixteen production service repositories. A release is frozen at exact commits, guards refuse a redeploy that would move production backwards, and rollback is a GitOps revert that ArgoCD follows.</li>
-      <li data-layer="obs"><b>Observability.</b> ~2 TB/day of logs, metrics and traces, correlated with no application instrumentation: an in-house, full-stack solution with a BYOC, eBPF-based Groundcover deployment layered over it.</li>
+      <li data-layer="obs"><b>Observability.</b> ~2 TB/day of logs, metrics and traces, correlated with no application instrumentation: an in-house, full-stack solution with a BYOC, <span class="nobr">eBPF-based</span> Groundcover deployment layered over it.</li>
       <li data-layer="base"><b>Capacity.</b> Set production disruption budgets, and metrics-driven autoscaling for a data-processing service, from a thirty-day utilisation study of both Kubernetes clusters. Right-sized the CI runner fleet from fourteen days of peaks.</li>
       <li><b>Method.</b> I measure first, usually fifteen to thirty days, before resizing anything that carries real traffic. AWS changes are Terraform pull requests with a validated plan, Kubernetes changes are GitOps pull requests, and the way back is prepared before any apply.</li>
     </ul>
@@ -94,7 +94,6 @@
     </header>
     <ul class="points">
       <li>Designed and implemented CI/CD pipelines spanning source control, build automation, deployment and monitoring.</li>
-      <li>Supported the Client Onboarding &amp; Referential domain: account creation, referential data management and KYC formalities across the application suite.</li>
     </ul>
   </article>
 

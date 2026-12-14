@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>Narender Kumar — Principal Platform &amp; Reliability Engineer, 11 years</title>
-<meta name="description" content="11 years across SRE, DevOps, cloud infrastructure, security and observability. I lead a team of around twenty. AWS EKS at 99.99% availability, ~80% lower AWS spend.">
+<meta name="description" content="11 years across SRE, DevOps, cloud infrastructure, security and observability. I lead a team of around twenty. 99.99% availability, ~80% lower AWS spend.">
 <meta name="author" content="Narender Kumar">
 <meta name="theme-color" content="#121d45">
 <meta name="color-scheme" content="dark">
@@ -13,7 +13,7 @@
 <!-- Open Graph / Twitter. Replace CHANGEME.example.com with the real host. -->
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Narender Kumar — Principal Platform &amp; Reliability Engineer, 11 years">
-<meta property="og:description" content="I build cloud platforms that stay up, stay secure and cost less. 11 years; 99.99% availability on ~200 AWS EKS nodes, ~80% lower AWS spend, a team of around twenty.">
+<meta property="og:description" content="I build cloud platforms that stay up, stay secure and cost less. 11 years, a team of around twenty, 99.99% production availability, ~80% lower AWS spend.">
 <meta property="og:url" content="https://CHANGEME.example.com/">
 <meta property="og:image" content="https://CHANGEME.example.com/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -45,8 +45,10 @@
 
 <header class="top">
   <div class="top__bar glass">
-    <a class="top__home" href="#main" aria-label="NK, Narender Kumar, back to top">NK</a>
-    <p class="top__status">Open to principal roles and consulting</p>
+    <div class="top__brand">
+      <a class="top__home" href="#main" aria-label="NK, Narender Kumar, back to top">NK</a>
+      <p class="top__status">Open to principal roles and consulting</p>
+    </div>
     <nav class="top__nav" aria-label="Sections">
       <div class="top__links" tabindex="-1">
         <a href="#expertise">Expertise</a>
@@ -76,7 +78,7 @@
         <span class="hero__role">Principal Platform &amp; Reliability Engineer</span>
       </h1>
       <p class="hero__lede">I build cloud platforms that <strong>stay up</strong>, <strong>stay secure</strong> and <strong>cost less</strong>.</p>
-      <p class="hero__where"><strong>11 years</strong> across SRE, DevOps, cloud infrastructure, security and observability. I&nbsp;lead a team of around twenty on AWS and Kubernetes. Bengaluru, India.</p>
+      <p class="hero__where"><strong>11 years</strong> across SRE, DevOps, cloud infrastructure, security and observability, on AWS and Kubernetes. I&nbsp;lead a team of around twenty. Bengaluru, India.</p>
       <div class="actions">
         <a class="btn btn--solid magnet" href="mailto:narendra096@outlook.com">Start a conversation</a>
         <a class="btn btn--quiet glass" href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Résumé<span class="visually-hidden"> (PDF)</span></a>
@@ -268,7 +270,7 @@
             <li>Tested restore runbooks</li>
             <li>On-call ownership</li>
           </ul>
-          <a class="area__link" href="#role-rfe">Experience: the current role</a>
+          <a class="area__link" href="#operations">How I work: on-call and DR</a>
         </div>
       </li>
       <li class="slot slot--7" data-layer="sec">
@@ -279,7 +281,7 @@
             <li class="chip--result">WAF rules vetted on a week of traffic</li>
             <li>Air-gapped Kubernetes for 14+ clients</li>
             <li>WAF implementation</li>
-            <li>Rate limit rules</li>
+            <li>Rate-limit rules</li>
             <li>mTLS setup</li>
             <li>OIDC federation for AWS access</li>
             <li>Vulnerability-scanning metrics</li>
@@ -292,7 +294,7 @@
       <li class="slot slot--4" data-layer="base">
         <div class="area glass panel rise">
           <h3 class="area__name">Cloud and platform engineering</h3>
-          <p class="area__say">I architect and run the platform every company application runs on.</p>
+          <p class="area__say">I architect and operate the platform every company application runs on.</p>
           <ul class="chips">
             <li class="chip--result">AWS EKS at ~200 nodes</li>
             <li>12+ internal clients on shared platform tooling</li>
@@ -321,7 +323,7 @@
           <p class="area__say">Full visibility with no change to application code.</p>
           <ul class="chips">
             <li class="chip--result">~2 TB of telemetry per day</li>
-            <li>No application instrumentation (eBPF)</li>
+            <li>Logs, metrics and traces correlated (eBPF)</li>
             <li>Splunk to LGTM migration</li>
           </ul>
           <a class="area__link" href="#telemetry">Work: correlated telemetry</a>
@@ -333,7 +335,7 @@
           <p class="area__say">Spend cut by measurement, with stateful work kept off Spot.</p>
           <ul class="chips">
             <li class="chip--result">~80% lower AWS spend</li>
-            <li>4 Aurora clusters moved after 15 days of measured I/O</li>
+            <li>4 Aurora clusters, 15 days of measured I/O</li>
             <li>Spot, Graviton and Savings Plans</li>
           </ul>
           <a class="area__link" href="#aws-spend">Work: AWS spend</a>
@@ -348,7 +350,7 @@
             <li>Decision reviews</li>
             <li>Architecture pages the team learns from</li>
           </ul>
-          <a class="area__link" href="#architecture">Work: architecture pages</a>
+          <a class="area__link" href="#role-rfe">Experience: the current role</a>
         </div>
       </li>
     </ul>
@@ -527,12 +529,11 @@
           </figure>
           <p class="tag">GitOps delivery</p>
           <h3 class="ship__title">A release pipeline that ships exactly what was tested</h3>
-          <p class="ship__outcome">Merged into all sixteen production service repositories</p>
-          <p class="ship__story">I built one reusable GitHub Actions release workflow. A release is frozen at exact commits, and rollback is a GitOps revert that ArgoCD follows.</p>
+          <p class="ship__outcome">Merged into all 16 production service repositories</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about the release pipeline</span></summary>
             <div class="more__body">
-              <p>A release is frozen at exact commit SHAs, shared libraries included, and later promoted from that tag, never from the tip of main. Re-running a promotion reuses builds already made from the same commit. Patches take an explicit list of commits or a hotfix branch. Rollback is a GitOps revert that ArgoCD follows. Guards refuse a redeploy that would move production backwards, and check library tags before any tag is created.</p>
+              <p>I built one reusable GitHub Actions release workflow. A release is frozen at exact commit SHAs, shared libraries included, and later promoted from that tag, never from the tip of main. Re-running a promotion reuses builds already made from the same commit. Patches take an explicit list of commits or a hotfix branch. Rollback is a GitOps revert that ArgoCD follows. Guards refuse a redeploy that would move production backwards, and check library tags before any tag is created.</p>
               <p><strong>Outcome:</strong> the full path (develop, freeze, promote, patch, rollback) was validated end to end, and the team has a step-by-step release guide and a cutover checklist.</p>
               <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> GitHub Actions (reusable workflows), Amazon ECR, ArgoCD, Helm, Git</p>
             </div>
@@ -575,13 +576,13 @@
           </figure>
           <p class="tag">Cost</p>
           <h3 class="ship__title">Databases sized by measurement</h3>
-          <p class="ship__outcome">All four Aurora clusters moved to Standard storage after fifteen days of measured I/O</p>
-          <p class="ship__story">I measured real I/O on the Aurora PostgreSQL fleet against the I/O-Optimized break-even point before moving anything. The development databases moved to Aurora Serverless v2.</p>
+          <p class="ship__outcome">All 4 Aurora clusters on Standard storage, after 15 days of measured I/O</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about database sizing</span></summary>
             <div class="more__body">
+              <p>I measured real I/O on the Aurora PostgreSQL fleet against the I/O-Optimized break-even point before moving anything. The development databases moved to Aurora Serverless v2.</p>
               <p>Terraform and live state were left in agreement. I also hardened the workflow that scales the development data plane: a long run now keeps valid credentials, and treats a failed API call as an error rather than as a finished step.</p>
-              <p><strong>Outcome:</strong> Standard storage live on every cluster, development running on Serverless v2, and the repaired scale-down ran clean end to end.</p>
+              <p><strong>Outcome:</strong> the repaired scale-down ran clean end to end.</p>
               <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> Aurora PostgreSQL, Aurora Serverless v2, Terraform, GitHub Actions, CloudWatch</p>
             </div>
           </details>
@@ -628,12 +629,11 @@
           <p class="tag">Security</p>
           <h3 class="ship__title">Edge protection tuned on real traffic</h3>
           <p class="ship__outcome">Managed WAF rules vetted on a week of real production traffic</p>
-          <p class="ship__story">I went through a week of production WAF traffic rule by rule. The rules that would block real customers sit on a standing do-not-enable list, each with its measured reason.</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about edge protection</span></summary>
             <div class="more__body">
-              <p>Traffic reaches the platform through CloudFront and AWS WAF. I vetted each managed rule against real requests, and wrote the do-not-enable list from what the traffic showed.</p>
-              <p><strong>Outcome:</strong> every vetted managed rule reviewed against a week of real production traffic, and per-rule WAF dashboards live in development and production.</p>
+              <p>Traffic reaches the platform through CloudFront and AWS WAF. I went through a week of production WAF traffic rule by rule. The rules that would block real customers sit on a standing do-not-enable list, each with its measured reason.</p>
+              <p><strong>Outcome:</strong> per-rule WAF dashboards live in development and production.</p>
               <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> AWS WAF (managed rule groups, Bot Control), CloudFront, CloudWatch dashboards, Terraform</p>
             </div>
           </details>
@@ -707,10 +707,10 @@
           <p class="tag">Observability</p>
           <h3 class="ship__title">Dashboards that answer the question</h3>
           <p class="ship__outcome">Three shared dashboards rebuilt, overview above and detail below</p>
-          <p class="ship__story">I reviewed the shared Golden Signals, Kubernetes and Dependencies dashboards in Groundcover for duplicate panels, dead data and gaps, then rebuilt them to an approved change list.</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about the dashboards</span></summary>
             <div class="more__body">
+              <p>I reviewed the shared Golden Signals, Kubernetes and Dependencies dashboards in Groundcover for duplicate panels, dead data and gaps, then rebuilt them to an approved change list.</p>
               <p>A stakeholder overview row sits on top, engineering drill-downs below. Every query was validated against the API before and after the write. Each dashboard changed in a single revision that can be rolled back.</p>
               <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> Groundcover, PromQL, Groundcover API</p>
             </div>
@@ -754,11 +754,11 @@
           <p class="tag">GitOps delivery</p>
           <h3 class="ship__title">GitOps delivery that stays out of the workload’s way</h3>
           <p class="ship__outcome">A sync never recreates what a workload depends on</p>
-          <p class="ship__story">Identity and secret resources now come from ordered ArgoCD sync waves instead of PreSync hooks, and the database migration job runs as a Sync hook.</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about ArgoCD sync waves</span></summary>
             <div class="more__body">
-              <p>A sync therefore never recreates anything a running workload depends on. The change sits in the shared Helm chart templates, so every service picks it up.</p>
+              <p>Identity and secret resources now come from ordered ArgoCD sync waves instead of PreSync hooks, and the database migration job runs as a Sync hook.</p>
+              <p>The change sits in the shared Helm chart templates, so every service picks it up.</p>
               <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> ArgoCD, Helm, Kubernetes</p>
             </div>
           </details>
@@ -794,17 +794,17 @@
           <p class="tag">Cloud &amp; Kubernetes</p>
           <h3 class="ship__title">Capacity and disruption set from measurement</h3>
           <p class="ship__outcome">A drain evicts one or two pods of a service at a time</p>
-          <p class="ship__story">The groundwork was a thirty-day utilisation study of every service and platform namespace in both Kubernetes clusters, plus a month of autoscaler history.</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about capacity and disruption</span></summary>
             <div class="more__body">
+              <p>The groundwork was a thirty-day utilisation study of every service and platform namespace in both Kubernetes clusters, plus a month of autoscaler history.</p>
               <p>Three changes that landed:</p>
               <ul class="bullets">
                 <li>A data-processing service moved from a fixed replica count to metrics-driven autoscaling in development and production, with its CPU request set from measured load.</li>
                 <li>The self-hosted CI runner fleet was right-sized from fourteen days of peaks across more than a thousand runner pods. Every limit is at least twice the observed peak, and every container, including the Docker-in-Docker build container, carries explicit requests and limits.</li>
-                <li>Production PodDisruptionBudgets moved from minAvailable to per-service maxUnavailable integers. A drain evicts one or two pods of a service at a time, and integers are used because percentages round down to zero on small replica counts.</li>
+                <li>Production PodDisruptionBudgets moved from minAvailable to per-service maxUnavailable integers, because percentages round down to zero on small replica counts.</li>
               </ul>
-              <p><strong>Outcome:</strong> all three changes merged. The service autoscales in both environments, the runner fleet runs at its new sizes, and each production service’s disruption budget is sized to its replica count.</p>
+              <p><strong>Outcome:</strong> the service autoscales in both environments, the runner fleet runs at its new sizes, and each production service’s disruption budget is sized to its replica count.</p>
               <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> Kubernetes Horizontal Pod Autoscaler, PodDisruptionBudgets, Actions Runner Controller, Helm, ArgoCD, Groundcover, Prometheus</p>
             </div>
           </details>
@@ -848,10 +848,10 @@
           <p class="tag">Whole platform</p>
           <h3 class="ship__title">Architecture the team can learn from</h3>
           <p class="ship__outcome">Architecture diagrams and delivery pages published</p>
-          <p class="ship__story">I documented the platform as it actually runs, for the team to work from.</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about the architecture documentation</span></summary>
             <div class="more__body">
+              <p>I documented the platform as it actually runs, for the team to work from.</p>
               <p>What it covers:</p>
               <ul class="bullets">
                 <li>the AWS infrastructure</li>
@@ -881,7 +881,7 @@
     <ol class="flow">
       <li class="flow__step">
         <h4>Evidence before change</h4>
-        <p>I measure first, usually fifteen to thirty days of real utilisation, traffic, or I/O, before resizing anything that carries real traffic. A snapshot is not a baseline.</p>
+        <p>I measure first, usually fifteen to thirty days of real utilisation, traffic or I/O, before resizing anything that carries real traffic. A snapshot is not a baseline.</p>
       </li>
       <li class="flow__step">
         <h4>Decide, then change</h4>
@@ -903,7 +903,7 @@
 
     <h3 class="sub">Standing work</h3>
     <dl class="standing">
-      <div>
+      <div id="operations">
         <dt>Incident response</dt>
         <dd>I own incident management and on-call for the platform.</dd>
       </div>
@@ -913,7 +913,7 @@
       </div>
       <div>
         <dt>Cost and performance</dt>
-        <dd>Cloud cost and performance are optimised continuously. Savings Plans and reservations are sized against the optimised floor, never against usage from before the optimisation.</dd>
+        <dd>Savings Plans and reservations are sized against the optimised floor, never against usage from before the optimisation.</dd>
       </div>
       <div>
         <dt>Documentation as a delivery record</dt>
@@ -922,10 +922,6 @@
       <div>
         <dt>AI-assisted, human-approved</dt>
         <dd>I use AI coding agents to gather read-only evidence and draft Terraform and GitOps changes, dashboards and documentation. Nothing reaches an environment without a pull request and my explicit approval.</dd>
-      </div>
-      <div>
-        <dt>Leadership</dt>
-        <dd>I lead a team of around twenty across SRE, DevOps and cloud architecture, at principal level.</dd>
       </div>
     </dl>
   </section>
@@ -968,7 +964,7 @@
             <ul class="role__points more__body">
               <li data-layer="base">Architected and operate the AWS EKS clusters that run all company applications, at 99.99% availability across production environments.</li>
               <li data-layer="base">Designed and implemented a multi-AZ HA and disaster-recovery setup with automated failover and tested restore runbooks, eliminating single points of failure.</li>
-              <li data-layer="sec">WAF implementation, rate-limit rules and mTLS setup: CloudFront and AWS WAF at the edge, OIDC federation for AWS access, Falco at runtime.</li>
+              <li data-layer="sec">Secured the platform from the edge to the runtime: WAF implementation, rate-limit rules and mTLS setup, with CloudFront and AWS WAF at the edge, OIDC federation for AWS access and Falco at runtime.</li>
               <li data-layer="cost">Reduced AWS cloud spend by roughly 80% through rightsizing, Spot, Graviton, Savings Plans, storage tiering and ongoing cost governance.</li>
               <li data-layer="obs">Built an in-house, full-stack observability solution and layered a BYOC, eBPF-based Groundcover deployment over it: full visibility with no application instrumentation.</li>
               <li data-layer="del">Built one reusable GitHub Actions release workflow, merged into all sixteen production service repositories.</li>
@@ -1242,7 +1238,7 @@
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <div class="section__head">
       <h2 class="section__title" id="contact-title">Tell me what must not fail.</h2>
-      <p class="section__deck">Open to senior and principal platform and SRE roles, and to consulting or contract work. Bengaluru, India; reachable by email or phone.</p>
+      <p class="section__deck">Open to senior and principal platform and SRE roles, and to consulting or contract work. Based in Bengaluru, India.</p>
     </div>
     <ul class="actions contact__ways">
       <li><a class="btn btn--solid btn--large magnet" href="mailto:narendra096@outlook.com" aria-label="Email narendra096@outlook.com">narendra096@<wbr>outlook.com</a></li>

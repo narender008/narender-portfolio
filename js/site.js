@@ -471,15 +471,6 @@
    * stays where it is. */
   var ships = all(".slot--ship:not(.slot--wide) > .ship");
   var isOpen = function (ship) { return ship.querySelector(".more").open; };
-  /* The label's place is kept in page pixels. Its place on the screen would be
-   * stale by the toggle if the browser was still scrolling the label into view,
-   * and the correction would then throw the label off the screen. */
-  var clicked = null;        /* where the label was before the card changed */
-  var pageTop = function (el) { return el.getBoundingClientRect().top + window.scrollY; };
-  document.addEventListener("click", function (event) {
-    var label = event.target.closest(".more summary");
-    if (label) clicked = pageTop(label);
-  });
   function markBeside() {
     var rows = ships.map(function (ship) { return ship.parentElement.offsetTop; });
     ships.forEach(function (ship, i) {
@@ -487,18 +478,34 @@
       ship.toggleAttribute("data-beside", beside);
     });
   }
-  document.addEventListener("toggle", function (event) {
+  /* The label's place is its place in the layout: its place on the screen moves
+   * while the browser still scrolls a focused label into view, and while the
+   * panel leans under the pointer. */
+  var pageTop = function (el) { var y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+  /* The card changes here and not by the browser after the click: the toggle
+   * event comes a frame later, and that frame would show the label hundreds of
+   * pixels from where it was pressed. */
+  document.addEventListener("click", function (event) {
+    var label = event.target.closest(".more > summary");
+    if (!label || event.defaultPrevented) return;
+    var was = pageTop(label);
+    event.preventDefault();
+    label.parentElement.open = !label.parentElement.open;
     markBeside();
-    var label = event.target.querySelector("summary");
-    if (clicked !== null && label) {
-      var moved = pageTop(label) - clicked;
-      if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: "instant" });
-      var box = label.getBoundingClientRect();
-      if (document.activeElement === label && (box.top < 0 || box.bottom > window.innerHeight)) {
-        label.scrollIntoView({ block: "center", behavior: "instant" });
-      }
+    var moved = pageTop(label) - was;
+    if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: "instant" });
+    /* Only for a label focused from the keyboard, and only as far as needed. A
+     * mouse click focuses the label too, and a label that is half under the
+     * window's edge must stay where it was clicked. */
+    var box = label.getBoundingClientRect();
+    if (label.matches(":focus-visible") && (box.top < 0 || box.bottom > window.innerHeight)) {
+      label.scrollIntoView({ block: "nearest", behavior: "instant" });
     }
-    clicked = null;
+    places.clear();
+  });
+  /* A card can open without a click: a search in the page, or print. */
+  document.addEventListener("toggle", function () {
+    markBeside();
     places.clear();
   }, true);
   still.addEventListener("change", function () {

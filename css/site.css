@@ -963,8 +963,9 @@ svg { display: block; }
 /* A chip may wrap: a long note then drops under the name, whole, where it
    would otherwise squeeze the name onto two lines. */
 .group__items li {
+  --inset: var(--space-3);
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2);
-  padding: var(--space-1) var(--space-3);
+  padding: var(--space-1) var(--inset);
   min-height: 2rem;
   background: var(--night-2);
   border-radius: var(--radius);
@@ -974,8 +975,8 @@ svg { display: block; }
 .mark { width: 1rem; height: 1rem; fill: currentColor; flex: none; }
 /* The mark stands in the chip's padding, out of the flow, so a note that has
    dropped starts under the name and not under the mark. */
-.group__items li:has(> .mark) { position: relative; padding-left: calc(var(--space-3) + 1rem + var(--space-2)); }
-.group__items li > .mark { position: absolute; left: var(--space-3); top: 50%; translate: 0 -50%; }
+.group__items li:has(> .mark) { position: relative; padding-left: calc(var(--inset) + 1rem + var(--space-2)); }
+.group__items li > .mark { position: absolute; left: var(--inset); top: 50%; translate: 0 -50%; }
 
 /* ---- Experience ---------------------------------------------------------- */
 .span { margin-bottom: var(--space-7); }
@@ -1246,7 +1247,7 @@ svg { display: block; }
   .area { padding: var(--space-4); }
   .standing { gap: var(--space-4); }
   .group__items { gap: var(--space-1); }
-  .group__items li { min-height: 1.75rem; padding: 0 var(--space-2); font-size: var(--text-xs); }
+  .group__items li { --inset: var(--space-2); min-height: 1.75rem; padding-block: 0; font-size: var(--text-xs); }
   /* Standing work reads as run-in paragraphs: the lead phrase, then its line. */
   .standing div { display: block; }
   .standing dt, .standing dd { display: inline; }

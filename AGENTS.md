@@ -82,10 +82,12 @@ box to the viewport rather than reading `scrollWidth`; and detect wrapped link
 labels with `Range.getClientRects()` over visible text nodes, because box height
 counts a 44 px touch target as two lines. Group those boxes by vertical centre:
 a smaller note inside a label ("PDF" beside "Résumé") sits a few pixels lower on
-the same line. Headless Firefox and WebKit captures
-leave `backdrop-filter` out, so judge the glass there from a real window (a
-virtual display will do). Scope any font-family probe to rendered body
-text — `<html>` has no `font-family` and computes to Times.
+the same line. A Lighthouse run sees one phone width and the top of the page:
+run axe-core's `target-size` rule at several widths with different sections
+current, since where a scrolling row is cut depends on both. Headless Firefox
+and WebKit captures leave `backdrop-filter` out, so judge the glass there from a
+real window (a virtual display will do). Scope any font-family probe to rendered
+body text — `<html>` has no `font-family` and computes to Times.
 
 ## Maintaining this file
 

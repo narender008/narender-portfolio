@@ -183,6 +183,7 @@
   var under = -1;            /* page scroll at which the pointer was last aimed */
   var warming = 0, settling = 0;
   var nav = document.querySelector(".top__nav");
+  var rail = nav.firstElementChild;   /* the links that scroll sideways on a narrow screen */
   var links = all("a", nav);
   var sections = links.map(function (link) { return document.querySelector(link.hash); });
   var current = null;        /* the link of the section being read */
@@ -201,8 +202,11 @@
   }
 
   /* Where the bar's links scroll to for one of them to be in clear view: past the
-   * fade on the left, and well before the pinned last link. */
-  function inNav(link) { return link ? link.offsetLeft - nav.offsetLeft - 48 : 0; }
+   * fade on the left. The last link is beside them, so for it they go to their end. */
+  function inNav(link) {
+    if (!link) return 0;
+    return rail.contains(link) ? link.offsetLeft - rail.offsetLeft - 48 : rail.scrollWidth;
+  }
 
   /* The section that has passed the upper third of the window; at the end of the
    * page the last one, which can be too short to get there. */
@@ -223,9 +227,9 @@
     if (shown === current) return;
     if (nav.matches(":active")) return restSoon();   /* never under a finger */
     shown = current;
-    var from = nav.scrollLeft;
-    nav.scrollLeft = inNav(current);
-    var moved = nav.scrollLeft - from;
+    var from = rail.scrollLeft;
+    rail.scrollLeft = inNav(current);
+    var moved = rail.scrollLeft - from;
     if (!moved || still.matches) return;
     links.slice(0, -1).forEach(function (link) {
       link.animate({ translate: [moved + "px", "0"] }, { duration: 350, easing: "ease-out" });
@@ -413,8 +417,8 @@
   /* On a phone's width the links scroll sideways, and one that takes focus by
    * keyboard can be past the bar's edge. A press must not move them: the link
    * would slide away before the release. */
-  nav.addEventListener("focusin", function (event) {
-    if (event.target.matches(":focus-visible")) nav.scrollLeft = inNav(event.target);
+  rail.addEventListener("focusin", function (event) {
+    if (event.target.matches(":focus-visible")) rail.scrollLeft = inNav(event.target);
   });
   /* A card that takes focus on the way back up the page can sit partly under
    * the bar. The scroll padding already allows for the bar. */

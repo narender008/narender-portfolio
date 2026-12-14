@@ -78,6 +78,7 @@ first did.
 | The current section's link had only a darker fill | The fill and an underline | The fill is 1.58:1 against the bar, under the 3:1 a state needs |
 | An area card's link ended at the card's edge | It reaches 8 px past the edge | The lean moves the edge, and a pointer just inside it fell off the link |
 | The h2 size had a `vw` lower end | A `vw` cap outside the clamp | With large text set on a phone the middle term won, and "Credentials" broke in two |
+| Under 34 rem Contact was pinned over the scrolling links; from 34 to 48 rem it scrolled out of sight with them | Under 48 rem six links scroll in a strip of their own and Contact stays beside it as a light pill | A link half under the pinned one was a target under 24 px wide in 23 of 112 readings (WCAG 2.5.8), and on a phone held sideways the way to get in touch was off screen |
 
 ## Palette
 
@@ -155,13 +156,15 @@ and a panel's colour light on the slot around it.
 - **Top bar**: the initials, seven section links, the current one marked, and a
   line that shows how far the page is read. From 64 rem, while the bar is still
   at the top of the page, a status line beside the initials says what the owner
-  is open to; it goes when the bar becomes a pill. Under 48 rem the links scroll
-  sideways, and the bar brings the current one into view. The right edge
-  fades so a clipped link reads as more to scroll rather than as broken, the
-  links run to the screen edge with room to scroll clear of the fade, and where
-  scroll timelines exist the left edge fades in once they have moved. Under 34 rem
-  Contact is pinned at the right end as a light pill, so the way to get in touch
-  is in sight on every screen of a long page.
+  is open to; it goes when the bar becomes a pill. Under 48 rem six links scroll
+  sideways in a strip of their own, and the bar brings the current one into view.
+  The strip's right edge fades so a clipped link reads as more to scroll rather
+  than as broken, with room for the last link to scroll clear of the fade, and
+  where scroll timelines exist the left edge fades in once the links have moved.
+  Contact stays beside the strip as a light pill, so the way to get in touch is
+  in sight on every screen of a long page. It is beside the strip and not pinned
+  over it: a link half under a pinned one is a target under 24 px wide. Under
+  34 rem the initials go, to give the links their room.
 - Content column: `--wide` (80 rem) with `--gutter` side padding; the top bar,
   hero and every section share one padding formula, so edges align.
 - **Hero**: name, role, the promise, two sentences of scope (years, areas, team,
@@ -400,26 +403,27 @@ and beside each item, and the worst whole pixel inside each line of text counts.
 A line under the top bar, and a link scrolled out of a narrow bar's row, are not
 on screen and do not count. The top bar is read a second time at every 40 px of
 scroll with only its own glyphs taken out, so that the text passing beneath it
-counts as its background.
+counts as its background. A reading moves by a few hundredths from run to run
+with the place of the drifting light; the table gives the lowest seen.
 
 | Measured on the page | Lowest | Text |
 | --- | --- | --- |
-| Number tiles: figure | 6.57 | main |
-| Number tiles: words | 4.70 | secondary |
+| Number tiles: figure | 6.56 | main |
+| Number tiles: words | 4.67 | secondary |
 | Area cards: name, promise, link | 6.68 | main |
 | Area cards: result chip | 5.34 | main |
 | Area cards: other chips | 7.03 | main |
 | Work panels, closed | 4.73 | secondary |
 | Work panels, details open | 5.09 | secondary |
-| Quiet buttons | 8.50 | main |
+| Quiet buttons | 8.13 | main |
 | Layer keys | 7.76 | main |
 | Layer key, pinned | 9.21 | main |
-| Hero scope lines | 4.89 | secondary |
+| Hero scope lines | 4.83 | secondary |
 | Status above the name (narrow window) | 9.14 | secondary |
 | Section heads, layer caption, footer | 4.83 | secondary |
 | How I work | 4.83 | secondary |
 | Experience | 4.83 | secondary |
-| Experience, details open | 6.71 | main |
+| Experience, details open | 6.70 | main |
 | Toolset | 6.70 | main |
 | Credentials | 4.91 | secondary |
 | Contact: title and line | 4.89 | secondary |
@@ -456,6 +460,9 @@ Checked in December 2026 with Playwright's Chromium, Firefox and WebKit at 320, 
   narrow bar are not a tab stop of their own (Firefox made them one, with a ring
   the bar's mask hid), and an area card that takes focus on the way back up the
   page is scrolled clear of the bar.
+- **Targets**: axe-core's `target-size` rule finds no small target at 18 widths
+  from 320 to 768 px with each section current. One width proves little: where
+  the strip cuts a link depends on the width and on the section being read.
 - **Reading order**: in the accessibility tree a figure reads "about 80%, lower
   AWS cloud spend", a role reads title, dates, employer, and the e-mail button is
   named with the address in one piece.

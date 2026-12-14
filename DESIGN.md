@@ -93,6 +93,7 @@ first did.
 | A panel that the page brought under a still pointer stayed leaned | It lies flat 0.6 s after the scroll stops, as after the pointer stops | Chromium and Firefox send no pointer move after a scroll, and a still mouse with a turning wheel is how most people read |
 | A script that came late counted the landed figures a second time | A figure that has landed by itself stays | The final figures vanished and counted up again, three seconds into the page |
 | The fourth figure landed by an animation on its `dt` | The figure itself lands; the `dt` stays as it is | An element with an animation is the box its positioned children are placed in. The rule above the figure belongs to the `dt`, so it came in 16 px inside the tile and jumped to the edge when the figure had landed |
+| The fourth figure rose 8 px while it faded in | It fades in where it stands | The three figures that count come in where they stand, and the fourth now does the same. The rise belonged to the `dt`; the figure is an inline box, which takes no `translate`, so the keyframe no longer names one |
 | On a phone the rule above a figure started 4 px inside the text below it | The rule takes the tile's padding as its inset | The tile's padding is smaller there, and the rule kept the larger value |
 | The pointer's light on a panel's surface was 14 % of its hue in every hue | Teal, amber and the plain light of a panel with no layer take 8 % | Those are the bright lights. With the pointer on the words of the teal number tile, the words fell to 4.2:1. The contrast check had put the pointer in five places near each item and had missed the worst one |
 | With a layer key pinned, a mouse on a number tile lit that tile's layer | A pinned key wins | The drawing showed one layer while the pressed key and its caption named another |
@@ -366,7 +367,7 @@ nodes one by one, then telemetry), and then one change ships through it: a
 packet runs the sync arrow from Git into the cluster, a pulse rises up each
 signal, and the telemetry line draws itself. The drawing is still after about
 three seconds. Three headline figures count up, each ending as its layer of the
-drawing lands; the fourth lands whole with the telemetry plate. After that,
+drawing lands; the fourth fades in whole with the telemetry plate. After that,
 motion only answers a person.
 
 | When | What moves |

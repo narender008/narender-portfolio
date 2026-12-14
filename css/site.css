@@ -1148,7 +1148,8 @@ svg { display: block; }
      forwards stays in getAnimations(), which is how a late script knows the
      figure has landed and leaves it. The figure lands and never its dt: an
      animation on the dt makes it the box the rule above the figure is placed
-     in, and the rule leaves the edge of the tile. */
+     in, and the rule leaves the edge of the tile. A figure fades in where it
+     stands: it is an inline box, which takes no translate. */
   .js .tile:not([data-count]) .n { animation: land 0.5s var(--ease) 0.9s backwards; }
   .js .tile[data-count] .n { animation: land 0.5s var(--ease) 0.9s both; }
   /* Where the drawing starts below the window, as on a phone, script makes the
@@ -1162,7 +1163,7 @@ svg { display: block; }
   @keyframes ship { to { stroke-dashoffset: -1.2; } }
   @keyframes draw { from { stroke-dashoffset: 1; } }
   @keyframes glow-in { from { opacity: 0; } }
-  @keyframes land { from { opacity: 0; translate: 0 0.5rem; } }
+  @keyframes land { from { opacity: 0; } }
 
   /* Each panel arrives once. Script marks one that is still below the window
      with data-await and swaps it for data-arrive when it comes into view; --d

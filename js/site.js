@@ -31,7 +31,6 @@
     keys.forEach(function (key) {
       var layer = key.dataset.layer;
       key.addEventListener("pointerenter", function () { hovered = layer; show(layer); });
-      key.addEventListener("pointerleave", function () { hovered = null; show(pinned); });
       key.addEventListener("focus", function () { show(layer); });
       key.addEventListener("blur", function () { show(pinned); });
       key.addEventListener("click", function () {
@@ -39,6 +38,23 @@
         keys.forEach(function (k) { k.setAttribute("aria-pressed", String(k.dataset.layer === pinned)); });
         show(pinned || hovered);
       });
+    });
+
+    /* A caption stays while the pointer is anywhere on the legend, so it can be
+     * reached and read, and Escape puts it away. A pinned key stays pinned. */
+    function leave() { hovered = null; show(pinned); }
+    legend.addEventListener("pointerleave", leave);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && (hovered || legend.contains(document.activeElement))) leave();
+    });
+
+    /* A headline figure belongs to a layer too: a mouse on its tile shows that
+     * layer in the drawing. Keyboard and touch have the keys for this. */
+    all(".tile[data-layer]").forEach(function (tile) {
+      tile.addEventListener("pointerenter", function (event) {
+        if (event.pointerType === "mouse") show(tile.dataset.layer);
+      });
+      tile.addEventListener("pointerleave", function () { show(pinned); });
     });
   })();
 
@@ -48,16 +64,34 @@
    * row of cards, follow one another. The wide upper margin counts what a jump
    * passed over as seen, so it is there on the way back. The lower one is a fixed
    * length: a share of a very tall window is more than the page has left under
-   * its last blocks, and those would wait for ever. */
+   * its last blocks, and those would wait for ever. It is shorter under a
+   * finger, where a swipe stops anywhere and would leave a blank band. */
   if (!still.matches && "IntersectionObserver" in window) {
     var arrivals = new IntersectionObserver(function (entries) {
-      entries.filter(function (entry) { return entry.isIntersecting; }).forEach(function (entry, i) {
+      var nth = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
         arrivals.unobserve(entry.target);
-        entry.target.style.setProperty("--d", Math.min(i, 5));
         delete entry.target.dataset.await;
+        /* Already above the window: it is simply there, and takes no place in
+         * the row that is arriving. */
+        if (entry.boundingClientRect.bottom <= 0) return;
+        entry.target.style.setProperty("--d", Math.min(nth++, 5));
         entry.target.dataset.arrive = "";
       });
-    }, { rootMargin: "100000px 0px -96px 0px" });
+    }, { rootMargin: "100000px 0px " + (mouse.matches ? "-96px" : "-24px") + " 0px" });
+    /* A link down the page flies over everything before its target. Those blocks
+     * are shown before the flight starts, or it would cross empty screens. */
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      var to = link && link.hash.length > 1 && document.getElementById(link.hash.slice(1));
+      if (!to) return;
+      var stop = to.getBoundingClientRect().top;
+      all("[data-await]").filter(function (el) { return el.getBoundingClientRect().top < stop; }).forEach(function (el) {
+        arrivals.unobserve(el);
+        delete el.dataset.await;
+      });
+    });
     all(".rise").filter(function (el) {
       return el.getBoundingClientRect().top >= window.innerHeight;
     }).forEach(function (el) {
@@ -84,32 +118,41 @@
   /* ---- The hero figures count up once ------------------------------------- */
   /* The final text stays in the page for a screen reader; what counts is a copy
    * that is hidden from it. Each tile has a fixed width, so nothing moves. The
-   * availability counts only its decimals: a low one would be read as a fact. */
+   * availability counts only its decimals: a low one would be read as a fact.
+   * data-count on a tile is when its count starts and how long it runs, in ms,
+   * so that it ends as its layer of the drawing lands. A tile without it does
+   * not count: "~1 TB" on the way to "~2 TB" would be a false figure. */
   function count() {
-    var runs = all(".tile dd").map(function (dd) {
-      var text = dd.textContent;
-      var parts = /^(\D*)([\d.]+)(.*)$/.exec(text);
+    var runs = [];
+    all(".tile[data-count] .n").forEach(function (fig) {
+      var text = fig.textContent;
+      var parts = /^(\D*)(\d+(?:\.\d+)?)(.*)$/.exec(text);
+      var times = fig.closest(".tile").dataset.count.split(" ").map(Number);
+      if (!parts || !(times[1] > 0)) return;
+      /* A reader hears the final figure once, not the count. The sign before it
+       * is left out: the hidden word beside the figure already says "about". */
       var spoken = document.createElement("span");
       var shown = document.createElement("span");
       spoken.className = "visually-hidden";
-      spoken.textContent = text;
+      spoken.textContent = parts[2] + parts[3];
       shown.setAttribute("aria-hidden", "true");
-      dd.replaceChildren(spoken, shown);
+      var kept = Array.from(fig.childNodes);
+      fig.replaceChildren(spoken, shown);
       var end = Number(parts[2]), places = (parts[2].split(".")[1] || "").length;
-      return { dd: dd, text: text, shown: shown, before: parts[1], from: places ? Math.floor(end) : 0, end: end,
-               after: parts[3], places: places };
+      runs.push({ fig: fig, kept: kept, shown: shown, before: parts[1], from: places ? Math.floor(end) : 0, end: end,
+                  after: parts[3], places: places, at: times[0], lasts: times[1] });
     });
     var began = null, printing = false;
     window.addEventListener("beforeprint", function () { printing = true; step(began); }, { once: true });
     function step(now) {
       if (began === null) began = now;
-      var t = printing ? 1 : Math.min(1, (now - began) / 1100);
-      var eased = 1 - Math.pow(1 - t, 4);
-      runs.forEach(function (run) {
-        run.shown.textContent = run.before + (run.from + (run.end - run.from) * eased).toFixed(run.places) + run.after;
-        if (t === 1) run.dd.textContent = run.text;
+      runs = runs.filter(function (run) {
+        var t = printing ? 1 : clamp((now - began - run.at) / run.lasts, 0, 1);
+        if (t === 1) { run.fig.replaceChildren.apply(run.fig, run.kept); return false; }
+        run.shown.textContent = run.before + (run.from + (run.end - run.from) * (1 - Math.pow(1 - t, 4))).toFixed(run.places) + run.after;
+        return true;
       });
-      if (t < 1) requestAnimationFrame(step);
+      if (runs.length) requestAnimationFrame(step);
     }
     step(performance.now());
   }
@@ -119,7 +162,7 @@
   /* One frame loop for both. It runs while something is still catching up with
    * the pointer and then stops. */
   var top = document.querySelector(".top");
-  var parts = all(".part, .guide, .signal", figure).map(function (el) { return { el: el }; });
+  var parts = all(".part, .guide, .signal, .pulse", figure).map(function (el) { return { el: el }; });
   var light = document.querySelector(".light");
   var lines = light.firstElementChild;
   var magnets = all(".magnet");
@@ -136,6 +179,9 @@
   }));                       /* panel -> the element that draws its light */
   var last = 0;
   var frame = 0;
+  var pill = false;          /* the bar is a pill */
+  var under = -1;            /* page scroll at which the pointer was last aimed */
+  var warming = 0, settling = 0;
   var nav = document.querySelector(".top__nav");
   var links = all("a", nav);
   var sections = links.map(function (link) { return document.querySelector(link.hash); });
@@ -192,9 +238,11 @@
    * clientHeight, because innerHeight changes as a phone's address bar folds. */
   var stage = document.querySelector(".hero__stage");
   var start = 0;             /* page scroll at which the layers start to part */
+  var held = false;          /* the hero holds its place while they part */
   function readParts() {
     var motion = Number(getComputedStyle(figure).getPropertyValue("--motion"));
-    start = getComputedStyle(stage).position === "sticky" ? 0 :
+    held = getComputedStyle(stage).position === "sticky";
+    start = held ? 0 :
       Math.max(0, figure.getBoundingClientRect().top + window.scrollY - document.documentElement.clientHeight * 0.6);
     parts.forEach(function (part) {
       var css = getComputedStyle(part.el);
@@ -215,10 +263,19 @@
   function cool() {
     if (hot) {
       delete hot.dataset.hot;
+      delete hot.dataset.rest;
       hot.style.removeProperty("--rx");
       hot.style.removeProperty("--ry");
     }
     hot = null;
+  }
+
+  /* A panel eases into its lean, then follows the pointer closely. Without the
+   * ease it would snap to the full lean the moment the pointer crosses its edge. */
+  function warm(panel) {
+    panel.dataset.hot = "new";
+    clearTimeout(warming);
+    warming = setTimeout(function () { if (hot === panel) panel.dataset.hot = ""; }, 350);
   }
 
   function rest() {
@@ -235,6 +292,13 @@
     pointer = { x: event.clientX, y: event.clientY };
     if (!at) at = { x: pointer.x, y: pointer.y };
     aim(event.target);
+    /* A pointer that stops is a person reading: the panel lies flat again, and
+     * its text is sharp. */
+    clearTimeout(settling);
+    if (hot) {
+      if ("rest" in hot.dataset) { delete hot.dataset.rest; warm(hot); }
+      settling = setTimeout(function () { if (hot) hot.dataset.rest = ""; }, 600);
+    }
     queue();
   }
 
@@ -257,10 +321,11 @@
     }
     if (nextHot !== hot) {
       cool();
-      if (nextHot) nextHot.dataset.hot = "";
       hot = nextHot;
+      if (hot) warm(hot);
     }
-    light.dataset.on = hot || (target && target.closest(".glass")) ? "panel" : "";
+    var on = hot || (target && target.closest(".glass")) ? "panel" : "";
+    if (light.dataset.on !== on) light.dataset.on = on;
   }
 
   function lightPanels(x, y) {
@@ -287,20 +352,32 @@
     });
   }
 
+  /* The pull grows evenly from the button's middle to the end of its reach, 34 px
+   * outside it. A fixed share of the distance would reach its limit near the
+   * middle of a wide button, which then only flips from one side to the other. */
   function pullButtons(x, y) {
     magnets.forEach(function (el) {
       var box = place(el);
       var near = x > box.x - 34 && x < box.x + box.w + 34 && y > box.y - 34 && y < box.y + box.h + 34;
-      el.style.setProperty("--ox", (near ? (x - box.x - box.w / 2) * 0.28 : 0) + "px");
-      el.style.setProperty("--oy", (near ? (y - box.y - box.h / 2) * 0.28 : 0) + "px");
+      el.style.setProperty("--ox", (near ? (x - box.x - box.w / 2) / (box.w / 2 + 34) * 6 : 0) + "px");
+      el.style.setProperty("--oy", (near ? (y - box.y - box.h / 2) / (box.h / 2 + 34) * 4 : 0) + "px");
     });
   }
 
   function tick(now) {
     frame = 0;
     var scrolled = window.scrollY, aside = window.scrollX;
+    /* The page moved under a pointer that did not: ask once per frame what it
+     * rests on now, before anything is written. In the scroll event itself the
+     * question would force a layout for every event. */
+    if (pointer && scrolled !== under) aim(document.elementFromPoint(pointer.x, pointer.y));
+    under = scrolled;
     mark();
-    top.classList.toggle("top--pill", scrolled > 30);
+    /* Two lines, not one: a page that rests near a single line would flip the
+     * bar at every small move. */
+    if (scrolled > 48) pill = true;
+    else if (scrolled < 16) pill = false;
+    top.classList.toggle("top--pill", pill);
     if (still.matches) return;
 
     if (pointer) {
@@ -308,8 +385,13 @@
       lightPanels(pointer.x + aside, pointer.y + scrolled);
       pullButtons(pointer.x + aside, pointer.y + scrolled);
     }
-    var drawn = scrolled < start + 360 + window.innerHeight * 1.5;
-    var apart = clamp((scrolled - start) / 360, 0, 1);
+    /* Where the hero holds, the layers part over 200 px and most of it in the
+     * first turn of the wheel: a page that holds still and shows little looks
+     * stuck. Where the drawing scrolls past, as on a phone, they part evenly. */
+    var span = held ? 200 : 360;
+    var drawn = scrolled < start + span + window.innerHeight * 1.5;
+    var apart = clamp((scrolled - start) / span, 0, 1);
+    if (held) apart = 1 - Math.pow(1 - apart, 3);
     if (!pointer) {
       if (drawn) moveParts(apart, at ? at.x / window.innerWidth - 0.5 : 0, at ? at.y / window.innerHeight - 0.5 : 0);
       return;
@@ -334,6 +416,13 @@
   nav.addEventListener("focusin", function (event) {
     if (event.target.matches(":focus-visible")) nav.scrollLeft = inNav(event.target);
   });
+  /* A card that takes focus on the way back up the page can sit partly under
+   * the bar. The scroll padding already allows for the bar. */
+  all(".area__link").forEach(function (link) {
+    link.addEventListener("focus", function () {
+      if (link.matches(":focus-visible")) link.closest(".area").scrollIntoView({ block: "nearest" });
+    });
+  });
   document.addEventListener("pointermove", point, { passive: true });
   document.documentElement.addEventListener("pointerleave", rest);
   var resting = 0;
@@ -344,7 +433,6 @@
   window.addEventListener("scroll", function () {
     restSoon();
     places.clear();          /* the hero holds its place while the page moves */
-    if (pointer) aim(document.elementFromPoint(pointer.x, pointer.y));
     queue();
   }, { passive: true });
   window.addEventListener("resize", function () {
@@ -383,4 +471,7 @@
     queue();
   });
   queue();
+  /* Everything is set up. From here on an error somewhere must not turn the page
+     back into the scriptless one in the middle of a visit. */
+  document.documentElement.dataset.ready = "";
 })();

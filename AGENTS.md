@@ -80,7 +80,9 @@ slices if the phone page grows past it. Probe traps that make gates pass
 vacuously: `html` and `body` clip horizontal overflow, so compare each element's
 box to the viewport rather than reading `scrollWidth`; and detect wrapped link
 labels with `Range.getClientRects()` over visible text nodes, because box height
-counts a 44 px touch target as two lines. Headless Firefox and WebKit captures
+counts a 44 px touch target as two lines. Group those boxes by vertical centre:
+a smaller note inside a label ("PDF" beside "Résumé") sits a few pixels lower on
+the same line. Headless Firefox and WebKit captures
 leave `backdrop-filter` out, so judge the glass there from a real window (a
 virtual display will do). Scope any font-family probe to rendered body
 text — `<html>` has no `font-family` and computes to Times.

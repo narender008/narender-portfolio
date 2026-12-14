@@ -7,7 +7,9 @@ The page was rebuilt in September 2026 in the "systems-visual" direction. The
 earlier terminal/instrument-panel design (amber on warm slate, JetBrains Mono and
 Geist) was retired by the owner and none of its rules carry over. In December
 2026 the page was rebuilt on the same system with glass, motion and an Expertise
-section; § Rules reopened says which September rules that changed, and why.
+section; § Rules reopened says which September rules that changed, and why. A
+quality pass later that month went through the rebuilt page and the résumé with
+outside critique; § The December quality pass lists what it changed.
 
 ---
 
@@ -45,6 +47,38 @@ rules gave way. Each one is replaced by a narrower rule, not dropped.
 | One orchestrated moment of motion | The load sequence stays; after it, motion follows the person's own scroll or pointer, and each block arrives once | Motion that answers an action explains itself. Nothing loops and nothing plays unasked after the load sequence |
 | Night and paper bands alternate | Every section is night | Glass needs one plane behind the whole page. Headings, rules and panels now do the work the bands did. Paper is for print only |
 
+## The December quality pass
+
+The rebuilt page was read as a stranger would read it: on a phone, on a wide
+screen, as a hiring manager with thirty seconds, and beside well-regarded
+portfolio pages. These choices came out of that and replace what the rebuild
+first did.
+
+| First build | Now | Why |
+| --- | --- | --- |
+| 7 rem above and below every section | 4.5 rem (3 rem and 2 rem on a phone) | The page was a third longer than its content needed, and the gaps read as empty screens |
+| One blue light behind all four number tiles | One light per tile, in the hue of its figure's layer | The spend and telemetry figures sat on blue, which broke "a hue always means its layer" |
+| Availability for work was said only in Contact | A status line in the top bar on a wide window, and above the name on a narrow one | A reader should not have to reach the last section to learn the owner can be hired |
+| Area chips all looked alike | The first chip of each area is its result, with a hue edge and a hue wash | The proof was hidden among tools and certificates |
+| The last Expertise row was 7 and 5 columns | 6 and 6 | The uneven pair looked like an accident beside the even rows |
+| The tools line was a row of every work card | It is the last line inside Read more | Seven lines of tool names made the phone page long and pushed the outcome down |
+| "Whole platform" was one column of text with a small drawing | Text and drawing side by side, each half the row | The full-width card had a line length nobody could read |
+| The current role showed six lines | Two lines, the rest behind Read more, as the earlier roles do | The six lines repeated Selected work, which sits just above |
+| Standing practices in a 3 × 2 grid | Ruled rows, lead phrase beside its line | The grid's short columns ended at six different heights |
+| Contact was a button, two links and a list of the same addresses | Four buttons of one size under a title at the size of the name | The page ended quietly, and said each address twice |
+| Certificates were plain text | The two Kubernetes certificates carry the rule of their layer | CKA and CKS are proof of two layers and deserve the key |
+| Hover styles on every device | Only where a pointer can hover | A tapped link on a phone stayed lit after the tap |
+| Every block faded up as it came into view | Only the glass panels arrive | A reader never saw text arrive, and a link down the page crossed empty screens before its target faded in |
+| After assembling, dashes crept along the drawing for four seconds | One change ships: a packet, five pulses, and the telemetry line draws | The creep could not be seen |
+| The hero held for 360 px of even parting | 200 px, most of it at once | The first turn of the wheel moved the layers by 11 px, and the page looked stuck |
+| A panel snapped to its lean and stayed leaned | It eases in, and lies flat when the pointer stops | The snap was abrupt, and text on a leaning panel is soft |
+| A figure's words came before its number in the document, and "~" alone marked an estimate | The number is the term and comes first; a hidden "about" stands in for "~", which is kept from screen readers | A screen reader said "of telemetry ingested per day, 2 TB", and an estimate became an exact claim |
+| A layer's caption left with the pointer | It stays while the pointer is anywhere on the legend, and Escape puts it away | The caption could not be reached to be read or enlarged (WCAG 1.4.13) |
+| Each role's dates and employer came before its title in the document | The title is first; grid areas keep the dates beside or above it | A reader who jumps from heading to heading missed the dates and the employer |
+| The current section's link had only a darker fill | The fill and an underline | The fill is 1.58:1 against the bar, under the 3:1 a state needs |
+| An area card's link ended at the card's edge | It reaches 8 px past the edge | The lean moves the edge, and a pointer just inside it fell off the link |
+| The h2 size had a `vw` lower end | A `vw` cap outside the clamp | With large text set on a phone the middle term won, and "Credentials" broke in two |
+
 ## Palette
 
 One surface and five hues.
@@ -73,7 +107,9 @@ six are the owner's settings: blur 0, tint 8 %, tilt 6 degrees, colour light
   blur: without it, secondary text on the brightest spot falls to about 3.5:1.
 - **Colour light** is a soft ellipse behind a panel, strongest away from the
   small text. On work panels it sits behind the drawing. An item with no layer
-  ("Whole platform", Reliability, Leadership) gets none.
+  ("Whole platform", Reliability, Leadership) gets none. The four number tiles
+  share one sheet of light with a light per tile, each in the hue of its figure's
+  layer: availability and nodes blue, spend amber, telemetry teal.
 - **The pointer's light** shows a brighter copy of the grid in a round window.
   Over a panel it drops to 30 %, and the panel takes over with light on its edge
   and surface in its own hue. The strength belongs to the whole copy and not to
@@ -116,9 +152,11 @@ and a panel's colour light on the slot around it.
 
 - **Order**: Hero, Expertise, Selected work, How I work, Experience, Toolset,
   Credentials, Contact: the offer, the proof, the method, then the record.
-- **Top bar**: seven section links, the current one marked, and a line that shows
-  how far the page is read. Under 48 rem the links scroll sideways, and the bar
-  brings the current one into view. The right edge
+- **Top bar**: the initials, seven section links, the current one marked, and a
+  line that shows how far the page is read. From 64 rem, while the bar is still
+  at the top of the page, a status line beside the initials says what the owner
+  is open to; it goes when the bar becomes a pill. Under 48 rem the links scroll
+  sideways, and the bar brings the current one into view. The right edge
   fades so a clipped link reads as more to scroll rather than as broken, the
   links run to the screen edge with room to scroll clear of the fade, and where
   scroll timelines exist the left edge fades in once they have moved. Under 34 rem
@@ -126,11 +164,13 @@ and a panel's colour light on the slot around it.
   is in sight on every screen of a long page.
 - Content column: `--wide` (80 rem) with `--gutter` side padding; the top bar,
   hero and every section share one padding formula, so edges align.
-- **Hero**: name, role, the promise, one line of scope, one main button (email),
-  two quiet ones (résumé, LinkedIn) and the four headline figures on the left
-  (6 fr); the drawing and its legend on the right (7 fr). All of it fits above
-  the fold at 1440×900 and at 1280×800. Single column under 60 rem, with the
-  figures before the drawing so they stay on the first phone screen.
+- **Hero**: name, role, the promise, two sentences of scope (years, areas, team,
+  place), one main button (email), two quiet ones (résumé, LinkedIn) and the four
+  headline figures on the left (6 fr); the drawing and its legend on the right
+  (7 fr). All of it fits above the fold at 1440×900 and at 1280×800. Single
+  column under 60 rem, with the figures before the drawing so they stay on the
+  first phone screen. Under 64 rem the top bar has no room for the status line,
+  so the same words stand above the name.
 - **Legend**: one line per key (iso tile and layer name). Each key's detail is a
   caption; with script the captions share one slot and show for the key being
   pointed at, focused or pinned, and without script they read as a plain list.
@@ -139,8 +179,11 @@ and a panel's colour light on the slot around it.
 - **Expertise** replaces the About band; that band's facts moved into the hero and
   these cards. Seven areas, each one name, one promise, its proof as chips, and
   one link to the part of the page that carries it. Results come first in the
-  chips, certificates and tools last. Every chip is a fact the page already
-  states elsewhere or that the owner gave for it. Rows of 2, 3 and 2; the two
+  chips, certificates and tools last, and the first chip is the area's one
+  result: it alone has an edge and a wash in the card's hue (text stays the main
+  text colour). Every chip is a fact the page already states elsewhere or that
+  the owner gave for it. Rows of 2, 3 and 2, the last row split evenly; under
+  68 rem the first two cards take a full row each and the rest pair up. The two
   areas that cross every layer (Reliability, Leadership) have no hue. The link's
   hit area is the whole card, and its focus ring is drawn around the card.
 - **Selected work** has two sizes. The two case studies are large panels
@@ -149,29 +192,42 @@ and a panel's colour light on the slot around it.
   fill the height the telemetry panel's outcome and closing line take (that
   closing line sits on the panel's bottom edge). The other seven are an index:
   three columns whose rows line up through `subgrid` (drawing, tag, title,
-  outcome, one or two sentences, tools, Read more), each opening on its
-  drawing; the untinted "Whole platform" item spans the full row with its
-  drawing in the third column. The outcome is each item's one
+  outcome, one or two sentences, Read more), each opening on its
+  drawing; the untinted "Whole platform" item spans the full row in two
+  halves, text beside its drawing. Between 44 and 68 rem the cards are two to a
+  row and drop the subgrid, so a short card is not stretched to its
+  neighbour's rows. The outcome is each item's one
   headline; the theme title under the tag is a 15 px label in the secondary ink
   (it stays the `h3` for screen-reader navigation), because two stacked
   headings made the eye choose. The rest of each story sits in a native
-  `<details>` "Read more", so nothing needs script.
+  `<details>` "Read more", so nothing needs script, and the story's tools are
+  its last line.
 - **How I work**: the first five practices are a real sequence, so they are drawn
-  as a pipeline run: numbered stages on one violet rail (vertical under 68 rem),
-  with 17 px body text. The six standing principles follow as an even 3 × 2 grid
-  of lead phrase over line; on phones the lead phrase runs in.
+  as a pipeline run: numbered stages on one violet rail (vertical under 68 rem).
+  Side by side the stages set their text at 15 px and line up head with head and
+  text with text through `subgrid`; stacked, the text is 17 px. The six standing
+  principles follow as ruled rows, lead phrase beside its line; on phones the
+  lead phrase runs in.
 - **Toolset**: eleven capability groups in CSS columns, ordered by layer, each a
   hairline-topped block with the iso tile beside its name (no side stripes, no
   card fill). Product marks are monochrome, `aria-hidden`, and always beside a
   text label; tools without an official mark are text only.
 - **Experience**: a bar drawn to scale in months (Dec 2015 to Dec 2026) above the
-  role list. The current role shows its six lines in full and points to Selected
-  work for the detail; earlier roles lead with their first line and keep the
-  rest behind Read more. From 75 rem the current role's lines run in two
-  columns; so that the earlier roles do not leave the right third empty, their
-  lead line widens to 76 ch and their Read-more detail opens into the same two
-  columns. The current role's segment, the year ticks and every
-  "11 years" go stale over time; README § Editing the content says what to bump.
+  role list. Every role leads with what it was and keeps its results behind
+  Read more: the current one shows its scope and its team, then six lines, each
+  with the tile of its layer, and points to Selected work for the detail. From
+  75 rem the current role's lines run in two columns; so that the earlier roles
+  do not leave the right third empty, their lines widen to 76 ch. Under 48 rem
+  the bar's labels shorten to fit their segments. The current role's segment,
+  the year ticks and every "11 years" go stale over time; README § Editing the
+  content says what to bump.
+- **Credentials**: the two degrees and the two Kubernetes certificates in one
+  row. A certificate carries the 2 px rule of its layer (CKA cloud blue, CKS
+  coral); a degree is not about a layer and has a hairline.
+- **Contact**: the closing title is set at the size of the name, so the page ends
+  as firmly as it opens. Under it, four buttons of one size: email (the one solid
+  button), phone, LinkedIn and the résumé. Each address is the button's own
+  label, so it can be read, copied and printed, and is said once.
 
 The **iso tile** (a small rhombus clipped from the layer hue) is the drawing's
 plate in miniature and is the page's only glyph. Figures sit on a 2 px rule in
@@ -204,8 +260,10 @@ the drawing's empty margins are cropped so the stack gets the width.
 ## Story drawings
 
 The owner asked for more diagrams, so the hero's language recurs in Selected
-work: every story there opens on one isometric scene of that story (360 × 200),
-drawn in the bright layer hues exactly as the hero is. Nine in all. The scene is
+work: every story there opens on one isometric scene of that story (360 × 200,
+shown through a `viewBox` a few units larger, so a label at the edge of the scene
+keeps clear of the panel's edge), drawn in the bright layer hues exactly as the
+hero is. Nine in all. The scene is
 set straight into the glass, with the panel's colour light behind it and no tile
 of its own. In the two case panels the drawing is capped at 14 rem tall, centred.
 
@@ -219,7 +277,7 @@ of its own. In the two case panels the drawing is capped at 14 rem tall, centred
 | Dashboards | the 3 rebuilt dashboards stacked, each an overview row above drill-down panels |
 | Sync waves | identity and secrets climbing ordered waves to a workload that keeps running; the migration job beside it as a Sync hook |
 | Capacity and disruption | a drain lifting one pod to another node's free slot, "one or two at a time" |
-| Whole platform | an architecture diagram of the request path (four unnamed hops) beside a delivery page with its checklist |
+| Whole platform | an architecture diagram of service-to-service communication (a chain of unnamed services) beside a delivery page with its checklist |
 
 Rules:
 - Only what the card says. A number drawn is a number the card states (16
@@ -242,26 +300,39 @@ Rules:
 `resume.html` is the page's facts on two A4 pages, printed to PDF (see README
 § Résumé). It takes the system's static parts only: ink on the white of the
 sheet, both typefaces, figures on a rule in their layer's hue, and the iso tile
-as the bullet. Lines of the current role open with their layer's word, so the hue
-is never the only key; lines of earlier roles carry a neutral tile.
+as the bullet. Lines of the current role open with a bold word for what they are
+about (Availability, Security, Cost and so on), so the hue is never the only
+key and a reader can scan for one subject; lines of earlier roles carry a
+neutral tile. The summary ends with the seven areas of work, in the page's
+words. Page two starts at a role, never inside one, and carries the name and
+"page 2 of 2" in its top margin.
 
 - It is a light surface and uses `--ink`, `--ink-2`, `--paper-line` and the deep
   hue set directly. Keep those tokens even if `index.html` stops using them.
 - On white the lowest pair is `--sec-d`, 5.46:1; `--ink-2` is 7.85:1.
+- The four figures are set in the body face alone, and the number comes before
+  its words in the document. With the sign in the display face and the digits in
+  the body face, a text extractor that goes by position read "~80%, lower AWS
+  cloud spend" as "~lower80AWS%cloud spend".
 
 ## Motion
 
 On load, one orchestrated moment: the stack assembles bottom-up (plates, then
-nodes one by one, then telemetry), traffic runs through it for about four seconds
-(the sync arrow flows in, telemetry flows up) and stops, and the four headline
-figures count up once. After that, motion only answers a person.
+nodes one by one, then telemetry), and then one change ships through it: a
+packet runs the sync arrow from Git into the cluster, a pulse rises up each
+signal, and the telemetry line draws itself. The drawing is still after about
+three seconds. Three headline figures count up, each ending as its layer of the
+drawing lands; the fourth lands whole with the telemetry plate. After that,
+motion only answers a person.
 
 | When | What moves |
 | --- | --- |
-| The page scrolls | the progress line; the top bar becomes a pill and marks the section being read; the drawing's layers part over 360 px, while the hero holds its place, or on a phone as the drawing crosses the window; the How I work rail fills and lights its stages |
-| A block comes into view | it arrives once, 26 px up; blocks that come into view together follow 80 ms apart |
+| The page scrolls | the progress line; the top bar becomes a pill and marks the section being read; the drawing's layers part over 200 px while the hero holds its place, most of it in the first turn of the wheel, or on a phone evenly over 360 px as the drawing crosses the window; the How I work rail fills and lights its stages |
+| A panel comes into view | it arrives once, 26 px up, in half a second; panels that come into view together follow 80 ms apart. Text does not arrive |
 | The pointer moves | the light on the grid; the drawing shifts a few pixels; the main button leans toward the pointer |
-| The pointer is on a panel | light on its edge and surface, and on its neighbours' edges; it leans up to 6 degrees, or half of that over 420 px wide |
+| The pointer is on a panel | light on its edge and surface, and on its neighbours' edges; it eases into a lean of up to 6 degrees, or half of that over 420 px wide, and lies flat again once the pointer has stopped for 0.6 s |
+| The pointer is on a number tile | the layer of its figure shows alone in the drawing, as with that layer's key |
+| The pointer is on a link, button or key | its hover look, only where the device can hover; a pinned layer key keeps a hue edge, so pinned and pointed-at look different |
 | A panel crosses the middle of a touch screen | its edge lights up in its hue, as it does near a pointer |
 | A layer is isolated | delivery or telemetry traffic runs for as long as the layer is shown |
 
@@ -285,9 +356,19 @@ Rules:
   script adds, and why the drawing's parts get their `translate` directly.
 - A count never changes the layout, and a screen reader gets the final number
   from the first moment. The availability counts from 99.00 %: a lower figure, even
-  for a moment, would say something untrue.
+  for a moment, would say something untrue. For the same reason "~2 TB" does
+  not count: "~1 TB" on the way would be a false figure.
+- **A link down the page shows what it flies over before it starts.** Panels that
+  still wait below the window would make the flight cross empty screens. The
+  target's own panels still arrive when it lands.
+- **A panel under a pointer that has stopped lies flat.** A person who stops is
+  reading, and text on a leaning panel is soft.
 - **Motion nobody sees is a fault.** A block arrives when it is on screen itself, not
-  when its section starts, and the hero holds still while its layers part. The hold
+  when its section starts (96 px inside the window with a mouse, 24 px under a
+  finger, where a flick would otherwise outrun it), and the hero holds still
+  while its layers part. The load sequence once ended on four seconds of dashes
+  that crept along the arrow and the signals; almost no pixel changed, so one
+  short, visible change took its place. The hold
   is for a window that shows the whole hero at once, 62rem wide and 48rem high.
   On a phone the drawing starts below the window, and the stack assembles when it is
   reached.
@@ -315,25 +396,40 @@ computed from the tokens:
 
 Glass has no single background, so it is measured instead: the page is drawn
 without its glyphs at 1440, 768 and 375 px, the pointer is put in five places on
-and beside each item, and the worst pixel behind each line of text counts. The
-top bar is read at about 100 scroll positions.
+and beside each item, and the worst whole pixel inside each line of text counts.
+A line under the top bar, and a link scrolled out of a narrow bar's row, are not
+on screen and do not count. The top bar is read a second time at every 40 px of
+scroll with only its own glyphs taken out, so that the text passing beneath it
+counts as its background.
 
 | Measured on the page | Lowest | Text |
 | --- | --- | --- |
-| Number tiles | 4.69 | secondary |
-| Area cards | 6.89 | main |
-| Work panels, closed | 5.18 | secondary |
-| Work panels, details open | 5.02 | secondary |
-| Quiet buttons | 7.61 | main |
-| Layer keys | 6.94 | main |
-| Hero text, section heads, layer caption | 4.83 | secondary |
-| How I work, Credentials, Contact, footer | 4.83 | secondary |
-| Experience | 4.97 | secondary |
+| Number tiles: figure | 6.57 | main |
+| Number tiles: words | 4.70 | secondary |
+| Area cards: name, promise, link | 6.68 | main |
+| Area cards: result chip | 5.34 | main |
+| Area cards: other chips | 7.03 | main |
+| Work panels, closed | 4.73 | secondary |
+| Work panels, details open | 5.09 | secondary |
+| Quiet buttons | 8.50 | main |
+| Layer keys | 7.76 | main |
+| Layer key, pinned | 9.21 | main |
+| Hero scope lines | 4.89 | secondary |
+| Status above the name (narrow window) | 9.14 | secondary |
+| Section heads, layer caption, footer | 4.83 | secondary |
+| How I work | 4.83 | secondary |
+| Experience | 4.83 | secondary |
+| Experience, details open | 6.71 | main |
 | Toolset | 6.70 | main |
-| Top bar, at the top of the page | 7.83 | secondary |
-| Top bar, over the moving page | 6.64 | secondary |
-| Labels of the hero drawing | 5.65 | hue on its night outline |
-| Labels of the story drawings | 5.34 | hue on its night outline |
+| Credentials | 4.91 | secondary |
+| Contact: title and line | 4.89 | secondary |
+| Contact: buttons | 6.48 | secondary |
+| Top bar: status line | 6.01 | secondary |
+| Top bar: links, at the top of the page | 6.10 | secondary |
+| Top bar: links, over the moving page and its text | 8.05 | secondary |
+
+The labels of the hero drawing (5.65) and of the story drawings (5.34), a hue on
+its night outline, were read on the first build and have not changed since.
 
 The focus ring needs 3:1. Amber is 5.07:1 at its lowest on glass and 3.90:1 at its
 lowest on the open page.
@@ -355,9 +451,17 @@ Checked in December 2026 with Playwright's Chromium, Firefox and WebKit at 320, 
   From `file://` it draws the same boxes and pixels as when served.
 - **Keyboard**: every link, button, layer key and Read more is reached in order
   with a visible ring, and nothing takes focus off screen. Focus shows a key's
-  caption; Enter and Space pin its layer or open the disclosure.
+  caption; Enter and Space pin its layer or open the disclosure; Escape puts a
+  caption away and leaves a pinned key pinned. The sideways-scrolling links of a
+  narrow bar are not a tab stop of their own (Firefox made them one, with a ring
+  the bar's mask hid), and an area card that takes focus on the way back up the
+  page is scrolled clear of the bar.
+- **Reading order**: in the accessibility tree a figure reads "about 80%, lower
+  AWS cloud spend", a role reads title, dates, employer, and the e-mail button is
+  named with the address in one piece.
 - **Large text**: with a default size of 20 or 24 px, nothing is cut off at 320 to
-  500 px and the name stays in one piece.
+  500 px, the name and every section title stay in one piece, the credentials go
+  to one column and the year ticks do not touch.
 - **Links**: a section link, clicked or tapped, lands with the title clear of the
   bar. A press must not move the bar's links: one that slides away before the
   release gets no click.

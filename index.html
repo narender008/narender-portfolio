@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>Narender Kumar — Principal Platform &amp; Reliability Engineer, 11 years</title>
-<meta name="description" content="Narender Kumar — Principal Platform &amp; Reliability Engineer, Bengaluru. AWS EKS at ~200 nodes and ~2 TB/day of telemetry: 99.99% availability, ~80% lower cloud spend.">
+<meta name="description" content="11 years across SRE, DevOps, cloud infrastructure, security and observability. I lead a team of around twenty. AWS EKS at 99.99% availability, ~80% lower AWS spend.">
 <meta name="author" content="Narender Kumar">
 <meta name="theme-color" content="#121d45">
+<meta name="color-scheme" content="dark">
 
 <!-- Open Graph / Twitter. Replace CHANGEME.example.com with the real host. -->
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Narender Kumar — Principal Platform &amp; Reliability Engineer, 11 years">
-<meta property="og:description" content="11 years across SRE, DevOps, cloud infrastructure and observability. AWS EKS at ~200 nodes and ~2 TB/day of telemetry, owned end to end.">
+<meta property="og:description" content="I build cloud platforms that stay up, stay secure and cost less. 11 years; 99.99% availability on ~200 AWS EKS nodes, ~80% lower AWS spend, a team of around twenty.">
 <meta property="og:url" content="https://CHANGEME.example.com/">
 <meta property="og:image" content="https://CHANGEME.example.com/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -30,9 +31,10 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/site.css">
 <!-- Set before first paint, so the legend's captions do not collapse on screen. Taken
-     away if js/site.js does not load or stops, so nothing waits for a script that is gone.
+     away if js/site.js does not load or stops before it is set up, so nothing waits for a
+     script that is gone.
      The fonts are asked for here, or the first paint uses a system face and the page shifts. -->
-<script>document.documentElement.classList.add("js");document.fonts.load("1em 'Mona Sans'");document.fonts.load("1em 'Hubot Sans'");addEventListener("error",function(){document.documentElement.classList.remove("js")},true);</script>
+<script>document.documentElement.classList.add("js");document.fonts.load("1em 'Mona Sans'");document.fonts.load("1em 'Hubot Sans'");addEventListener("error",function(){var d=document.documentElement;if(!("ready" in d.dataset))d.classList.remove("js")},true);</script>
 </head>
 
 <body>
@@ -44,7 +46,8 @@
 <header class="top">
   <div class="top__bar glass">
     <a class="top__home" href="#main" aria-label="NK, Narender Kumar, back to top">NK</a>
-    <nav class="top__nav" aria-label="Sections">
+    <p class="top__status">Open to principal roles and consulting</p>
+    <nav class="top__nav" aria-label="Sections" tabindex="-1">
       <a href="#expertise">Expertise</a>
       <a href="#work">Work</a>
       <a href="#practice">Practice</a>
@@ -65,30 +68,31 @@
   <section class="hero" aria-labelledby="hero-name">
     <div class="hero__stage">
     <div class="hero__text">
+      <p class="hero__open">Open to principal roles and consulting</p>
       <h1 id="hero-name">
-        <span class="hero__name">Narender Kumar</span>
+        <span class="hero__name">Narender Kumar</span><span class="visually-hidden">, </span>
         <span class="hero__role">Principal Platform &amp; Reliability Engineer</span>
       </h1>
       <p class="hero__lede">I build cloud platforms that <strong>stay up</strong>, <strong>stay secure</strong> and <strong>cost less</strong>.</p>
-      <p class="hero__where"><strong>11 years</strong> across SRE, DevOps, cloud infrastructure and observability. AWS and Kubernetes. Bengaluru, India.</p>
+      <p class="hero__where"><strong>11 years</strong> across SRE, DevOps, cloud infrastructure, security and observability. I&nbsp;lead a team of around twenty on AWS and Kubernetes. Bengaluru, India.</p>
       <div class="actions">
         <a class="btn btn--solid magnet" href="mailto:narendra096@outlook.com">Start a conversation</a>
-        <a class="btn btn--quiet glass" href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Résumé</a>
+        <a class="btn btn--quiet glass" href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Résumé<span class="visually-hidden"> (PDF)</span></a>
         <a class="btn btn--quiet glass" href="https://www.linkedin.com/in/narendra096/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
       <!-- The headline figures, each keyed to its layer. -->
       <dl class="tiles lit">
-        <div class="tile glass panel" data-layer="base"><dt>production availability</dt><dd>99.99%</dd></div>
-        <div class="tile glass panel" data-layer="cost"><dt>lower AWS cloud spend</dt><dd>~80%</dd></div>
-        <div class="tile glass panel" data-layer="base"><dt>nodes across the EKS cluster estate</dt><dd>~200</dd></div>
-        <div class="tile glass panel" data-layer="obs"><dt>of telemetry ingested per day</dt><dd>~2&nbsp;TB</dd></div>
+        <div class="tile glass panel" data-layer="base" data-count="150 700"><dt><span class="n">99.99%</span></dt><dd>production availability</dd></div>
+        <div class="tile glass panel" data-layer="cost" data-count="525 775"><dt><span class="visually-hidden">about </span><span class="n"><span aria-hidden="true">~</span>80%</span></dt><dd>lower AWS cloud spend</dd></div>
+        <div class="tile glass panel" data-layer="base" data-count="450 850"><dt><span class="visually-hidden">about </span><span class="n"><span aria-hidden="true">~</span>200</span></dt><dd>nodes across the EKS cluster estate</dd></div>
+        <div class="tile glass panel" data-layer="obs"><dt><span class="visually-hidden">about </span><span class="n"><span aria-hidden="true">~</span>2&nbsp;TB</span></dt><dd>of telemetry ingested per day</dd></div>
       </dl>
     </div>
 
     <div class="hero__art">
       <figure class="stack" id="stack">
         <div class="stack__art">
-          <svg class="stack__svg" viewBox="0 0 740 600" role="img" aria-labelledby="stack-title stack-desc">
+          <svg class="stack__svg" viewBox="0 0 740 600" role="img" aria-labelledby="stack-title" aria-describedby="stack-desc">
             <title id="stack-title">The platform I run, drawn as layers</title>
             <desc id="stack-desc">An exploded isometric drawing. At the base, an AWS plate split into availability zones, carrying the Aurora data layer. Above it, the EKS cluster with its nodes, split into Spot and on-demand pools. Delivery arrives from a Git repository through ArgoCD. Telemetry rises from the nodes to an observability plate carrying metrics, logs and traces. A security perimeter surrounds the cluster.</desc>
 <!-- diagram:begin -->
@@ -119,6 +123,7 @@
 </g>
 <g class="layer l-del part part--git" style="--i:9">
 <path class="sync" d="M124.6,151.0 L238.9,217.0"/>
+<path class="packet" pathLength="1" d="M124.6,151.0 L238.9,217.0"/>
 <polygon class="sync-head" points="256.2,227.0 247.6,212.0 230.3,222.0"/>
 </g>
 <g class="nodes part part--nodes">
@@ -158,15 +163,20 @@
 </g>
 <g class="layer l-obs part part--signals" style="--i:10">
 <line class="signal" x1="432.9" y1="214.0" x2="432.9" y2="62.0"/>
+<path class="pulse" pathLength="1" style="--k:0" d="M432.9,214.0 L432.9,62.0"/>
 <line class="signal" x1="432.9" y1="252.0" x2="432.9" y2="100.0"/>
+<path class="pulse" pathLength="1" style="--k:1" d="M432.9,252.0 L432.9,100.0"/>
 <line class="signal" x1="334.2" y1="233.0" x2="334.2" y2="81.0"/>
+<path class="pulse" pathLength="1" style="--k:2" d="M334.2,233.0 L334.2,81.0"/>
 <line class="signal" x1="498.7" y1="252.0" x2="498.7" y2="100.0"/>
+<path class="pulse" pathLength="1" style="--k:3" d="M498.7,252.0 L498.7,100.0"/>
 <line class="signal" x1="367.1" y1="290.0" x2="367.1" y2="138.0"/>
+<path class="pulse" pathLength="1" style="--k:4" d="M367.1,290.0 L367.1,138.0"/>
 </g>
 <g class="layer l-obs part part--obs" style="--i:10">
 <polygon class="pl-obs-side" points="252.8,100.0 400.0,185.0 547.2,100.0 547.2,108.0 400.0,193.0 252.8,108.0"/><polygon class="pl-obs-top" points="400.0,15.0 547.2,100.0 400.0,185.0 252.8,100.0"/>
 <g transform="matrix(0.866 0.5 -0.866 0.5 400 100)">
-<polyline class="trace-line" points="-68,-60 -48,-66 -30,-52 -12,-70 8,-58 28,-74 48,-62 68,-68"/>
+<path class="trace-line" pathLength="1" d="M-68,-60 L-48,-66 -30,-52 -12,-70 8,-58 28,-74 48,-62 68,-68"/>
 <rect class="trace-log" x="-68" y="-34" width="60" height="5" rx="2.5"/>
 <rect class="trace-log" x="-68" y="-23" width="43" height="5" rx="2.5"/>
 <rect class="trace-log" x="-68" y="-12" width="73" height="5" rx="2.5"/>
@@ -240,7 +250,7 @@
        the part of the page that carries it. Results first; certificates and
        tools last. -->
   <section class="section" id="expertise" aria-labelledby="expertise-title">
-    <div class="section__head rise">
+    <div class="section__head">
       <h2 class="section__title" id="expertise-title">What I do</h2>
       <p class="section__deck">Seven areas of one practice, from SRE and DevOps to cloud security and platform engineering. Each card links to the work behind it.</p>
     </div>
@@ -250,7 +260,7 @@
           <h3 class="area__name">Reliability and operations</h3>
           <p class="area__say">Systems that stay up, and a tested way back when they do not.</p>
           <ul class="chips">
-            <li>99.99% availability</li>
+            <li class="chip--result">99.99% availability</li>
             <li>Multi-AZ, automated failover</li>
             <li>No single point of failure</li>
             <li>Tested restore runbooks</li>
@@ -262,16 +272,16 @@
       <li class="slot slot--7" data-layer="sec">
         <div class="area glass panel rise">
           <h3 class="area__name">Security and DevSecOps</h3>
-          <p class="area__say">Protection that is tuned on real traffic, from the edge to the runtime.</p>
+          <p class="area__say">Defence at every layer, from the edge to the runtime.</p>
           <ul class="chips">
-            <li>Every vetted managed WAF rule reviewed on a week of real traffic</li>
+            <li class="chip--result">WAF rules vetted on a week of traffic</li>
+            <li>Air-gapped Kubernetes for 14+ clients</li>
             <li>WAF implementation</li>
             <li>Rate limit rules</li>
             <li>mTLS setup</li>
-            <li>CloudFront and AWS WAF at the edge</li>
+            <li>OIDC federation for AWS access</li>
+            <li>Vulnerability-scanning metrics</li>
             <li>Falco at runtime</li>
-            <li>OIDC access with Okta</li>
-            <li>Air-gapped Kubernetes for 14+ clients</li>
             <li>CKS and CKA</li>
           </ul>
           <a class="area__link" href="#edge-protection">Work: edge protection</a>
@@ -280,9 +290,9 @@
       <li class="slot slot--4" data-layer="base">
         <div class="area glass panel rise">
           <h3 class="area__name">Cloud and platform engineering</h3>
-          <p class="area__say">The platform that every application runs on.</p>
+          <p class="area__say">I architect and run the platform every company application runs on.</p>
           <ul class="chips">
-            <li>AWS EKS at ~200 nodes</li>
+            <li class="chip--result">AWS EKS at ~200 nodes</li>
             <li>12+ internal clients on shared platform tooling</li>
             <li>Capacity set from a 30-day study</li>
             <li>Terraform and Crossplane</li>
@@ -295,7 +305,8 @@
           <h3 class="area__name">Delivery and GitOps</h3>
           <p class="area__say">Releases that ship exactly what was tested.</p>
           <ul class="chips">
-            <li>One release workflow, 16 services</li>
+            <li class="chip--result">One release workflow, 16 services</li>
+            <li>Releases frozen at exact commits</li>
             <li>Rollback by GitOps revert</li>
             <li>ArgoCD sync waves</li>
           </ul>
@@ -307,31 +318,31 @@
           <h3 class="area__name">Observability</h3>
           <p class="area__say">Full visibility with no change to application code.</p>
           <ul class="chips">
-            <li>~2 TB of telemetry per day</li>
+            <li class="chip--result">~2 TB of telemetry per day</li>
             <li>No application instrumentation (eBPF)</li>
             <li>Splunk to LGTM migration</li>
           </ul>
           <a class="area__link" href="#telemetry">Work: correlated telemetry</a>
         </div>
       </li>
-      <li class="slot slot--7" data-layer="cost">
+      <li class="slot slot--6" data-layer="cost">
         <div class="area glass panel rise">
           <h3 class="area__name">Cost engineering</h3>
-          <p class="area__say">Cloud spend that follows measurement.</p>
+          <p class="area__say">Spend cut by measurement, with stateful work kept off Spot.</p>
           <ul class="chips">
-            <li>~80% lower AWS spend</li>
-            <li>4 Aurora clusters moved to Standard storage after 15 days of measured I/O</li>
+            <li class="chip--result">~80% lower AWS spend</li>
+            <li>4 Aurora clusters moved after 15 days of measured I/O</li>
             <li>Spot, Graviton and Savings Plans</li>
           </ul>
           <a class="area__link" href="#aws-spend">Work: AWS spend</a>
         </div>
       </li>
-      <li class="slot slot--5">
+      <li class="slot slot--6">
         <div class="area glass panel rise">
           <h3 class="area__name">Technical leadership</h3>
-          <p class="area__say">Lead the team, and teach the system.</p>
+          <p class="area__say">I lead the team and teach the system.</p>
           <ul class="chips">
-            <li>~20 engineers across SRE, DevOps and cloud architecture</li>
+            <li class="chip--result">A team of ~20 engineers</li>
             <li>Decision reviews</li>
             <li>Architecture pages the team learns from</li>
           </ul>
@@ -344,16 +355,16 @@
   <!-- Selected work. Rfe Technology, described anonymously: no internal names.
        Each item leads with its outcome; the full account sits behind Read more. -->
   <section class="section" id="work" aria-labelledby="work-title">
-    <div class="section__head rise">
+    <div class="section__head">
       <h2 class="section__title" id="work-title">Selected work</h2>
-      <p class="section__deck">Finished work at Rfe Technology, tagged with the layer of the stack it changed.</p>
+      <p class="section__deck">Shipped in my current role at Rfe Technology, where I own the whole path: release pipeline, edge, Kubernetes estate and the data layer beneath it.</p>
     </div>
 
     <div class="cases lit">
       <div class="slot slot--case" data-layer="cost">
         <article class="case glass panel rise" id="aws-spend">
           <figure class="vg" data-layer="cost">
-            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Two node pools: a Spot pool for workloads that tolerate interruption, and a separate on-demand pool for persistent and stateful workloads.">
+            <svg class="vg__svg" viewBox="-6 -8 372 212" role="img" aria-label="Two node pools: a Spot pool for workloads that tolerate interruption, and a separate on-demand pool for persistent and stateful workloads.">
 <!-- vg:pools:begin -->
 <g class="vg-plate"><polygon class="f-l" points="25.3,75.0 115.4,127.0 115.4,133.0 25.3,81.0"/><polygon class="f-r" points="202.0,77.0 115.4,127.0 115.4,133.0 202.0,83.0"/><polygon class="f-t" points="111.9,25.0 202.0,77.0 115.4,127.0 25.3,75.0"/></g>
 <g class="c-hue"><polygon class="f-l" points="98.1,29.0 111.9,37.0 111.9,51.0 98.1,43.0"/><polygon class="f-r" points="125.8,29.0 111.9,37.0 111.9,51.0 125.8,43.0"/><polygon class="f-t" points="111.9,21.0 125.8,29.0 111.9,37.0 98.1,29.0"/></g>
@@ -396,7 +407,7 @@
             <li>Migration to Graviton instances</li>
             <li>Savings Plans adoption</li>
             <li>Storage tiering</li>
-            <li>Ongoing cost governance against industry best practice</li>
+            <li>Ongoing cost governance, with commitments sized against the optimised floor</li>
           </ul>
         </article>
       </div>
@@ -404,7 +415,7 @@
       <div class="slot slot--case" data-layer="obs">
         <article class="case glass panel rise" id="telemetry">
           <figure class="vg" data-layer="obs">
-            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="eBPF beneath unchanged application pods collects logs, metrics and traces, joined by one thread with no code changes.">
+            <svg class="vg__svg" viewBox="-6 -8 372 212" role="img" aria-label="eBPF beneath unchanged application pods collects logs, metrics and traces, joined by one thread with no code changes.">
 <!-- vg:telemetry:begin -->
 <g class="vg-plate vg-plate--hue"><polygon class="f-l" points="50.5,119.0 130.1,165.0 130.1,170.0 50.5,124.0"/><polygon class="f-r" points="185.5,133.0 130.1,165.0 130.1,170.0 185.5,138.0"/><polygon class="f-t" points="105.9,87.0 185.5,133.0 130.1,165.0 50.5,119.0"/></g>
 <g class="vg-plate"><polygon class="f-l" points="50.5,89.0 130.1,135.0 130.1,141.0 50.5,95.0"/><polygon class="f-r" points="185.5,103.0 130.1,135.0 130.1,141.0 185.5,109.0"/><polygon class="f-t" points="105.9,57.0 185.5,103.0 130.1,135.0 50.5,89.0"/></g>
@@ -446,14 +457,14 @@
           </figure>
           <p class="tag">Observability</p>
           <h3 class="case__title">Correlated telemetry with no application instrumentation</h3>
-          <p class="case__outcome">Full visibility: deep, low-overhead, code-free monitoring.</p>
+          <p class="case__outcome">~2 TB of logs, metrics and traces a day, with all three signals correlated.</p>
           <p class="case__lede">The signals were being collected; the thread between them was not. The fix had to land without adding manual instrumentation to application code.</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about correlated telemetry</span></summary>
             <div class="more__body">
               <dl class="steps">
                 <div><dt>Before</dt><dd>A Grafana-based stack. The telemetry it produced was not rich enough to work from.</dd></div>
-                <div><dt>Problem</dt><dd>Context was lost between logs, metrics, and traces. The three signals did not correlate.</dd></div>
+                <div><dt>Problem</dt><dd>Context was lost between logs, metrics and traces. The three signals did not correlate.</dd></div>
                 <div><dt>Approach</dt><dd>Evaluated eBPF-based tooling, then implemented Groundcover in a BYOC (bring-your-own-cloud) deployment across the organisation.</dd></div>
                 <div><dt>Result</dt><dd>Full visibility with no manual instrumentation: deep, low-overhead, code-free monitoring.</dd></div>
               </dl>
@@ -468,7 +479,7 @@
       <div class="slot slot--ship" data-layer="del">
         <article class="ship glass panel rise" id="release-pipeline">
           <figure class="vg" data-layer="del">
-            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="A release frozen from main at exact commits, promoted to sixteen production services, with a patch feeding the release and a rollback returning to it.">
+            <svg class="vg__svg" viewBox="-6 -8 372 212" role="img" aria-label="A release frozen from main at exact commits, promoted to sixteen production services, with a patch feeding the release and a rollback returning to it.">
 <!-- vg:release:begin -->
 <g class="vg-plate"><polygon class="f-l" points="46.8,156.0 91.8,182.0 91.8,188.0 46.8,162.0"/><polygon class="f-r" points="136.8,156.0 91.8,182.0 91.8,188.0 136.8,162.0"/><polygon class="f-t" points="91.8,130.0 136.8,156.0 91.8,182.0 46.8,156.0"/></g>
 <g class="c-mute"><polygon class="f-l" points="74.5,154.0 81.4,158.0 81.4,166.0 74.5,162.0"/><polygon class="f-r" points="88.3,154.0 81.4,158.0 81.4,166.0 88.3,162.0"/><polygon class="f-t" points="81.4,150.0 88.3,154.0 81.4,158.0 74.5,154.0"/></g>
@@ -515,13 +526,13 @@
           <p class="tag">GitOps delivery</p>
           <h3 class="ship__title">A release pipeline that ships exactly what was tested</h3>
           <p class="ship__outcome">Merged into all sixteen production service repositories</p>
-          <p class="ship__story">I built one reusable GitHub Actions release workflow and validated it end to end.</p>
-          <p class="ship__tools"><span>Tools</span> GitHub Actions (reusable workflows), Amazon ECR, ArgoCD, Helm, Git</p>
+          <p class="ship__story">I built one reusable GitHub Actions release workflow. A release is frozen at exact commits, and rollback is a GitOps revert that ArgoCD follows.</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about the release pipeline</span></summary>
             <div class="more__body">
               <p>A release is frozen at exact commit SHAs, shared libraries included, and later promoted from that tag, never from the tip of main. Re-running a promotion reuses builds already made from the same commit. Patches take an explicit list of commits or a hotfix branch. Rollback is a GitOps revert that ArgoCD follows. Guards refuse a redeploy that would move production backwards, and check library tags before any tag is created.</p>
-              <p><strong>Outcome:</strong> merged into all sixteen production service repositories. The full path (develop, freeze, promote, patch, rollback) was validated end to end, and the team has a step-by-step release guide and a cutover checklist.</p>
+              <p><strong>Outcome:</strong> the full path (develop, freeze, promote, patch, rollback) was validated end to end, and the team has a step-by-step release guide and a cutover checklist.</p>
+              <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> GitHub Actions (reusable workflows), Amazon ECR, ArgoCD, Helm, Git</p>
             </div>
           </details>
         </article>
@@ -529,7 +540,7 @@
       <div class="slot slot--ship" data-layer="cost">
         <article class="ship glass panel rise" id="database-sizing">
           <figure class="vg" data-layer="cost">
-            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Four Aurora clusters beside fifteen days of measured I/O, drawn under the I/O-Optimized break-even line.">
+            <svg class="vg__svg" viewBox="-6 -8 372 212" role="img" aria-label="Four Aurora clusters beside fifteen days of measured I/O, drawn under the I/O-Optimized break-even line.">
 <!-- vg:sizing:begin -->
 <g class="vg-plate"><polygon class="f-l" points="63.5,162.0 84.3,174.0 84.3,180.0 63.5,168.0"/><polygon class="f-r" points="243.6,82.0 84.3,174.0 84.3,180.0 243.6,88.0"/><polygon class="f-t" points="222.8,70.0 243.6,82.0 84.3,174.0 63.5,162.0"/></g>
 <g class="c-hue"><polygon class="f-l" points="80.8,140.0 87.8,144.0 87.8,164.0 80.8,160.0"/><polygon class="f-r" points="93.8,140.5 87.8,144.0 87.8,164.0 93.8,160.5"/><polygon class="f-t" points="86.9,136.5 93.8,140.5 87.8,144.0 80.8,140.0"/></g>
@@ -562,14 +573,14 @@
           </figure>
           <p class="tag">Cost</p>
           <h3 class="ship__title">Databases sized by measurement</h3>
-          <p class="ship__outcome">Standard storage live on every Aurora cluster</p>
-          <p class="ship__story">I measured fifteen days of real I/O on the Aurora PostgreSQL fleet against the I/O-Optimized break-even point, then moved all four clusters to Standard storage.</p>
-          <p class="ship__tools"><span>Tools</span> Aurora PostgreSQL, Aurora Serverless v2, Terraform, GitHub Actions, CloudWatch</p>
+          <p class="ship__outcome">All four Aurora clusters moved to Standard storage after fifteen days of measured I/O</p>
+          <p class="ship__story">I measured real I/O on the Aurora PostgreSQL fleet against the I/O-Optimized break-even point before moving anything. The development databases moved to Aurora Serverless v2.</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about database sizing</span></summary>
             <div class="more__body">
-              <p>Terraform and live state were left in agreement. The development databases moved to Aurora Serverless v2. I also hardened the workflow that scales the development data plane: a long run now keeps valid credentials, and treats a failed API call as an error rather than as a finished step.</p>
+              <p>Terraform and live state were left in agreement. I also hardened the workflow that scales the development data plane: a long run now keeps valid credentials, and treats a failed API call as an error rather than as a finished step.</p>
               <p><strong>Outcome:</strong> Standard storage live on every cluster, development running on Serverless v2, and the repaired scale-down ran clean end to end.</p>
+              <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> Aurora PostgreSQL, Aurora Serverless v2, Terraform, GitHub Actions, CloudWatch</p>
             </div>
           </details>
         </article>
@@ -577,7 +588,7 @@
       <div class="slot slot--ship" data-layer="sec">
         <article class="ship glass panel rise" id="edge-protection">
           <figure class="vg" data-layer="sec">
-            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Traffic passing through CloudFront and AWS WAF, whose managed rules are reviewed rule by rule, before it reaches the platform.">
+            <svg class="vg__svg" viewBox="-6 -8 372 212" role="img" aria-label="Traffic passing through CloudFront and AWS WAF, whose managed rules are reviewed rule by rule, before it reaches the platform.">
 <!-- vg:edge:begin -->
 <g class="vg-plate"><polygon class="f-l" points="36.5,34.0 76.3,57.0 76.3,63.0 36.5,40.0"/><polygon class="f-r" points="116.2,34.0 76.3,57.0 76.3,63.0 116.2,40.0"/><polygon class="f-t" points="76.3,11.0 116.2,34.0 76.3,57.0 36.5,34.0"/></g>
 <g class="c-mute"><polygon class="f-l" points="69.4,16.0 76.3,20.0 76.3,27.0 69.4,23.0"/><polygon class="f-r" points="83.3,16.0 76.3,20.0 76.3,27.0 83.3,23.0"/><polygon class="f-t" points="76.3,12.0 83.3,16.0 76.3,20.0 69.4,16.0"/></g>
@@ -614,14 +625,14 @@
           </figure>
           <p class="tag">Security</p>
           <h3 class="ship__title">Edge protection tuned on real traffic</h3>
-          <p class="ship__outcome">Every vetted managed rule reviewed against a week of real production traffic</p>
-          <p class="ship__story">I went through a week of production WAF traffic rule by rule, vetting each managed rule against real requests.</p>
-          <p class="ship__tools"><span>Tools</span> AWS WAF (managed rule groups, Bot Control), CloudFront, CloudWatch dashboards, Terraform</p>
+          <p class="ship__outcome">Managed WAF rules vetted on a week of real production traffic</p>
+          <p class="ship__story">I went through a week of production WAF traffic rule by rule. The rules that would block real customers sit on a standing do-not-enable list, each with its measured reason.</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about edge protection</span></summary>
             <div class="more__body">
-              <p>Traffic reaches the platform through CloudFront and AWS WAF. I also wrote a standing do-not-enable list for the rules that would block real customers, each with its measured reason.</p>
-              <p><strong>Outcome:</strong> every vetted managed rule reviewed against a week of real production traffic, with per-rule WAF dashboards live in development and production.</p>
+              <p>Traffic reaches the platform through CloudFront and AWS WAF. I vetted each managed rule against real requests, and wrote the do-not-enable list from what the traffic showed.</p>
+              <p><strong>Outcome:</strong> every vetted managed rule reviewed against a week of real production traffic, and per-rule WAF dashboards live in development and production.</p>
+              <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> AWS WAF (managed rule groups, Bot Control), CloudFront, CloudWatch dashboards, Terraform</p>
             </div>
           </details>
         </article>
@@ -629,7 +640,7 @@
       <div class="slot slot--ship" data-layer="obs">
         <article class="ship glass panel rise" id="dashboards">
           <figure class="vg" data-layer="obs">
-            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Three rebuilt dashboards, Golden Signals, Kubernetes and Dependencies, each with an overview row above engineering drill-downs.">
+            <svg class="vg__svg" viewBox="-6 -8 372 212" role="img" aria-label="Three rebuilt dashboards, Golden Signals, Kubernetes and Dependencies, each with an overview row above engineering drill-downs.">
 <!-- vg:dashboards:begin -->
 <g class="vg-plate vg-plate--hue"><polygon class="f-l" points="27.1,127.0 127.6,185.0 127.6,189.0 27.1,131.0"/><polygon class="f-r" points="196.9,145.0 127.6,185.0 127.6,189.0 196.9,149.0"/><polygon class="f-t" points="96.4,87.0 196.9,145.0 127.6,185.0 27.1,127.0"/></g>
 <g transform="matrix(0.866 0.5 -0.866 0.5 112.0 136.0)">
@@ -693,13 +704,13 @@
           </figure>
           <p class="tag">Observability</p>
           <h3 class="ship__title">Dashboards that answer the question</h3>
-          <p class="ship__outcome">All three dashboards rebuilt and live</p>
-          <p class="ship__story">I reviewed the shared Golden Signals, Kubernetes, and Dependencies dashboards in Groundcover for duplicate panels, dead data, and gaps, then rebuilt them to an approved change list.</p>
-          <p class="ship__tools"><span>Tools</span> Groundcover, PromQL, Groundcover API</p>
+          <p class="ship__outcome">Three shared dashboards rebuilt, overview above and detail below</p>
+          <p class="ship__story">I reviewed the shared Golden Signals, Kubernetes and Dependencies dashboards in Groundcover for duplicate panels, dead data and gaps, then rebuilt them to an approved change list.</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about the dashboards</span></summary>
             <div class="more__body">
               <p>A stakeholder overview row sits on top, engineering drill-downs below. Every query was validated against the API before and after the write. Each dashboard changed in a single revision that can be rolled back.</p>
+              <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> Groundcover, PromQL, Groundcover API</p>
             </div>
           </details>
         </article>
@@ -707,7 +718,7 @@
       <div class="slot slot--ship" data-layer="del">
         <article class="ship glass panel rise" id="sync-waves">
           <figure class="vg" data-layer="del">
-            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="ArgoCD applying identity and secret resources in ordered sync waves and the migration job as a Sync hook, beneath a workload that keeps running.">
+            <svg class="vg__svg" viewBox="-6 -8 372 212" role="img" aria-label="ArgoCD applying identity and secret resources in ordered sync waves and the migration job as a Sync hook, beneath a workload that keeps running.">
 <!-- vg:waves:begin -->
 <g class="vg-plate"><polygon class="f-l" points="63.4,174.0 91.1,190.0 91.1,196.0 63.4,180.0"/><polygon class="f-r" points="115.4,176.0 91.1,190.0 91.1,196.0 115.4,182.0"/><polygon class="f-t" points="87.6,160.0 115.4,176.0 91.1,190.0 63.4,174.0"/></g>
 <g class="c-hue"><polygon class="f-l" points="79.0,166.0 89.4,172.0 89.4,181.0 79.0,175.0"/><polygon class="f-r" points="99.8,166.0 89.4,172.0 89.4,181.0 99.8,175.0"/><polygon class="f-t" points="89.4,160.0 99.8,166.0 89.4,172.0 79.0,166.0"/></g>
@@ -742,12 +753,11 @@
           <h3 class="ship__title">GitOps delivery that stays out of the workload’s way</h3>
           <p class="ship__outcome">A sync never recreates what a workload depends on</p>
           <p class="ship__story">Identity and secret resources now come from ordered ArgoCD sync waves instead of PreSync hooks, and the database migration job runs as a Sync hook.</p>
-          <p class="ship__tools"><span>Tools</span> ArgoCD, Helm, Kubernetes</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about ArgoCD sync waves</span></summary>
             <div class="more__body">
               <p>A sync therefore never recreates anything a running workload depends on. The change sits in the shared Helm chart templates, so every service picks it up.</p>
-              <p><strong>Outcome:</strong> merged with all checks green.</p>
+              <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> ArgoCD, Helm, Kubernetes</p>
             </div>
           </details>
         </article>
@@ -755,7 +765,7 @@
       <div class="slot slot--ship" data-layer="base">
         <article class="ship glass panel rise" id="capacity">
           <figure class="vg" data-layer="base">
-            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="A node drain evicting one or two pods of a service at a time to another node, within the service's disruption budget.">
+            <svg class="vg__svg" viewBox="-6 -8 372 212" role="img" aria-label="A node drain evicting one or two pods of a service at a time to another node, within the service's disruption budget.">
 <!-- vg:capacity:begin -->
 <g class="vg-plate vg-plate--mute"><polygon class="f-l" points="46.1,135.0 115.4,175.0 115.4,183.0 46.1,143.0"/><polygon class="f-r" points="184.7,135.0 115.4,175.0 115.4,183.0 184.7,143.0"/><polygon class="f-t" points="115.4,95.0 184.7,135.0 115.4,175.0 46.1,135.0"/></g>
 <g class="c-mute"><polygon class="f-l" points="99.8,99.0 115.4,108.0 115.4,126.0 99.8,117.0"/><polygon class="f-r" points="131.0,99.0 115.4,108.0 115.4,126.0 131.0,117.0"/><polygon class="f-t" points="115.4,90.0 131.0,99.0 115.4,108.0 99.8,99.0"/></g>
@@ -781,9 +791,8 @@
           </figure>
           <p class="tag">Cloud &amp; Kubernetes</p>
           <h3 class="ship__title">Capacity and disruption set from measurement</h3>
-          <p class="ship__outcome">All three changes merged</p>
+          <p class="ship__outcome">A drain evicts one or two pods of a service at a time</p>
           <p class="ship__story">The groundwork was a thirty-day utilisation study of every service and platform namespace in both Kubernetes clusters, plus a month of autoscaler history.</p>
-          <p class="ship__tools"><span>Tools</span> Kubernetes Horizontal Pod Autoscaler, PodDisruptionBudgets, Actions Runner Controller, Helm, ArgoCD, Groundcover, Prometheus</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about capacity and disruption</span></summary>
             <div class="more__body">
@@ -794,6 +803,7 @@
                 <li>Production PodDisruptionBudgets moved from minAvailable to per-service maxUnavailable integers. A drain evicts one or two pods of a service at a time, and integers are used because percentages round down to zero on small replica counts.</li>
               </ul>
               <p><strong>Outcome:</strong> all three changes merged. The service autoscales in both environments, the runner fleet runs at its new sizes, and each production service’s disruption budget is sized to its replica count.</p>
+              <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> Kubernetes Horizontal Pod Autoscaler, PodDisruptionBudgets, Actions Runner Controller, Helm, ArgoCD, Groundcover, Prometheus</p>
             </div>
           </details>
         </article>
@@ -801,7 +811,7 @@
       <div class="slot slot--ship slot--wide">
         <article class="ship ship--wide glass panel rise" id="architecture">
           <figure class="vg" data-layer="base">
-            <svg class="vg__svg" viewBox="0 0 360 200" role="img" aria-label="Architecture diagrams, the production request path among them, beside delivery pages with a cutover checklist.">
+            <svg class="vg__svg" viewBox="-6 -8 372 212" role="img" aria-label="Architecture diagrams, service-to-service communication among them, beside delivery pages with a cutover checklist.">
 <!-- vg:docs:begin -->
 <g class="vg-plate"><polygon class="f-l" points="176.0,50.0 262.6,100.0 262.6,103.0 176.0,53.0"/><polygon class="f-r" points="340.5,55.0 262.6,100.0 262.6,103.0 340.5,58.0"/><polygon class="f-t" points="253.9,5.0 340.5,55.0 262.6,100.0 176.0,50.0"/></g>
 <g transform="matrix(0.866 0.5 -0.866 0.5 176.0 90.0)">
@@ -828,7 +838,7 @@
 <polyline class="vg-flow" points="179.5,131.0 189.0,136.5"/>
 <polygon class="vg-head" points="189.0,136.5 178.9,135.9 183.4,128.1"/>
 <text class="vg-label vg-label--mute" x="16" y="30" text-anchor="start">delivery pages</text>
-<text class="vg-label " x="348" y="194" text-anchor="end">request path</text>
+<text class="vg-label " x="348" y="194" text-anchor="end">service to service</text>
 <text class="vg-label vg-label--hue" x="16" y="194" text-anchor="start">architecture diagrams</text>
 <!-- vg:docs:end -->
             </svg>
@@ -837,7 +847,6 @@
           <h3 class="ship__title">Architecture the team can learn from</h3>
           <p class="ship__outcome">Architecture diagrams and delivery pages published</p>
           <p class="ship__story">I documented the platform as it actually runs, for the team to work from.</p>
-          <p class="ship__tools"><span>Tools</span> Lucidchart, Confluence, Mermaid</p>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about the architecture documentation</span></summary>
             <div class="more__body">
@@ -845,12 +854,12 @@
               <ul class="bullets">
                 <li>the AWS infrastructure</li>
                 <li>service-to-service communication</li>
-                <li>the production request path</li>
                 <li>the release process</li>
                 <li>sequence diagrams of the main production flows</li>
               </ul>
               <p>Each piece opens with a plain sentence and glosses every term, so an engineer can learn a system from it.</p>
               <p><strong>Outcome:</strong> architecture diagrams and delivery pages published for the team, including a release guide with screenshots and a cutover checklist.</p>
+              <p class="ship__tools"><span>Tools<span class="visually-hidden">:</span></span> Lucidchart, Confluence, Mermaid</p>
             </div>
           </details>
         </article>
@@ -861,13 +870,13 @@
   <!-- How I work. The first five items are a real sequence: the path a change
        takes to production. The rest are standing responsibilities. -->
   <section class="section" id="practice" aria-labelledby="practice-title">
-    <div class="section__head rise">
+    <div class="section__head">
       <h2 class="section__title" id="practice-title">How I work</h2>
       <p class="section__deck">The path a change takes to production, and the standing work around it.</p>
     </div>
 
-    <h3 class="sub rise">The path of a change</h3>
-    <ol class="flow rise">
+    <h3 class="sub">The path of a change</h3>
+    <ol class="flow">
       <li class="flow__step">
         <h4>Evidence before change</h4>
         <p>I measure first, usually fifteen to thirty days of real utilisation, traffic, or I/O, before resizing anything that carries real traffic. A snapshot is not a baseline.</p>
@@ -890,11 +899,11 @@
       </li>
     </ol>
 
-    <h3 class="sub rise">Standing work</h3>
-    <dl class="standing rise">
+    <h3 class="sub">Standing work</h3>
+    <dl class="standing">
       <div>
         <dt>Incident response</dt>
-        <dd>Incident management and on-call ownership.</dd>
+        <dd>I own incident management and on-call for the platform.</dd>
       </div>
       <div>
         <dt>Availability and DR</dt>
@@ -902,7 +911,7 @@
       </div>
       <div>
         <dt>Cost and performance</dt>
-        <dd>Continuous optimisation of cloud cost and performance, governed to industry best practice. Savings Plans and reservations are sized against the optimised floor, never against usage from before the optimisation.</dd>
+        <dd>Cloud cost and performance are optimised continuously. Savings Plans and reservations are sized against the optimised floor, never against usage from before the optimisation.</dd>
       </div>
       <div>
         <dt>Documentation as a delivery record</dt>
@@ -914,25 +923,25 @@
       </div>
       <div>
         <dt>Leadership</dt>
-        <dd>Engineering leadership at principal level, leading a team of around twenty.</dd>
+        <dd>I lead a team of around twenty across SRE, DevOps and cloud architecture, at principal level.</dd>
       </div>
     </dl>
   </section>
 
   <!-- Experience. The bar is to scale in months, Dec 2015 to Dec 2026. -->
   <section class="section" id="experience" aria-labelledby="experience-title">
-    <div class="section__head rise">
+    <div class="section__head">
       <h2 class="section__title" id="experience-title">Experience</h2>
-      <p class="section__deck">11 years, most recent first.</p>
+      <p class="section__deck">11 years, from DevOps engineer to principal, most recent first.</p>
     </div>
 
     <!-- Segment widths are months as of Dec 2026. The current role's 19 and the
          "11 years" on this page go stale; README, "Editing the content", says
          what to change with them. -->
-    <div class="span rise" aria-hidden="true">
+    <div class="span" aria-hidden="true">
       <div class="span__bar">
         <span style="--m:49">CGI</span>
-        <span style="--m:21">BNP Paribas</span>
+        <span style="--m:21">BNP<span class="span__long"> Paribas</span></span>
         <span style="--m:31">Wipro</span>
         <span style="--m:11">TEK</span>
         <span class="span__now" style="--m:19">Rfe</span>
@@ -940,33 +949,40 @@
       <div class="span__years"><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2024</span><span>2026</span></div>
     </div>
 
-    <ol class="roles rise">
+    <ol class="roles">
       <li class="role role--now" id="role-rfe">
+        <h3 class="role__title">Principal Platform &amp; Reliability Engineer</h3>
         <div class="role__meta">
           <p class="role__dates">May 2025 – Present</p>
           <p class="role__org">Rfe Technology<span>Remote</span></p>
         </div>
         <div class="role__body">
-          <h3 class="role__title">Principal Platform &amp; Reliability Engineer</h3>
           <ul class="role__points">
-            <li>End-to-end responsibility for the firm’s infrastructure across SRE practice, DevOps pipelines, and AWS cloud architecture, as principal engineer.</li>
-            <li>Architected and operates the AWS EKS clusters running all company applications, sustaining 99.99% availability across production environments.</li>
-            <li>Designed and implemented a multi-AZ HA and disaster-recovery setup with automated failover and tested restore runbooks, eliminating single points of failure.</li>
-            <li>Reduced AWS cloud spend by roughly 80% through rightsizing, Spot and Savings Plans adoption, storage tiering, and industry best-practice cost governance.</li>
-            <li>Built an in-house, full-stack observability solution and layered a BYOC, eBPF-based Groundcover deployment over it for deep, low-overhead, code-free monitoring.</li>
-            <li>Drives DevOps pipeline strategy, infrastructure-as-code automation, and continuous cloud cost and performance optimisation end to end.</li>
+            <li>Own the firm’s infrastructure end to end as principal engineer: SRE practice, DevOps pipelines, infrastructure as code and AWS cloud architecture.</li>
+            <li>Lead a team of around twenty engineers across SRE, DevOps and cloud architecture, with 12+ internal clients onboarded to shared platform tooling.</li>
           </ul>
+          <details class="more">
+            <summary>Read more<span class="visually-hidden"> about the Rfe Technology role</span></summary>
+            <ul class="role__points more__body">
+              <li data-layer="base">Architected and operate the AWS EKS clusters that run all company applications, at 99.99% availability across production environments.</li>
+              <li data-layer="base">Designed and implemented a multi-AZ HA and disaster-recovery setup with automated failover and tested restore runbooks, eliminating single points of failure.</li>
+              <li data-layer="sec">WAF implementation, rate-limit rules and mTLS setup: CloudFront and AWS WAF at the edge, OIDC federation for AWS access, Falco at runtime.</li>
+              <li data-layer="cost">Reduced AWS cloud spend by roughly 80% through rightsizing, Spot, Graviton, Savings Plans, storage tiering and ongoing cost governance.</li>
+              <li data-layer="obs">Built an in-house, full-stack observability solution and layered a BYOC, eBPF-based Groundcover deployment over it: full visibility with no application instrumentation.</li>
+              <li data-layer="del">Built one reusable GitHub Actions release workflow, merged into all sixteen production service repositories.</li>
+            </ul>
+          </details>
           <p class="role__more">What shipped in this role is written up under <a href="#work">Selected work</a>.</p>
         </div>
       </li>
 
       <li class="role">
+        <h3 class="role__title">Cloud DevOps Specialist</h3>
         <div class="role__meta">
           <p class="role__dates">May 2024 – Apr 2025</p>
           <p class="role__org">TekSystems<span>Nike engagement, Bengaluru</span></p>
         </div>
         <div class="role__body">
-          <h3 class="role__title">Cloud DevOps Specialist</h3>
           <ul class="role__points">
             <li>Led the migration from Splunk to the LGTM stack (Loki, Grafana, Tempo, Mimir) on AWS EKS, cutting observability licensing cost and improving query performance.</li>
           </ul>
@@ -982,14 +998,14 @@
       </li>
 
       <li class="role">
+        <h3 class="role__title">Sr. Site Reliability Engineer</h3>
         <div class="role__meta">
           <p class="role__dates">Oct 2021 – May 2024</p>
           <p class="role__org">Wipro Ltd.<span>Cisco, TQHD Pathfinder Scale, Bengaluru</span></p>
         </div>
         <div class="role__body">
-          <h3 class="role__title">Sr. Site Reliability Engineer</h3>
           <ul class="role__points">
-            <li>Managed and administered Kubernetes clusters for 14+ clients in a secured, militarised air-gapped zone with no direct external access, owning full-stack monitoring and cluster operations.</li>
+            <li>Managed Kubernetes clusters and full-stack monitoring for 14+ clients in a secured, militarised air-gapped zone with no direct external access.</li>
           </ul>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about the Wipro role</span></summary>
@@ -1005,42 +1021,42 @@
       </li>
 
       <li class="role">
+        <h3 class="role__title">Site Reliability Engineer</h3>
         <div class="role__meta">
           <p class="role__dates">Jan 2020 – Oct 2021</p>
           <p class="role__org">BNP Paribas India Solutions<span>Mumbai</span></p>
         </div>
         <div class="role__body">
-          <h3 class="role__title">Site Reliability Engineer</h3>
           <ul class="role__points">
-            <li>Supported the Client Onboarding &amp; Referential domain: account creation, referential data management, and KYC formalities across the application suite.</li>
+            <li>Designed and implemented CI/CD pipelines spanning source control, build automation, deployment and monitoring.</li>
           </ul>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about the BNP Paribas role</span></summary>
             <ul class="role__points more__body">
-              <li>Designed and implemented CI/CD pipelines spanning source control, build automation, deployment, and monitoring.</li>
+              <li>Supported the Client Onboarding &amp; Referential domain: account creation, referential data management and KYC formalities across the application suite.</li>
               <li>Migrated the application tooling and infrastructure stack from IV1 to IV2, improving system reliability.</li>
-              <li>Provided critical support across non-production and staging environments, troubleshooting release-phase issues to keep downtime minimal.</li>
+              <li>Supported non-production and staging environments, troubleshooting release-phase issues to keep downtime minimal.</li>
             </ul>
           </details>
         </div>
       </li>
 
       <li class="role">
+        <h3 class="role__title">DevOps Engineer</h3>
         <div class="role__meta">
           <p class="role__dates">Dec 2015 – Jan 2020</p>
           <p class="role__org">CGI Information Systems<span>CGI Accelerate, Advantage ERP, Mumbai</span></p>
         </div>
         <div class="role__body">
-          <h3 class="role__title">DevOps Engineer</h3>
           <ul class="role__points">
-            <li>Replicated and set up client environments for seamless ERP data upgrades, successfully upgrading Los Angeles County, Monterey County, and multiple state and local agencies.</li>
+            <li>Upgraded ERP data for Los Angeles County, Monterey County and multiple state and local agencies, on client environments I replicated and set up.</li>
           </ul>
           <details class="more">
             <summary>Read more<span class="visually-hidden"> about the CGI role</span></summary>
             <ul class="role__points more__body">
-              <li>Managed source code, build processes, and deployments, delivering optimised release packages on Windows and Unix platforms.</li>
-              <li>Managed and upgraded Kubernetes clusters, ensuring high availability, scalability, and optimal performance.</li>
-              <li>Provided support for time-sensitive production incidents, ensuring minimal downtime and rapid resolution.</li>
+              <li>Managed source code, build processes and deployments, delivering optimised release packages on Windows and Unix platforms.</li>
+              <li>Managed and upgraded Kubernetes clusters for high availability, scalability and performance.</li>
+              <li>Supported time-sensitive production incidents, keeping downtime minimal.</li>
             </ul>
           </details>
         </div>
@@ -1051,12 +1067,12 @@
   <!-- Toolset. Grouped by the layer each tool serves, in the drawing's colours.
        Marks are aria-hidden and always sit beside a text label. -->
   <section class="section" id="toolset" aria-labelledby="toolset-title">
-    <div class="section__head rise">
+    <div class="section__head">
       <h2 class="section__title" id="toolset-title">Toolset</h2>
       <p class="section__deck">Grouped by capability, and coloured by the layer of the stack each group serves.</p>
     </div>
 
-    <div class="tools rise">
+    <div class="tools">
       <div class="group" data-layer="base">
         <h3 class="group__name">Cloud &amp; Kubernetes</h3>
         <ul class="group__items">
@@ -1141,7 +1157,7 @@
           <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-opentelemetry"></use></svg>OpenTelemetry Collector</li>
           <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-opensearch"></use></svg>OpenSearch</li>
           <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-clickhouse"></use></svg>ClickHouse</li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-fluentbit"></use></svg>FluentBit</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-fluentbit"></use></svg>Fluent Bit</li>
           <li>Amazon CloudWatch</li>
           <li>Splunk <span class="group__note">migrated from</span></li>
         </ul>
@@ -1149,11 +1165,12 @@
       <div class="group" data-layer="sec">
         <h3 class="group__name">Edge &amp; networking</h3>
         <ul class="group__items">
+          <li>AWS WAF <span class="group__note">managed rules, Bot Control, rate limits</span></li>
           <li>CloudFront (CDN)</li>
-          <li>AWS WAF <span class="group__note">managed rule groups, Bot Control</span></li>
-          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-traefikproxy"></use></svg>Traefik</li>
-          <li>AWS Load Balancer Controller</li>
+          <li>mTLS</li>
           <li>Route 53</li>
+          <li>AWS Load Balancer Controller</li>
+          <li><svg class="mark" aria-hidden="true" focusable="false"><use href="#m-traefikproxy"></use></svg>Traefik</li>
         </ul>
       </div>
       <div class="group" data-layer="sec">
@@ -1193,16 +1210,16 @@
   </section>
 
   <section class="section" id="credentials" aria-labelledby="credentials-title">
-    <div class="section__head rise">
+    <div class="section__head">
       <h2 class="section__title" id="credentials-title">Credentials</h2>
     </div>
-    <ul class="creds rise">
-      <li class="cred">
+    <ul class="creds">
+      <li class="cred" data-layer="base">
         <p class="cred__mark">CKA</p>
         <h3 class="cred__name">Certified Kubernetes Administrator</h3>
         <p class="cred__by">CNCF / Linux Foundation</p>
       </li>
-      <li class="cred">
+      <li class="cred" data-layer="sec">
         <p class="cred__mark">CKS</p>
         <h3 class="cred__name">Certified Kubernetes Security Specialist</h3>
         <p class="cred__by">CNCF / Linux Foundation</p>
@@ -1221,15 +1238,15 @@
   </section>
 
   <section class="section contact" id="contact" aria-labelledby="contact-title">
-    <div class="section__head rise">
+    <div class="section__head">
       <h2 class="section__title" id="contact-title">Tell me what must not fail.</h2>
       <p class="section__deck">Open to senior and principal platform and SRE roles, and to consulting or contract work. Bengaluru, India; reachable by email or phone.</p>
     </div>
-    <p class="actions rise"><a class="btn btn--solid btn--large magnet" href="mailto:narendra096@outlook.com">narendra096@<wbr>outlook.com</a></p>
-    <ul class="contact__rows rise">
-      <li><span>Phone</span><a href="tel:+919540567864">+91 95405 67864</a></li>
-      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/narendra096/" target="_blank" rel="noopener">linkedin.com/in/narendra096<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-      <li><span>Résumé</span><a href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Narender-Kumar-Resume.pdf</a></li>
+    <ul class="actions contact__ways">
+      <li><a class="btn btn--solid btn--large magnet" href="mailto:narendra096@outlook.com" aria-label="Email narendra096@outlook.com">narendra096@<wbr>outlook.com</a></li>
+      <li><a class="btn btn--quiet btn--large glass" href="tel:+919540567864"><span class="visually-hidden">Phone </span>+91 95405 67864</a></li>
+      <li><a class="btn btn--quiet btn--large glass" href="https://www.linkedin.com/in/narendra096/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      <li><a class="btn btn--quiet btn--large glass" href="assets/Narender-Kumar-Resume.pdf" type="application/pdf" download>Résumé <span class="btn__note">PDF</span></a></li>
     </ul>
   </section>
 

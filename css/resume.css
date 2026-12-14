@@ -3,7 +3,17 @@
  * Stands apart from site.css, so a change to the page cannot move a page break.
  */
 
-@page { size: A4; margin: 13mm 16mm 12mm; }
+@page {
+  size: A4; margin: 13mm 16mm 12mm;
+  /* A sheet that parts from page 1 still says whose it is. A margin box, not
+     positioned text, so it cannot land inside a job in the PDF's text order. */
+  @top-right {
+    content: "Narender Kumar · Résumé · page " counter(page) " of " counter(pages);
+    font-family: var(--font-body); font-size: var(--text-sm); color: var(--ink-2);
+    vertical-align: bottom; padding-bottom: 3mm;
+  }
+}
+@page :first { @top-right { content: none; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -33,6 +43,10 @@ b { font-weight: 650; }
 [data-layer="sec"]  { --hue: var(--sec-d); }
 [data-layer="cost"] { --hue: var(--cost-d); }
 
+/* Hubot Sans sets a word space near 0.18em, which some PDF text extractors
+   read as no space at all ("NarenderKumar"). */
+.head__name, .head__role, h2, .role__title, .creds dt { word-spacing: 0.06em; }
+
 /* ---- Head ---------------------------------------------------------------- */
 .head__name {
   font-family: var(--font-display);
@@ -47,10 +61,13 @@ b { font-weight: 650; }
   line-height: var(--leading-snug);
 }
 .head__contact {
-  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5);
+  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2);
   margin-top: var(--space-3);
   color: var(--ink-2);
 }
+/* A real separator: in the PDF's text order the items otherwise run together,
+   and an address pattern then starts at "India". */
+.head__contact li + li::before { content: "·\a0\a0"; }
 
 .summary {
   margin-top: var(--space-5);
@@ -58,6 +75,8 @@ b { font-weight: 650; }
   line-height: 1.45;
   text-wrap: pretty;
 }
+.areas { margin-top: var(--space-2); color: var(--ink-2); text-wrap: balance; }
+.areas span { white-space: nowrap; }
 
 /* ---- Main results -------------------------------------------------------- */
 .figures {
@@ -65,16 +84,18 @@ b { font-weight: 650; }
   margin-top: var(--space-5);
 }
 .figures div {
-  display: flex; flex-direction: column-reverse; justify-content: flex-end;
   padding-top: var(--space-2);
   border-top: 2px solid var(--hue);
 }
-.figures dd {
-  font-family: var(--font-display);
+/* One family for the whole figure: with the sign in the display face and the
+   digits in the body face, text extractors that go by position read "~" and "%"
+   into the line below. */
+.figures dt {
+  font-family: var(--font-body);
   font-size: 2.2rem; font-weight: 800; font-stretch: 112%;
   line-height: 1.1;
 }
-.figures dt { font-size: var(--text-sm); line-height: 1.3; color: var(--ink-2); text-wrap: balance; }
+.figures dd { font-size: var(--text-sm); line-height: 1.3; color: var(--ink-2); text-wrap: balance; }
 
 /* ---- Sections ------------------------------------------------------------ */
 h2 {
@@ -90,18 +111,25 @@ h2 {
 .role, .tools div, .creds div {
   display: grid; grid-template-columns: 11.5rem 1fr; column-gap: var(--space-5);
 }
-.role { margin-top: var(--space-5); }
+/* The title heads the points and the dates share its baseline, so no title
+   wraps in the narrow column. The source order stays title, employer, dates,
+   points: that is the order a parser reads. */
+.role { margin-top: var(--space-5); grid-template-rows: auto 1fr; align-items: start; }
 h2 + .role { margin-top: var(--space-4); }
-.role--page { break-before: page; margin-top: 0; }
-.role__when { break-inside: avoid; }
+.role--page { break-before: page; }
+@media print { .role--page { margin-top: 0; } }
+.role__when { display: contents; }
 .role__title {
+  grid-column: 2; grid-row: 1; align-self: baseline;
   font-family: var(--font-display);
-  font-size: var(--text-base); font-weight: 700; font-stretch: 106%;
+  font-size: var(--text-md); font-weight: 700; font-stretch: 106%;
   line-height: 1.25;
+  break-after: avoid;
 }
-.role__org { margin-top: var(--space-1); font-weight: 600; line-height: 1.3; }
+.role__dates { grid-column: 1; grid-row: 1; align-self: baseline; font-size: var(--text-sm); color: var(--ink-2); }
+.role__org { grid-column: 1; grid-row: 2; margin-top: var(--space-1); font-weight: 600; line-height: 1.3; }
 .role__org span { display: block; font-weight: 400; font-size: var(--text-sm); color: var(--ink-2); }
-.role__dates { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--ink-2); }
+.role .points { grid-column: 2; grid-row: 2; margin-top: var(--space-1); }
 
 .points { display: grid; align-content: start; gap: 0.35rem; }
 .points li { padding-left: 1.3rem; text-indent: -1.3rem; break-inside: avoid; text-wrap: pretty; }
@@ -139,4 +167,7 @@ h2 + .role { margin-top: var(--space-4); }
   .head__name { font-size: 2.4rem; }
   .figures { grid-template-columns: repeat(2, 1fr); }
   .role, .tools div, .creds div { grid-template-columns: 1fr; row-gap: var(--space-1); }
+  .role__title, .role__dates, .role__org, .role .points { grid-column: 1; grid-row: auto; }
+  .creds { grid-template-columns: 1fr; }
+  .creds div { align-content: start; }
 }

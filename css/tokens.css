@@ -97,7 +97,11 @@
   --bar-veil:     rgb(18 29 69 / 0.9);   /* page text passes under the top bar */
 
   --glow-peak:    0.62;
-  --spot:         14%;        /* pointer light on a panel's surface, in its hue */
+  /* Pointer light on a panel's surface, as a share of its hue. Teal, amber and
+     the plain light of a panel with no layer are the bright ones: at the full
+     share the label of the teal number tile fell to 4.2:1 under the pointer.  */
+  --spot:         14%;        /* blue, violet and red                         */
+  --spot-bright:  8%;         /* teal, amber and no layer                     */
   --light-line:   #6b95ff;                         /* the grid lines in the pointer's light, */
   --light-lines:  0.35;                            /* and the strength of all of them together: */
                                                    /* lines that cross must not add up */

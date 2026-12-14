@@ -51,6 +51,9 @@ svg { display: block; }
 [data-layer="obs"]  { --hue: var(--l-obs); }
 [data-layer="sec"]  { --hue: var(--l-sec); }
 [data-layer="cost"] { --hue: var(--l-cost); }
+/* The pointer's light on a panel is a share of its hue, and the three darker
+   hues take the full share. */
+[data-layer="base"], [data-layer="del"], [data-layer="sec"] { --hue-spot: var(--spot); }
 
 :focus-visible {
   outline: 3px solid var(--focus);
@@ -190,7 +193,7 @@ svg { display: block; }
   mask: linear-gradient(var(--night) 0 0) content-box exclude, linear-gradient(var(--night) 0 0);
 }
 .panel__light::after {
-  background: radial-gradient(19rem circle at var(--px) var(--py), color-mix(in srgb, var(--hue, var(--on-night)) var(--spot), transparent), transparent 65%);
+  background: radial-gradient(19rem circle at var(--px) var(--py), color-mix(in srgb, var(--hue, var(--on-night)) var(--hue-spot, var(--spot-bright)), transparent), transparent 65%);
 }
 .lit[data-on] .panel__light::before, .panel[data-hot] > .panel__light::after { opacity: 1; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

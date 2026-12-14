@@ -94,6 +94,7 @@ first did.
 | A script that came late counted the landed figures a second time | A figure that has landed by itself stays | The final figures vanished and counted up again, three seconds into the page |
 | The fourth figure landed by an animation on its `dt` | The figure itself lands; the `dt` stays as it is | An element with an animation is the box its positioned children are placed in. The rule above the figure belongs to the `dt`, so it came in 16 px inside the tile and jumped to the edge when the figure had landed |
 | On a phone the rule above a figure started 4 px inside the text below it | The rule takes the tile's padding as its inset | The tile's padding is smaller there, and the rule kept the larger value |
+| The pointer's light on a panel's surface was 14 % of its hue in every hue | Teal, amber and the plain light of a panel with no layer take 8 % | Those are the bright lights. With the pointer on the words of the teal number tile, the words fell to 4.2:1. The contrast check had put the pointer in five places near each item and had missed the worst one |
 | With a layer key pinned, a mouse on a number tile lit that tile's layer | A pinned key wins | The drawing showed one layer while the pressed key and its caption named another |
 | At tablet widths the fifth standing row stood alone beside an empty half row | An odd last row takes the full row | The same accident as the seventh area card |
 | The strip's left fade came in whole with the first pixel of scroll | It grows with the distance scrolled, up to 2 rem | A strip that had moved 2 px dimmed its first link |
@@ -138,7 +139,10 @@ six are the owner's settings: blur 0, tint 8 %, tilt 6 degrees, colour light
 - **The pointer's light** shows a brighter copy of the grid in a round window.
   Over a panel it drops to 30 %, and the panel takes over with light on its edge
   and surface in its own hue. The strength belongs to the whole copy and not to
-  each line, so a crossing of two lines is no brighter than one.
+  each line, so a crossing of two lines is no brighter than one. The light on
+  the surface is a share of the hue: 14 % in blue, violet and red, and 8 % in
+  teal, amber and the plain light of a panel with no layer. Those three are the
+  bright ones, and at 14 % they put more light behind the text than the others.
 - **Two text colours on glass, no more.** A hue is never text on glass or on the
   open page, except the two or three labels inside a drawing, which sit on their
   own night outline. Tags, area names and dates are text colours with the iso
@@ -438,38 +442,50 @@ computed from the tokens:
 | on-night-2 / glass-solid | 8.06 | | |
 
 Glass has no single background, so it is measured instead: the page is drawn
-without its glyphs at 1440, 768 and 375 px, the pointer is put in five places on
-and beside each item, and the worst whole pixel inside each line of text counts.
+without its glyphs at 1440, 1120, 768 and 375 px, the pointer is put in five
+places on and beside each item, and the worst whole pixel inside each line of
+text counts.
 A line under the top bar, and a link scrolled out of a narrow bar's row, are not
 on screen and do not count. The top bar is read a second time at every 40 px of
 scroll with only its own glyphs taken out, so that the text passing beneath it
 counts as its background. A reading moves by a few hundredths from run to run
 with the place of the drifting light; the table gives the lowest seen.
 
+On a panel the pointer's own light is the brightest thing that can come behind
+the text, and five places can miss the worst one. So every panel is read a
+second time at 1024, 1120, 1280, 1440 and 1920 px: the pointer rests on each
+line of its text, every 36 px along the line (every 72 px with every Read more
+open), and the pixels of that line under the pointer count. The table gives
+that reading in its "Pointer on each line" rows.
+
 | Measured on the page | Lowest | Text |
 | --- | --- | --- |
-| Number tiles: figure | 6.56 | main |
-| Number tiles: words | 4.67 | secondary |
-| Area cards: name, promise, link | 6.68 | main |
-| Area cards: result chip | 5.34 | main |
-| Area cards: other chips | 6.55 | main |
-| Work panels, closed | 4.73 | secondary |
-| Work panels, details open | 5.02 | secondary |
-| Quiet buttons | 8.13 | main |
-| Layer keys | 7.85 | main |
+| Number tiles: figure | 6.92 | main |
+| Number tiles: words | 4.75 | secondary |
+| Area cards: name, promise, link | 7.31 | main |
+| Area cards: result chip | 5.53 | main |
+| Area cards: other chips | 7.05 | main |
+| Work panels, closed | 5.57 | secondary |
+| Work panels, details open | 5.75 | secondary |
+| Pointer on each line: number tiles | 4.70 | secondary |
+| Pointer on each line: area cards | 5.40 | main |
+| Pointer on each line: work panels, closed | 5.52 | secondary |
+| Pointer on each line: work panels, details open | 5.58 | secondary |
+| Quiet buttons | 7.88 | main |
+| Layer keys | 7.34 | main |
 | Layer key, pinned | 9.21 | main |
-| Hero scope lines | 4.89 | secondary |
-| Status above the name (narrow window) | 9.14 | secondary |
+| Hero scope lines | 4.83 | secondary |
+| Status above the name (narrow window) | 4.83 | secondary |
 | Section heads, layer caption, footer | 4.83 | secondary |
 | How I work | 4.83 | secondary |
 | Experience | 4.83 | secondary |
-| Experience, details open | 6.81 | main |
-| Toolset | 6.89 | main |
-| Credentials | 4.91 | secondary |
-| Contact: title and line | 4.89 | secondary |
-| Contact: buttons | 6.48 | secondary |
+| Experience, details open | 6.70 | main |
+| Toolset | 6.70 | main |
+| Credentials | 4.84 | secondary |
+| Contact: title and line | 4.83 | secondary |
+| Contact: buttons | 6.40 | secondary |
 | Top bar: status line | 5.99 | secondary |
-| Top bar: links, at the top of the page | 6.10 | secondary |
+| Top bar: links, at the top of the page | 6.03 | secondary |
 | Top bar: links, over the moving page and its text | 8.05 | secondary |
 
 The labels of the hero drawing (5.65) and of the story drawings (5.34), a hue on

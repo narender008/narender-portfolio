@@ -76,14 +76,21 @@ DOM order are hero (headline figures, the drawing and its legend), `#expertise`
 `#toolset`, `#credentials`, `#contact`, footer. Longer text sits in native
 `<details class="more">` "Read more" blocks, so it needs no script.
 
-Two things go stale with time:
+Three things go stale with time:
 
 - **The Experience bar.** `--m` on the last segment is the number of months in the
   current role: 19 is May 2025 to December 2026. Add one for each month since,
   then move the year ticks (`.span__years` in `css/site.css`) to match the new
   total of all five segments.
 - **"11 years".** It counts from December 2015. Change it on the page (the title,
-  the link preview, the hero, the Experience heading) and in `resume.html`.
+  both link-preview descriptions, the hero, the line under the Experience
+  heading) and in `resume.html`.
+- **"Open to principal roles and consulting".** It is written twice in
+  `index.html`, in the top bar and above the name; a wide window shows the
+  first and a narrow one the second. Change both, or take both out.
+
+Counts are digits in figures, chips, headlines and drawings, and words in
+sentences; percentages, sizes and "+" counts are digits everywhere.
 
 Six things to keep in mind:
 
@@ -115,7 +122,9 @@ again and commit both. `resume.html` may only state what `index.html` states, so
 a change to a role, number, tool or credential there belongs in both files.
 
 Run this from the repo root with Chrome or Chromium (on macOS the program is
-`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`):
+`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`). Use the full
+browser, not the headless shell a test tool installs: the shell breaks lines in
+other places and needs more room.
 
 ```sh
 google-chrome --headless --no-pdf-header-footer \
@@ -124,11 +133,14 @@ google-chrome --headless --no-pdf-header-footer \
 
 Then open the PDF and check three things:
 
-1. It has exactly two pages. The page break is fixed before the Wipro role, so
-   text that outgrows a page shows up as a third one. Shorten the text, or lower
-   the root `font-size` in `css/resume.css` a little.
+1. It has exactly two pages, with at least two lines of room left at the foot
+   of the second. The page break is fixed before the second role (`role--page`
+   in `resume.html`), so text that outgrows a page shows up as a third one.
+   Shorten the text, or lower the root `font-size` in `css/resume.css` a little.
 2. Select all and paste into a text editor: each job is followed by its own
-   lines. Résumé parsers read the file in that order.
+   lines. Résumé parsers read the file in that order. Look for a word cut at a
+   hyphen at the end of a line ("do-not-enable" read as "donot-enable"); wrap
+   such a word in `<span class="nobr">`.
 3. It is under 500 KB (about 280 KB as committed).
 
 ## Logos

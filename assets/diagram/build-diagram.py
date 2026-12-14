@@ -6,7 +6,7 @@ Run from the repo root:  python3 assets/diagram/build-diagram.py
 Writes static SVG between <!-- diagram:begin --> and <!-- diagram:end -->.
 The page never runs this; it is the editable source for coordinates that are
 miserable to change by hand. Styling lives in css/site.css (.pl-*, .node--*,
-.sync, .signal, .dg-label ...); layer isolation keys off the l-* classes, and
+.sync, .signal, .packet, .pulse, .dg-label ...); layer isolation keys off the l-* classes, and
 the part--* classes say which plate a group travels with when the page scrolls
 or the pointer moves the drawing.
 
@@ -85,8 +85,12 @@ w('</g>')
 # ---- Delivery: Git -> ArgoCD sync onto the cluster plane -------------------
 gx, gy = -300, 40
 w('<g class="layer l-del part part--git" style="--i:9">')
-w(f'<path class="sync" d="M{P(gx + 22, gy, 130)[0]:.1f},{P(gx + 22, gy, 130)[1]:.1f} '
-  f'L{P(-146, gy, 130)[0]:.1f},{P(-146, gy, 130)[1]:.1f}"/>')
+sync = (f'M{P(gx + 22, gy, 130)[0]:.1f},{P(gx + 22, gy, 130)[1]:.1f} '
+        f'L{P(-146, gy, 130)[0]:.1f},{P(-146, gy, 130)[1]:.1f}')
+w(f'<path class="sync" d="{sync}"/>')
+# The one change that ships on load: a short dash that runs the same path once.
+# pathLength makes its length a share of the path, whatever the path measures.
+w(f'<path class="packet" pathLength="1" d="{sync}"/>')
 w(f'<polygon class="sync-head" points="{fmt([P(-126, gy, 130), P(-146, gy - 10, 130), P(-146, gy + 10, 130)])}"/>')
 w('</g>')
 
@@ -105,15 +109,17 @@ w('</g>')
 # ---- Observability: eBPF signals rising to a floating telemetry plate ------
 # The signals are their own group for the same reason as the guides.
 w('<g class="layer l-obs part part--signals" style="--i:10">')
-for x, y in ((-19, -57), (19, -19), (-57, 19), (57, -57), (19, 57)):
+for k, (x, y) in enumerate(((-19, -57), (19, -19), (-57, 19), (57, -57), (19, 57))):
     (a, b), (c, d) = P(x, y, 130 + 18), P(x, y, 300)
     w(f'<line class="signal" x1="{a:.1f}" y1="{b:.1f}" x2="{c:.1f}" y2="{d:.1f}"/>')
+    # its pulse on load, a path so that pathLength holds in every browser
+    w(f'<path class="pulse" pathLength="1" style="--k:{k}" d="M{a:.1f},{b:.1f} L{c:.1f},{d:.1f}"/>')
 w('</g>')
 w('<g class="layer l-obs part part--obs" style="--i:10">')
 w(plate(85, 300, 8, "pl-obs"))
 w(iso_group(300))
 # metrics: a sparkline
-w('<polyline class="trace-line" points="-68,-60 -48,-66 -30,-52 -12,-70 8,-58 28,-74 48,-62 68,-68"/>')
+w('<path class="trace-line" pathLength="1" d="M-68,-60 L-48,-66 -30,-52 -12,-70 8,-58 28,-74 48,-62 68,-68"/>')
 # logs: a column of rows
 for i, ln in enumerate((96, 70, 118, 84, 104)):
     w(f'<rect class="trace-log" x="{-68}" y="{-34 + i * 11}" width="{ln * 0.62:.0f}" height="5" rx="2.5"/>')
@@ -192,7 +198,7 @@ hero = f"<!-- diagram:begin -->\n{defs}\n{svg}\n<!-- diagram:end -->"
 
 # ===========================================================================
 # Story drawings: one small scene per Selected-work card, on a 360 x 200 night
-# tile, written between <!-- vg:NAME:begin --> and <!-- vg:NAME:end -->.
+# tile (the page's viewBox adds a margin around it), written between <!-- vg:NAME:begin --> and <!-- vg:NAME:end -->.
 # Same projection, own origin. Colour comes from classes (css/site.css, .vg):
 # c-hue is the card's layer, c-base the cloud layer, c-mute neutral. Every
 # count drawn here is one the card states (16 services, 4 clusters, 15 days,
@@ -473,8 +479,8 @@ def telemetry():
 
 
 def docs():
-    """The whole-platform item: architecture diagrams, the production request
-    path among them, and delivery pages with a cutover checklist."""
+    """The whole-platform item: architecture diagrams, service-to-service
+    communication among them, and delivery pages with a cutover checklist."""
     g = Scene(176, 116)
     g.plate(-40, -130, 60, -40, 26, 3)                        # delivery page
     g.on_z(26)
@@ -494,7 +500,7 @@ def docs():
     for a, b in zip(xs, xs[1:]):
         g.path([(a + 9, 20, 7), (b - 9, 20, 7)], "vg-flow")
     g.text(16, 30, "delivery pages", "vg-label--mute")
-    g.text(348, 194, "request path", "", "end")
+    g.text(348, 194, "service to service", "", "end")
     g.text(16, 194, "architecture diagrams", "vg-label--hue")
     return g.svg()
 

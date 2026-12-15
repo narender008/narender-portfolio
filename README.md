@@ -8,24 +8,16 @@ build step, no `npm install`, no runtime CDN calls. Open `index.html` and it wor
 
 ---
 
-## Before you publish
+## The address
 
-Two things to replace. Search the repo for `CHANGEME` to find both.
+The site's address is <https://narender008.github.io/narender-portfolio/>. Three
+lines in the `<head>` of `index.html` hold it, because a canonical link and a link
+preview need an **absolute** URL: `canonical`, `og:url` and `og:image`. Change all
+three when the site moves to another host or a domain of its own; every other path
+is relative and needs no change.
 
-| # | What | Where | Do this |
-| --- | --- | --- | --- |
-| 1 | **Open Graph host** | `index.html` `<head>` — `og:url` | `https://CHANGEME.example.com/` → the real site URL. |
-| 2 | **Open Graph image URL** | `index.html` `<head>` — `og:image` | `https://CHANGEME.example.com/assets/og-cover.png` → same host. Facebook, LinkedIn, and X need an **absolute** URL here; a relative path will not preview. The image itself already exists and needs no work. |
-
-The LinkedIn URL is real (`linkedin.com/in/narendra096`) and appears in both the
-hero buttons and the Contact section.
-
-Nothing else is a placeholder. Every name, date, employer, metric, certification,
-and contact detail on the page came from the résumé, interviews with the owner and
-the owner's own answers.
-
-**No GitHub link is included.** None was supplied, and one more `CHANGEME` was not
-worth it. To add one, copy an `<li>` in `.contact__rows` in the Contact section.
+Every name, date, employer, metric, certification, and contact detail on the page
+came from the résumé, interviews with the owner and the owner's own answers.
 
 ## Preview it locally
 
@@ -40,9 +32,13 @@ python3 -m http.server 8000     # then open http://localhost:8000
 
 ## Deploy it
 
-Copy the repo to any static host — GitHub Pages, Netlify, Cloudflare Pages, S3 +
-CloudFront, nginx. There is no build step and nothing server-side. `index.html` is
-the entry point; every asset path is relative.
+GitHub Pages serves the site from the root of `main`: Settings → Pages → Deploy from
+a branch → `main`, `/ (root)`. Once that is on, each merge to `main` is live a few
+minutes later. There is no build step, and `.nojekyll` makes Pages serve the files as
+they are.
+
+Any other static host works too: copy the repo and put the new address in the three
+lines above. `index.html` is the entry point.
 
 ## Layout
 
@@ -65,6 +61,7 @@ assets/
   diagram/build-diagram.py  source of the hero drawing and the story drawings
   fonts/                    .woff2 sources + SIL OFL licence
   logos/                    .svg mark sources + build-sprite.py
+.nojekyll                   tells GitHub Pages to serve the files as they are
 DESIGN.md                   design system, reasoning, contrast and checks
 ```
 
